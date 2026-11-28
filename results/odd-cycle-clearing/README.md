@@ -1,6 +1,6 @@
 # Exact clearing on every odd cycle
 
-**Lean status:** Not yet formalized in Lean. **Review status:** AI-assisted manuscript; not externally refereed.
+**Lean status:** Partial formalization: Lean verifies the pure-pile obstruction and the all-size lower bound. The matching upper bound and finite upper certificates are not formalized. [Lean source and replay](lean/). **Review status:** AI-assisted manuscript; not externally refereed.
 
 Read PROOF.md. The bound concerns ending with exactly one pebble, not just a pile.
 Reproduce offline on Linux with Python 3 + NumPy, libz3.so.4, and g++:

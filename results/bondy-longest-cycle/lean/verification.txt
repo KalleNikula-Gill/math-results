@@ -1,0 +1,5 @@
+Lean (version 4.24.0, x86_64-unknown-linux-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+'BondyPacking.path_excess_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BondyPacking.graph_path_excess_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BondyPacking.attachment_spacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BondyPacking.degree_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]

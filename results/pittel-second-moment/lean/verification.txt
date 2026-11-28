@@ -1,0 +1,4 @@
+'PittelMoments.moment_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PittelMoments.factorialProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PittelMoments.ratio_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PittelMoments.ratio_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]

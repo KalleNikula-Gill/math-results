@@ -1,0 +1,15 @@
+'WeakInterval.no_common_complement' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'WeakInterval.forced_integer_period' depends on axioms: [propext, Quot.sound]
+'WeakInterval.complement_identity' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'WeakInterval.lattice_cover' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'WeakInterval.active_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakInterval.active_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'WeakInterval.exact_cover' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
