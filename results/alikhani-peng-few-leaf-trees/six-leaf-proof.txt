@@ -1,0 +1,196 @@
+Domination polynomials of trees. Proof accompanying the exact verifier
+====================================================================
+
+Write a_r=d_(n-r). A hole is a vertex omitted from the dominating set.
+Every subset of a feasible hole set is feasible. Conclusions about
+unimodality or ordinary log-concavity are invariant under reversal.
+
+The all-tree question remains unresolved here. The subdivision proof covers every tree with at most six leaves.
+
+1. Rank comparisons
+-------------------
+
+For a polynomial p with contiguous support starting at zero, put
+R_p(k)=(k+1)p_(k+1)/p_k, with rate zero from the largest supported rank
+onward. R decreasing is equivalent to log-concavity of k!p_k. Call this
+the factorial inequality. The rank rate of a hereditary family is the
+mean number of elements that can be added to a uniform rank-k set.
+
+We use the following elementary coupling. Independent coordinate weights
+with log-concave coefficient lists, conditioned on a given sum, admit a
+coupling from sum k to sum k+1 in which precisely one coordinate rises
+by one. For the last coordinate t the likelihood ratio is proportional
+to b_(k+1-t)/b_(k-t), which increases with t by log-concavity of the
+other-coordinate convolution b. The complementary sum also increases
+stochastically by the same argument. Common quantiles thus give increments
+zero or one for the last coordinate. Couple the remaining coordinates
+inductively. Convolution preserves ordinary log-concavity because the
+Toeplitz matrix of a log-concave list with interval support has nonnegative
+2-by-2 minors. Matrix multiplication and the 2-by-2 minor expansion
+preserve this property. Under the coupling, R of a product equals the
+mean sum of the component rates, by summing the possible predecessor
+coordinates at rank k+1. A common lower or upper bound for the component
+rate drops therefore holds for the product.
+
+Write p <=_lr q if q_k p_j >= p_k q_j for j<k. All supports here are
+intervals. One-step ratios suffice with the corresponding ordering of
+the endpoints. Convolution by a log-concave sequence preserves this
+order, by the same 2-by-2 minor expansion. In particular p <=_lr y p for
+a log-concave p. A positive combination of polynomials each below a
+fixed upper comparison is also below it.
+
+Suppose the hole enumerator is a sum of sectors a^s, where a^s is y^h
+times a polynomial satisfying the factorial inequality. At rank r beyond
+every sector's initial degree, weight sectors by a^s_r/a_r, let
+Z_s=(r+1)a^s_(r+1)/a^s_r and mu=E Z_s. Positive terms at r+1 have a
+positive predecessor. The rates within each shifted sector decrease,
+since their extra factor (r+1)/(r+1-h) decreases with r. Reweighting
+sectors at r+1 by Z_s gives
+    mu_(r+1) <= E[Z_s^2]/mu = mu + Var(Z_s)/mu.
+At a return from a weak descent to a strict rise, a_(r+1)<=a_r and
+a_(r+2)>a_(r+1), hence 0<mu<=r+1 and some Z_s>r+2. Ruling out every
+such pair rules out a second rise, including a rise after a plateau.
+
+2. A finite cutoff for a prescribed leaf skeleton
+--------------------------------------------------
+
+Assume there is a branching vertex. Let L be the leaf count, B the set
+of vertices of degree at least 3, and q=sum_(v in B) deg(v)=L+2|B|-2.
+Freeze B and, at each branching vertex, all but at most one of its
+neighbors that were unfrozen. The resulting fixed set has size at most
+q. Every fixed vertex has at most one unfixed neighbor. The unfixed
+components are paths. With all fixed vertices selected, feasible holes
+on each path are words with runs of at most two holes. The endpoint cap
+is 1 at an original leaf, 2 at a boundary adjoining a fixed vertex.
+A feasible change of fixed states can tighten an endpoint cap to 1 or
+0 only next to an omitted fixed vertex. There are at most h such
+endpoints when h fixed vertices are omitted. A one-vertex component is
+handled directly: it is free unless a neighboring fixed vertex requires
+it, or all its neighbors are omitted. In either case impose cap zero at
+one neighboring omitted fixed vertex. This includes an isolated free
+leaf next to an omitted fixed vertex.
+
+Here are the needed path facts for any caps alpha,beta in {0,1,2}.
+With k>=1 selected vertices, the k+1 hole gaps have prescribed sum m-k
+on a path of length m vertices. Their caps are alpha, then k-1 copies of
+2, then beta. All admissible vectors are equally likely. The all-hole
+word is allowed precisely when m<=min(alpha,beta). To increase k by one,
+insert an additional interior gap X in {0,1,2}. Given X, couple the old
+gap vector to its coordinatewise reduction of total size 1+X by the
+rank coupling above for the capped uniform gap variables. This gives
+the correct marginal laws at both ranks. A selected vertex can be
+omitted if the adjoining gaps after merging with one extra hole meet
+the run cap, using the endpoint cap when it is the first or last choice.
+For k>=2 the expected number of deletable selected vertices equals the
+two end probabilities plus k-2 copies of the probability that two
+interior gaps have sum <=1. The probabilities of any tracked tests
+increase weakly as k increases: insert the extra gap and project onto
+the original gap coordinates before testing. The interior gaps are
+exchangeable. For k=1, deletion is possible only if the entire path
+fits in its endpoint caps, in which case all subsets of the path work.
+This proves the factorial inequality for every capped path.
+
+The same coupling bounds the increase of the mean number of deletions
+by 6. Shrinking existing gaps changes at most two adjacent tests per
+unit. At most two extra successes arise when insertion splits one test
+into two tests. For X=0,1 this gives at most 2(1+X)+2<=6. For X=2
+both new tests fail, so the bound is again 6. At k=0,1 the increase is
+at most two. This bound also holds for products of paths.
+
+Tightening one endpoint of a path moves its polynomial downward in
+likelihood-ratio order. The ratio of tight to broad counts, conditioned
+on k selected vertices, is the probability that the first gap fits
+the tighter cap. It increases with k by the gap coupling. At k=0 the
+same claim follows from the all-hole rule. If P0 forbids a hole in
+the first position and P is the broad polynomial, then P <=_lr y P0.
+Indeed P=P0+yQ, where Q is the shorter path with the left cap reduced
+by one from the broad cap. P0 is the shorter path with left cap 2.
+If an all-hole shorter path violates the far endpoint cap after its
+initial hole is restored, remove its top coefficient in Q. Thus
+Q <=_lr P0. For broad cap zero the assertion follows directly from
+log-concavity. It follows that for any tightened polynomial P' one has
+P' <=_lr P <=_lr y P'. Apply this inside the path products. If P is
+the all-selected fixed-state reference, each feasible sector a^s obeys
+    P <=_lr a^s <=_lr y^q P.
+
+Let u(k) denote the reference path mean number of deletable selected
+vertices at selected rank k. If its consecutive increases are bounded
+by c, the product rate drops are at most c. At a putative return index
+r>=q, likelihood-ratio comparison gives R_P(r)<=mu<=r+1 and a range
+width for Z_s of at most
+    W=(c+1)q(r+1)/(r+1-q).
+Indeed the upper rate is bounded by (r+1)R_P(r-q)/(r+1-q). Beyond the
+reference support use rate zero. If W+W^2/4<=r+2, a return is impossible:
+some Z_s>r+2 would imply mu>r+2-W>=W^2/4>=Var(Z_s).
+
+One also has 3r>=n-q-L/2-1 at a putative weak descent. To see this,
+in a reference path give each hole run of length a a charge of a/2
+at each side. A selected vertex blocked by a triple of holes receives
+at least one unit, either from a double run or from its two neighbors.
+An endpoint pair constraint can additionally block at most one selected
+vertex, which already receives at least one half. Consequently at most
+r+L/2 selected vertices are blocked among n-|fixed|-r. This gives
+R_P(r)>=n-q-2r-L/2. The same lower bound continues above terminal rank
+because its right side decreases. Combine with R_P(r)<=mu<=r+1.
+The latter comparison uses P <=_lr a^s and holds also if r<q,
+provided all positive rank-r sectors are included. New sectors at r+1
+only increase mu, so there is no circular assumption about r>=q.
+
+For n>=48q^2 the rank bound yields r+1>=46q since q>=3 and L<=q.
+With c=6 one has W<7.2q and
+    7.2q+(7.2q)^2/4 <= 16q^2-q/2+5/3 <= r+2
+for q>=3. Below order 48q^2 the verifier checks c=2 for reference
+paths with first cap 2 and last cap e=1,2. If p_(m,k) counts selected
+sets, p_(m,0)=[m<=e] and p_(m,k)=sum_(i=1..3)p_(m-i,k-1).
+Negative lengths contribute zero. Hence
+u(k)=(m-k+1)p_(m,k-1)/p_(m,k) at positive ranks. The verifier tests
+u(k)-u(k-1)<=2 by cross multiplication for every relevant length.
+Let r0 be the first r>=q for which W+W^2/4<=r+2 with c=2. The test
+continues to hold at every larger r because W decreases. The only
+orders still requiring a check satisfy
+    n <= floor(3(r0-1)+q+L/2+1).
+A tree without a branching vertex is a capped path, including the
+single-vertex case checked directly. For a path with two actual leaves
+the caps are both 1; the two-vertex path obeys the same convention.
+
+3. Exact verification of the subdivision classes
+--------------------------------------------------
+
+Suppress degree-two vertices to obtain a skeleton. If u_e is the number
+of inserted vertices on edge e, then for u_e>=3 the domination polynomial
+in the selected-vertex variable x satisfies
+    D_u = x(D_(u-e)+D_(u-2e)+D_(u-3e)).
+In rooted states A selected, B omitted and dominated, C omitted and
+requiring its parent, a unary vertex applies the linear map
+M(A,B,C)=(x(A+B+C),A,B). Direct multiplication gives
+M^3=x(M^2+M+I). Joining to the rest of a rooted tree is linear in this
+incoming message. This proves the transfer on every edge.
+
+At cutoff c, each edge has an exact count below c or an unknown count
+at least c. Let r be the number of unknown edges and t their total
+surplus beyond c. Enumerate all surplus compositions through t=2r.
+Thereafter some edge has surplus >=3, so the positive transfer propagates
+coefficientwise lower and upper bounds for F=(1-x)D and upper bounds for
+H=(1-x)^2D. At t<=2r the optional hybrid enumeration also splits off
+compositions with an entry >=3 and applies the transfer to them. Let a
+be the earliest potentially negative first difference and b the latest
+potentially positive one. If a>=b, or the upper second differences are
+nonpositive at every index from a+1 through b, then all trees in that
+row are unimodal. Exact boundary polynomials can be checked individually.
+Refining an unknown edge to an exact c or a lower bound c+1 partitions
+its possibilities exhaustively. Tree automorphisms preserve the result.
+The integer digit sizes leave room for signs: at order n an absolute
+difference coefficient is bounded by 4*2^n, and the same bound propagates
+since 1/2+1/4+1/8<1. SHAPES lists every branch skeleton with 3 to 6
+leaves by the identity sum_(v in B)(deg(v)-2)=L-2.
+
+The exact finite order cutoffs for the skeletons in SHAPES are
+    L=3: 101
+    L=4: 163,330
+    L=5: 242,433,681
+    L=6: 331,552,552,827,827,1156,1156.
+For the four-leaf tree with separated branching vertices there are 63
+length patterns at cutoff two. All 6159 boundary polynomials and all
+16029 propagated rows passed. For a four-arm star the counts are 15,
+725 and 1490. Independent integer implementations agreed on the
+six-leaf subdivision certificates as well.

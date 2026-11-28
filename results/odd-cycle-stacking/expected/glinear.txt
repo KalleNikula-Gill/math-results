@@ -1,0 +1,2 @@
+PROVED 10 44 {'sat': 94, 'unsat': 472, 'bound-only': 546} d80839ebc2a71bd6c01709cfad749462664ecf45d6f652670a3538f77879b713 42.6 s
+PROVED 11 45 {'sat': 41, 'unsat': 428, 'bound-only': 648} 75d3d90fb6ba3f386cf6b14985212eabea0e9e45958c6c005e0154bbe63af07a 6.5 s

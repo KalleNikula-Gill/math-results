@@ -1,0 +1,19 @@
+exact universal adjacent cases: 48 UNSAT
+16 cases 13 worst exact ratio 1919655/2080768
+17 cases 13 worst exact ratio 2738855/4161536
+small n 1 last layer 4 0
+small n 2 last layer 10 0
+small n 3 last layer 22 0
+small n 4 last layer 46 0
+small n 5 last layer 94 0
+finite n 6 cells 818 boxes 159552
+finite n 7 cells 863 boxes 128987
+finite n 8 cells 904 boxes 125078
+finite n 9 cells 947 boxes 58397
+finite n 10 cells 995 boxes 4273
+finite n 11 cells 1043 boxes 1087
+finite n 12 cells 1139 boxes 1139
+finite n 13 cells 1190 boxes 1190
+finite n 14 cells 1223 boxes 1223
+finite n 15 cells 1259 boxes 1259
+All positive integers n covered.

@@ -1,0 +1,5 @@
+PROVED 12 46 {'sat': 3, 'unsat': 399, 'bound-only': 754} 6ba74d98cf52f439002e6d01335d6745b97c9246adfedc9cd5e69377ec55cd46 2.7 s
+PROVED 13 47 {'unsat': 405, 'bound-only': 864} 5d92c49e772ffc11afdcc34bb9c501091d70db79090967bfd6bf22d2227dd316 3.1 s
+PROVED 14 48 {'unsat': 414, 'bound-only': 978} eb7c04d6b969e13772e99f080ce4e321cb07a5182f9721e1a5a56860f25c80a3 3.9 s
+PROVED 15 49 {'unsat': 423, 'bound-only': 1096} 82c9ba2c70df67423a475060310289ed709227d29ea5f478bf967efb82406401 4.7 s
+PROVED 16 50 {'unsat': 432, 'bound-only': 1218} b0f8af0dd063421511a74404f15e650cfee1acd235873c918b01e38ce518c0f0 5.9 s

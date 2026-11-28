@@ -1,0 +1,519 @@
+Two deficient vertices and four disjoint directed cycles
+========================================================
+
+A smallest counterexample to the minimum-outdegree-seven assertion, if one
+exists, has between 18 and 87 vertices. The lower bound resolves the
+irregular 17-vertex case. The argument for it finds two disjoint triangles
+whose complement contains two cycles. It applies to every 7-outregular
+orientation on 17 vertices with minimum indegree at least three.
+
+The upper bound uses the established k=3 Bermond–Thomassen theorem
+(minimum outdegree five gives three disjoint cycles) and McCuaig's theorem
+that any digraph with no two disjoint cycles has a feedback vertex set
+of size at most three. The remaining steps and finite exclusions are given
+below. A feedback vertex set meets every directed cycle. The proofs leave
+k=4 and the full Bermond–Thomassen conjecture unresolved.
+
+The accompanying script uses Python 3.10+ and exact arithmetic. Run
+    python3 verify_joint_blockers.py
+for the integer calculations and the example. Run
+    python3 verify_joint_blockers.py --check-smt
+with libz3 for four short Boolean checks. Alternatively, for each i from
+0 to 3, the command
+    python3 verify_joint_blockers.py --emit-smt i
+prints a complete instance in standard SMT-LIB. Each has answer unsat.
+All results were obtained offline.
+
+1. The two-deficiency packing lemma
+-----------------------------------
+
+If every vertex of a finite simple digraph has outdegree at least two and
+at most two have outdegree two, then the graph has two disjoint cycles.
+
+Suppose otherwise and take a counterexample of least order. Trim its
+outdegrees to three, retaining degrees of two, and, if necessary, lower
+one degree to two. There is no source by minimality. For every asymmetric
+arc u->v there is a common predecessor. Otherwise delete u and replace
+each incoming arc x->u by x->v. Asymmetry excludes loops and the lack of
+a common predecessor excludes duplicates. Outdegrees of surviving
+vertices are preserved. At most one redirected arc can occur in a
+packing since all enter v, and replacing it by x->u->v lifts the packing.
+
+If there is no digon then every nonempty in-neighborhood I(v) has
+minimum internal indegree at least one by arc domination, and hence
+contains a cycle on at least three vertices. The total indegree is at
+least 3n, exceeding the trimmed sum of outdegrees.
+
+For a digon P, the complementary graph is nonempty because n>=4, and it
+must be acyclic. Any sink w in it sends precisely to the two vertices of
+P. If w lies in no digon, I(w) is nonempty and contains a cycle by
+asymmetric arc domination. This cycle avoids P, since neither member of P
+can then send to w. Thus w belongs to another digon. Distinct digons
+require distinct choices of w because the pair is its full out-neighborhood.
+There are therefore two digons exactly, each with its assigned vertex on
+the other digon. The two assigned vertices send to one another, forming
+a third distinct digon. This contradiction proves the lemma.
+
+For two disjoint triangles with union Q in a 7-outregular orientation,
+call a vertex outside Q partial if it sends exactly five arcs into Q and
+full if it sends six. Write a,f for their respective counts. If a+3f<=2,
+the two-deficiency lemma gives four disjoint cycles including the two
+triangles. If a=0 and f=1, let b be the full vertex and x its only
+successor outside Q. Suppress b in the residual digraph by rerouting all
+incoming arcs to x. A duplicate loses one outgoing arc exactly at a
+common predecessor of b,x. For the pair to fail, at least three distinct
+such vertices must send exactly four arcs to Q. Otherwise the suppressed
+graph satisfies the two-deficiency lemma, and its packing lifts. If
+a=3,f=0 and the pair fails, every residual arc whose tail is one of the
+three degree-two vertices is dominated in the residual graph. Contracting
+one undominated arc would remove a deficient vertex and again allow the
+lemma to apply.
+
+There are graphs with just one full vertex in which the selected pair
+really fails. Here are decimal out-neighbor masks, with bit j in row i
+denoting i->j, starting at vertex zero.
+    27794,45364,11321,72211,55968,29065,191,30734,733,
+    1255,506,95266,90885,115992,100106,67372,1843
+This orientation is 7-outregular, every arc and every triangle has a
+common predecessor, and (0,1,2) and (3,4,5) are cyclic triples. Vertex 6
+alone is full and has sole residual successor 7. Vertices 8,9,10 form a
+cyclic triple J and all three send to both 6 and 7. Deleting J from the
+eleven-vertex complement leaves an acyclic graph. Deleting 7 leaves J
+as its only cycle, as follows from the increasing order 11,...,16 on the
+remaining six vertices, the absence of arcs from J into those six and the
+fact that 6 has no remaining successor. Hence two cycles cannot both
+survive there. The original graph has four disjoint cyclic triples with
+vertex sets {3,4,5}, {2,6,10}, {1,7,8}, {0,9,14}. The verifier checks
+all 2^11 complementary bipartitions independently. Of its 3,613
+disjoint triangle pairs, 3,506 satisfy a+3f<=2.
+
+2. Counting jointly compatible pairs, including irregular order 17
+-------------------------------------------------------------------
+
+In a minimum-order counterexample trim every outdegree to seven. It is
+strong by taking a terminal strong component. A digon could be deleted
+using the k=3 theorem. All arcs are dominated by the contraction above.
+Every I(x) contains a cycle, so the girth g and minimum indegree m obey
+3<=g<=m<=7. Every triangle also has a common predecessor, since deleting
+an undominated triangle would leave minimum outdegree five.
+
+The following count needs only a 7-outregular orientation with minimum
+indegree at least three. Let M=n(n-15)/2 be the number of missing
+unordered pairs. Let m_x be the missing degree at x, z_x=binom(m_x,2),
+Z=sum z_x, h_x the number of missing pairs among its seven successors
+A=O(x), Y=sum h_x, and X=Z minus the number of triangles of the
+undirected missing graph. Write S=X+Y. The number T of directed
+triangles is C+S, where
+    C=binom(n,3)-(n-2)M-21n.
+Indeed complete triples number binom(n,3)-(n-2)M+X by inclusion and
+exclusion, and transitive triples number 21n-Y by their unique sources.
+Also 2Z/3+Y<=S since each missing triangle uses three incident pairs.
+
+Let P count unordered disjoint pairs of triangles, and let t_x,t_e count
+triangles containing a vertex x or an arc e. Inclusion and exclusion and
+Cauchy's inequality give
+    P=binom(T,2)-sum_x binom(t_x,2)+sum_e binom(t_e,2),
+    2P >= R(T)-sum_x(t_x-18)^2,
+    R(T)=(1+9/(7n))*T^2-109T+324n.
+Both sums of incidences, over vertices and over arcs, are 3T. Let B_x
+count disjoint triangle pairs outside x to which x sends at least five
+arcs, and D_x count those with all six arcs. If all pairs fail then
+    3P <= sum_x (B_x+2D_x).
+It suffices to bound L_x=2(B_x+2D_x)+3(t_x-18)^2.
+
+Here are all inputs to the finite local calculation. There are q=n-8
+vertices outside x and A. For such a vertex y let P_y consist of i in A
+that do not send to y, and let c=sum |P_y| over the m_x nonneighbors of
+x. For this paragraph put m=m_x,h=h_x,z=z_x. Each i in A belongs to
+q-7+d_A^+(i) sets P_y. Counting gives
+    H=sum_y |P_y|=7(q-7)+21-h,     t_x=28+h-7m+c,
+    sum_x(c+h)=3T-28n+14M.
+In the t_x identity count arcs from A to I(x), omitting internal arcs of
+A and arcs from A to the nonneighbors of x. For a nonneighbor y, let r
+be the number of common predecessors of x,y and let s count neighbors
+among the nonneighbors of x that send to y. Then |P_y|=15-n+m_y+r+s.
+If e missing pairs occur among the m nonneighbors, the sum of m_y there
+is at least m+2e and the sum of s is binom(m,2)-e. Consequently
+    0<=m<=q-3, 0<=h<=min(21,M-m),
+    max(0,z-(n-16)m,H-7(q-m))<=c<=min(7m,H), 0<=t_x<=7(q-m).
+
+Complete A to a tournament F on seven vertices. For each edge i->j of
+F give it weight equal to the number of cyclic triples in F avoiding
+i,j. Let delta_i be its outgoing minus incoming weight, and p the number
+of disjoint triangle pairs wholly within F. A pair counted using y must
+contain the triangle y->i->j->y with i in P_y, j outside P_y, and its
+second triangle avoids i,j in A. Twice its contribution is at most the
+undirected cut weight across P_y plus sum_{i in P_y}delta_i. For size s
+let U(s) be the maximum cut weight of an s-subset. Put K(0,0)=0 and
+    K(k,u)=max_{0<=s<=7} (U(s)+K(k-1,u-s))
+over feasible indices. Summed cut terms are bounded by
+K(m,c)+K(q-m,H-c). The imbalance sum is sum d_A^+(i)delta_i, using
+sum delta_i=0. Start with sum d_F^+(i)delta_i and add the h largest
+values of -delta_i over tournament edges i->j, one per removed edge.
+Adding 6p bounds the contribution from wholly internal pairs, whose
+coefficient in 2(B_x+2D_x) is six. The sum of these bounds plus
+3(t_x-18)^2 bounds L_x.
+
+The verifier enumerates all seven-vertex tournaments up to isomorphism
+by extending representatives of each preceding order through all subsets.
+Canonicalization considers all permutations within each degree class.
+It obtains 456 representatives. For n=17 the exact maxima certify
+    48L_x+12450m-1422(c+h)-4393(2z+3h) <= 40896,
+    23L_x+ 2092m- 128(c+h)- 906(2z+3h) <= 19596.
+Here T=68+S. Sum the inequalities using sum m=34, sum(c+h)=3S-34,
+and sum(2z+3h)<=3S. It follows that
+    2(3P-sum_x(B_x+2D_x)) >=
+    3R(68+S)-min(4658+5815S/16, (257652+3102S)/23).
+The first expression obtained by subtracting a plane decreases through
+S=28, where its value is 17505/476. The second increases from S=29,
+where it is 145983/2737. The script checks all integers 0<=S<=612,
+which includes the full range since T<=binom(17,3). This proves the
+claimed compatible pair exists at order 17.
+
+For nearby orders the following integer planes were checked by the same
+recurrence. Each row gives n, the sufficient triangle threshold, and
+coefficients satisfying
+    den*L_x <= a+b*m+d*(c+h)+e*(2z+3h).
+     n   T>=    den        a         b        d        e
+    15   140      1      748         0        0        0
+    16   112      4     3200     -1212      150      375
+    18   121    903   974092   -109375    -7575    36554
+    19   137    896  1316532   -175777   -14229    37933
+    20   152    945  1771728   -248325   -18447    41174
+    21   161    245   645932    -75439     2741     4312
+    22   166    392  1108506   -116627     9913     2793
+For every integer T between the displayed threshold and binom(n,3),
+    3R(T) > (n*a+2M*b+(3T-28n+14M)*d+3(T-C)*e)/den.
+Orders 15 and 16 automatically reach their thresholds since S>=0.
+A 7-outregular orientation needs at least 15 vertices by edge counting.
+Thus every original digraph of order at most 17 satisfying the degree
+hypothesis contains four disjoint cycles.
+
+3. Two local cycles, omitted incidences and the predecessor set
+--------------------------------------------------------------
+
+For a directed cycle A of length a let U(A) be the union of its
+vertices' out-neighborhoods and P(A) the union of their in-neighborhoods.
+Write u=|U(A)|. Then A is contained in U(A), u<=7a, and u<=6a+1 if
+A is a local cycle, meaning A lies in some I(v). Every local cycle with
+center outside U(A) avoids A. By averaging indegrees there exists a
+vertex outside U(A) whose indegree is at most
+    b=7+floor((7-m)u/(n-u))
+when n>u. Any upper bound on u smaller than n can replace u here.
+
+Fix a shortest local cycle C_v in each I(v), and put e_v=d^-(v)-|C_v|,
+E=sum e_v. If O(x) is acyclic choose a source y in it. Were x on C_y,
+its successor on C_y would be an internal predecessor of y in O(x).
+Hence there are at most E acyclic out-neighborhoods and at most E
+vertices with a nonzero e_v.
+
+More specifically, if D-A has no cycle of length at most seven, all
+centers outside U(A) have local length at least eight. Then
+    E <= (8-g)u-n,     |P(A)| <= 7n-8(n-u)-m(u-a).
+The second bound subtracts minimum indegrees of all vertices outside A
+from 7n. For every x outside P(A), O(x) avoids A and must be acyclic.
+Thus n-|P(A)|<=E, yielding
+    3n <= (16-m-g)u+ma.                                     (1)
+For a shortest cycle a=g this requires 3n<=(112-13g)g<=240. At n>=81
+a shortest cycle therefore has a disjoint cycle of length at most seven.
+
+Here is a local extension applicable without knowing n. If a=|C_v|<=7
+and O(v) contains a cycle B of length b, these cycles are disjoint.
+Every y on B has a common predecessor with v, in I(v). The e_v omitted
+predecessors of v can each send to at most six points of B since they
+already send to v. At least max(0,b-6e_v) points of B therefore have an
+incoming arc from C_v. In the feedback-set argument in section 4 these
+points each contribute an independent unit of excess, beyond the prefix
+bound Delta. If b=7, v has no remaining successor after removal of the
+two cycles. One can omit it from the feedback set and place it last in
+the acyclic remainder, contributing at least a-1 further units. Thus
+whenever there are at least eleven other vertices in the remainder,
+    n <= 7(a+b+3)-Delta(m,g;empty)-max(0,b-6e_v)-(a-1)*[b=7]. (2)
+In particular, for m=g=5 at n>=88 every center of a local five-cycle
+with e_v<=1, and every center of a pure local six-cycle, has acyclic
+out-neighborhood. For b=5,6 and a=5 use the untagged bound of section
+4. For b=7,a=5 use (2), and for a=6,e_v=0 use (2) at its three possible
+values of b.
+
+There is a family version specific to m=g=5. Write s for the number of
+selected local five-cycles, t for the number of selected local cycles of
+length at most six, and h for the number of pure in-neighborhoods of
+length at least eight. Averaging gives E<=s+t-h. If there is no disjoint
+five-cycle and cycle of length at most six among the selected cycles,
+all t centers lie in U(A) for each of the s five-cycles A. The overlap
+count of section 5, with r=5, gives t<=31, s-1<=5(d-1), d<=7, and
+2(d-5)(s-d)<=(d-2)d(31-t) for maximum multiplicity d>=2. Thus s+t<=56
+by the finite ranges 1<=s<=t<=31 and 2<=d<=min(7,s). If d=1 then s=1.
+If in addition no pure in-neighborhood of size at most seven has a
+cyclic out-neighborhood at its center, at least n-E-h out-neighborhoods
+are acyclic. Therefore n<=2(s+t)-h. These are necessary incidence
+restrictions, and they do not exclude the entire girth-five case.
+
+A different packing argument uses vertices preceding a shortest cycle.
+Suppose g>=4, A is a shortest cycle, and W=P(A) minus A. If D[W] is
+acyclic, then
+    |W| >= m+g-2.
+To prove it order W topologically, and consider the vertices of A
+targeted for the first time in each successive row w. If w first
+targets a, arc domination of w->a requires the unique predecessor
+a^- of a on A to send to w. Indeed an outside common predecessor
+would have had to occur earlier in W. A transition i->w->j between
+vertices of A can span at most two forward steps, since a longer span
+followed by the return along A gives a shorter cycle. The two targets
+possible after a^- sends to w are therefore a and its successor. They
+cannot both be new, as the second new target would require a->w.
+Consequently exactly g rows introduce a target, the first such row
+sends to one, and each other introducing row sends to at most two.
+All g vertices need outside predecessors since d^->=m>=g. Put p=|W|.
+The arcs from W to A number at least g(m-1) and at most
+    1+2(g-1)+g(p-g).
+The stated bound follows by rounding. Hence |W|<m+g-2 forces a cycle
+in W disjoint from A. If A=I(v) is pure, W is also disjoint from O(v),
+as any intersection would give a directed triangle through v. When
+O(v) is cyclic as well this yields three disjoint cycles at once.
+
+4. Feedback sets and a rank bound on the acyclic prefix
+-------------------------------------------------------
+
+For disjoint cycles of lengths a,b, their complement contains no two
+disjoint cycles in a counterexample. McCuaig gives a feedback set F made
+of the two cycles and at most three further vertices. Put alpha_x equal
+to the number of predecessors of x in F. It is at least one everywhere
+because F meets every C_x. Also sum alpha_x=7|F|.
+
+Let r_1,...,r_t be an initial segment of a topological order outside F.
+Write q_i for the number of earlier vertices missing their arc to r_i.
+The earlier vertices on a shortest local cycle in I(r_i), with indices
+j_1<...<j_k, satisfy q_{j_l}>=l-2. Indeed that cycle is chordless and
+any of its vertices can receive from at most one other vertex on the
+cycle. An upper bound b_i on the longest subsequence of indices with
+this condition is given exactly for the numerical sequence by
+    b_0=0, b_i=b_{i-1}+[q_i>=b_{i-1}-1].
+One may greedily retain each eligible index, as choosing it as early as
+possible does not preclude a later extension. It follows that
+    alpha_{r_i} >= max(1,m-i+1+q_i,g-b_{i-1}).
+If the center of a selected local cycle of length c occurs in the row,
+one also has alpha>=c there.
+
+Use eleven rows. Start at b=0, no centers assigned and cost zero. For
+each i and q_i=0,...,i-1, place no new center or one unused tagged center
+of length c, updating b_i by the preceding rule. Add
+    max(1,m-i+1+q_i,g-b_{i-1},c)-1
+to the cost, setting c=0 when there is no tag. At the end add c-1 for
+each unused center and minimize. The resulting Delta(m,g;tags) lower
+bounds total excess sum(alpha-1). Thus n<=7(a+b+3)-Delta. Increasing a
+tagged length by one increases Delta by at most one, so upper bounds for
+cycle lengths may be used throughout. If the actual remainder would be
+larger than in the worst length choice, all eleven rows still exist.
+
+For n>=120 take a shortest local cycle in a minimum in-neighborhood.
+Since (8-m)(6m+1)<=100, the averaging formula gives a disjoint local
+cycle of length <=7. Then |F|<=17 and n<=7|F|<=119. For each n=88
+through 119 and each 3<=g<=m<=7 take the minimum of the following caps.
+
+* Take a=m, u=6m+1, b from the average above, and tags (m,b).
+* If 3n>(16-m-g)(6m+1)+m^2, take a=m, b=7, and tag (m).
+* Take a=g, u=7g, b from the average, and tag (b).
+* Take a=g, b=7 with no tags, using n>=81.
+
+The respective sources are a minimum local cycle with an averaged
+partner, the same minimum local cycle using (1), a global shortest
+cycle with an averaged partner, and (1) for a global shortest cycle.
+A tag records that all vertices of the selected cycle send arcs to its
+center, so the center receives its full tagged lower bound from F. For the first choice the
+two centers are distinct.
+
+Only the following (m,g) survive this computation.
+    n=88       (3,3),(4,4),(5,5),(6,6)
+    n=89       (4,4),(5,5),(6,6)
+    n=90,91    (4,4),(5,5)
+    n=92       (5,5)
+    n>=93      none
+For m=g=3,4,5,6,7 the untagged costs are 3,7,13,21,31. The tagged
+costs Delta(3,3;3), Delta(4,4;4,7), Delta(5,5;5,6), Delta(5,5;5,7)
+and Delta(6,6;6,6) are respectively 3,11,15,16,22.
+
+In the case m=g=6, either there are two disjoint selected local
+six-cycles, or some vertex v has a pure local cycle of length <=7 and
+cyclic O(v), or n<=74. Indeed in the absence of the first possibility
+all L centers of local six-cycles lie in U(A) for a fixed one of them,
+so L<=37. Write h for the pure centers of length at least eight.
+Then E<=L-h. In the absence of the second possibility all n-E-h or
+more pure centers of length <=7 have acyclic O, so n<=2E+h<=74.
+The first alternative gives n<=105-22=83 by the tagged bound. In the
+second, (2) with e_v=0 gives n<=85 for a,b in {6,7}, at all high
+orders under consideration. This rules out the surviving m=g=6 cases.
+
+5. An overlap count and the diagonal cases
+------------------------------------------
+
+For m=g=r, each vertex of indegree r has as its whole in-neighborhood
+a chordless r-cycle A. Let L consist of all vertices of indegree <=7,
+t=|L|, and let S_0 be the s vertices of indegree r. Assume all the low
+vertices lie in U(A) for every such A. Degree counting gives
+    ceil(n/(8-r))<=t<=6r+1,       s>=n-(7-r)t.
+The first lower bound uses indegree >=8 off L, the second uses indegree
+>=r+1 on L minus S_0. The s cycles are pairwise intersecting. Their
+overlap with a fixed one beyond one intersection per other cycle totals
+at most e=6r+1-t. Indeed the r members of A send to their own center
+and each of the t-1 other low vertices receives from A. Other centers
+of indegree r receive from A precisely once per intersection.
+
+Let d<=7 be maximum point multiplicity among these r-sets. Then
+s-1<=r(d-1). For a point in d sets, let w_j count occurrences of another
+point j in these d sets. Summing pairwise overlap beyond the shared
+point gives sum w_j(w_j-1)<=de. Each of the s-d outside sets meets all
+d sets and hence contributes at least d-r to the sum of w_j-1 over its
+points with w_j>=2. A point occurs in at most d-w_j outside sets.
+Using (w-1)(d-w)<=((d-2)/2)w(w-1) for w>=2 gives
+    2(d-r)(s-d) <= (d-2)d(6r+1-t)       (d>=2).
+If d=1 there is just one set. The same argument holds with selected
+local lengths r and <=r+1 in section 3, using >= rather than equality
+when intersections give arcs into their centers.
+
+When r=4 a minimum local cycle with any disjoint local cycle of length
+<=7 gives n<=98-11=87. Thus throughout the surviving cases every low
+vertex lies in every U(A), as its local cycle otherwise avoids A.
+The displayed integer ranges give no triples (s,t,d) for n=89,90,91.
+At n=88 they give just (22,22,7) and (13,25,4).
+
+For (22,22,7), each minimum vertex v has I(v)=A, O(v), and L all
+contained in U(A), using domination of every v->y. The first two sets
+are disjoint and have eleven vertices in total. Since |U(A)|<=25,
+at most three of them can lie outside L. Each v thus has at least eight
+neighbors in L. Sum over v in L. Internal arcs number at least 88 and
+at most 88 by the total indegree four of each of the 22 vertices. All
+their incoming arcs are internal, contradicting strong connectivity.
+
+For (13,25,4) all thirteen four-sets meet pairwise in exactly one point,
+since e=0. Each point on one of them has multiplicity four, as all
+twelve other sets meet that set. Their union W has thirteen points.
+Each pair of points of W belongs to exactly one set, since the thirteen
+sets cover 13*6=78 pairs without repetition. On each such set the
+orientation is a chordless square. Hence the orientation induced on W
+has in- and outdegrees four and its undirected missing graph is
+4-regular. We have U(A)=L for each set, so every successor of a point
+in W or of a root in S_0 is in L. Put k=|W intersect S_0|. The 63
+vertices outside L require at least 504 incoming arcs, of which at most
+441 come from themselves. Only the k-1 vertices in L outside W union
+S_0 can supply the other arcs, so k>=10.
+
+The missing graph on W contains no K5. Five pairwise missing points
+would meet every four-set in at most two points. Each of those five
+points uses its four incident sets with the other four, so no set meets
+the five exactly once. The four sets through a point outside the five
+then count an even total of incidences with the five, whereas each
+point is counted exactly once. In a K5-free 4-regular graph on thirteen
+vertices there are at most eighteen triangles. To check this, each open
+neighborhood spans at most four edges unless it spans five. A vertex
+of the exceptional kind is one of the three degree-four vertices of an
+induced K5 minus an edge. Each of its two degree-three endpoints spans
+exactly three neighborhood edges, as the three other vertices already
+have saturated degrees. These five-vertex groups are disjoint. Their
+three saturated centers uniquely specify each group, and an endpoint
+cannot adjoin two disjoint triples of centers. Each group contributes
+21 to the sum of neighborhood edge counts. The total is at most
+4*13+floor(13/5)=54, or eighteen triangles.
+
+Write H for the number of missing triangles on W. Inclusion and exclusion
+gives 78-H complete triples on W, since there are 26 missing pairs of
+degree four. Every complete triple is transitive by girth four. Each
+point in W intersect S_0 has its four global predecessors on its
+assigned square and is sink of exactly four transitive triples. Every
+other point is sink of at most six. Thus 78-H<=4k+6(13-k), forcing
+H>=2k>=20, a contradiction.
+
+For r=3,n=88 choose a minimum local triangle A and by (1) a disjoint
+cycle of length at most seven. The tagged bound and equality force
+length seven, |F|=13, and total excess three. The center v of A is a
+source after removing A, so it is outside both cycles and may be omitted
+from F. Put it first in the acyclic remainder. Its alpha is three and
+the second row has alpha>=2, using all the excess. Thus every vertex
+of F has exactly one F predecessor and the second row has exactly two.
+It must also receive from v, and its three predecessors induce a
+triangle. To form this triangle with v requires a->v->f->a with a in A
+and f in F. The unique F predecessor of a lies on A, but v cannot send
+to any member of A. This excludes the final girth-three case.
+
+6. Girth five at orders 88 through 92
+------------------------------------
+
+For r=5 and n>=85 through 92 the ranges for t,s,d in section 5 have
+no solutions. There are therefore a minimum local five-cycle A=I(v)
+and a center z of indegree <=7 outside U(A). At n>=88 a disjoint local
+cycle of length <=6 would give n<=98-15=83. Thus I(z)=K must itself be
+a chordless seven-cycle. With this selected pair the tagged bound is
+n<=105-16=89. This excludes orders 90,91,92. We now exclude 88 and 89.
+
+Since every successor of v is in U(A) by arc domination, v is not on K
+(otherwise v->z), and z is not on A. The two centers are sources after
+A,K are removed, have no arc between them, and can be omitted from F.
+The bound preceding section 5 forces |F|=15. Place v,z first in the
+topological order. Their alpha values are 5,7 and q_2=1. For every
+later vertex with q_i=0, both centers send to it. Dominating these two
+arcs requires separate predecessors in A and K, giving alpha_i>=2.
+The rank recurrence from section 4 with these fixed conditions has
+minimum costs 10,12,14,15,16 on 2,3,4,5,6 rows respectively. Since the
+total excess is at most 105-88=17, the subgraph induced by F has at
+most one arc beyond one incoming arc at each of its vertices.
+
+First suppose neither A nor K gets an extra F predecessor. Neither
+center can send into either core cycle. It cannot send to its own
+predecessors, and sending to the other core needs a common predecessor
+from its own core. In F together with v,z, the only cycles are A,K.
+There are just three further F vertices, and no arc enters the cores
+from elsewhere in this subgraph. The third row must therefore have
+alpha_3>=5. Also alpha_4>=3. If alpha_4=2, all three earlier rows must
+send to row four. Its five predecessors must form a five-cycle. This
+needs an A predecessor for v and a K predecessor for z. But then v and z
+can only send to the third row inside that five-set, which precludes a
+five-cycle. Similarly alpha_5>=2 because alpha_5=1 would require
+q_5=0. The total excess is at least 10+4+2+1=17. Equality forces
+alpha_3=5 and all five of its F predecessors on A. The third row cannot
+send into A or K, since all its predecessors are in A or among the two
+earlier centers, none sending to K. In F together with the first three
+rows there are still only the two core cycles. Arcs into those three
+rows from F come only from the cores, and the three auxiliary F vertices
+cannot support a cycle. Hence alpha_4>=5, a contradiction.
+
+It remains to allow one extra arc entering A or K. This consumes one
+unit of excess in F, leaving at most six units beyond the required one
+per row for rows three, four and five together, once the first two rows
+have spent their ten units. In other words alpha_3+alpha_4+alpha_5<=9.
+The following four finite exclusions complete the upper bound. They use
+only twenty vertices and girth at least five. Label the two cycles
+0,...,4 and 5,...,11 in cyclic order. Label the remaining F vertices
+12,13,14 and rows one through five 15,...,19. There are four possible
+types for the extra core arc. Rotating the independent cycles and
+renaming the three auxiliary vertices lets its representative be
+    5->0,   0->5,   12->0,   or 12->5.
+No chord can lie inside either core since these are pure chordless
+local cycles. The Boolean constraints for each of the four instances
+are the following, sufficient on this induced subgraph.
+
+* Allow no loops or directed cycles of lengths two, three, or four.
+  Every vertex sends at most seven arcs among the twenty.
+* Within F the core vertices receive precisely their own cycle arc and
+  any specified extra arc. Each of 12,13,14 receives exactly once
+  from F.
+* There are no backward arcs among the last five vertices. The entire
+  in-neighborhoods of 15 and 16 are respectively A and K.
+* Each of 17,18,19 has at least five predecessors, with at least one
+  in F, and the aggregate number of F predecessors in these three
+  rows is at most nine.
+* Every arc entering one of 17,18,19 has a common predecessor among F
+  and the rows preceding its head. Every arc going from one of the five
+  rows to F has a common predecessor among F and the rows preceding
+  its tail. These restrictions follow from arc domination and
+  topological order.
+
+All four systems are unsatisfiable. The portable emitter declares one
+Boolean per undetermined arc, enumerates forbidden cycles by fixing
+their least vertex and permuting the rest, and encodes the preceding
+cardinalities. The standard encoding uses integer sums of Boolean
+indicators. The native check uses the same constraints with Boolean
+cardinality operators. Both encodings were checked with Z3. Together
+with the other exclusions this leaves orders 18 through 87. In that
+interval the incidence arguments allow sparse triangle configurations
+and cases of girth at least four. There is no construction of a
+counterexample to the four-cycle assertion in this report.
