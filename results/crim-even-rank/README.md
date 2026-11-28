@@ -1,6 +1,6 @@
 # An exact outcome rule for CRIM
 
-**Lean status:** Not yet formalized in Lean. **Review status:** AI-assisted manuscript; not externally refereed.
+**Lean status:** Lean checks the underlying boundary-word game and proves the even-rank statement for all sizes, via an exact automaton. The manuscript’s closed-form peel-count rule is only partially formalized, and the translation from a separate Ferrers-diagram data type is not formalized. [Lean source and replay](lean/). **Review status:** AI-assisted manuscript; not externally refereed.
 
 [Read the proof](PROOF.md).
 

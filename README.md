@@ -18,20 +18,20 @@ These AI-assisted working proofs were reviewed mathematically. Lean status is li
 
 | Result | Claim | Lean status |
 | --- | --- | --- |
-| [Scheinerman–Ullman fractional Hamiltonicity](results/fractional-hamiltonicity/) | Every 2-tough finite simple graph on at least three vertices has a fractional Hamiltonian solution. | Not yet formalized |
-| [Odd-cycle stacking](results/odd-cycle-stacking/) | The stacking number of C₍₂ₙ₊₁₎ is 5·2ⁿ⁻¹−3 for n ≥ 3, with 4 and 8 for C₃ and C₅. | Not yet formalized |
-| [Even-cycle stacking](results/even-cycle-stacking/) | The stacking number of C₂ₙ is 2ⁿ⁺¹−1 for n ≥ 2. | Not yet formalized |
+| [Scheinerman–Ullman fractional Hamiltonicity](results/fractional-hamiltonicity/) | Every 2-tough finite simple graph on at least three vertices has a fractional Hamiltonian solution. | [Safe deletion and re-embedding Lean checked](results/fractional-hamiltonicity/lean/) |
+| [Odd-cycle stacking](results/odd-cycle-stacking/) | The stacking number of C₍₂ₙ₊₁₎ is 5·2ⁿ⁻¹−3 for n ≥ 3, with 4 and 8 for C₃ and C₅. | [Triangle and pentagon Lean checked](results/odd-cycle-stacking/lean/) |
+| [Even-cycle stacking](results/even-cycle-stacking/) | The stacking number of C₂ₙ is 2ⁿ⁺¹−1 for n ≥ 2. | [Uniform lower bound Lean checked](results/even-cycle-stacking/lean/) |
 | [Odd-cycle clearing](results/odd-cycle-clearing/) | The clearing number of C₍₂ₙ₊₁₎ is 3·2ⁿ−2 for n ≥ 1. | Not yet formalized |
-| [Fejes Tóth’s sausage conjecture](results/sausage-conjecture/) | In dimensions at least five, a line of touching balls minimizes the convex hull volume among finite packings of equal balls. | Not yet formalized |
+| [Fejes Tóth’s sausage conjecture](results/sausage-conjecture/) | In dimensions at least five, a line of touching balls minimizes the convex hull volume among finite packings of equal balls. | [Scalar certificates and circumradius lemma Lean checked](results/sausage-conjecture/lean/) |
 | [Weak tiling by intervals](results/weak-tiling-intervals/) | An explicit finite union of intervals weakly tiles the line but does not tile by translations. | Not yet formalized |
-| [Positive-definite weak tiling](results/positive-definite-weak-tiling/) | A 90-point mask in ℤ/2700 answers two questions negatively using one construction. | Not yet formalized |
-| [Devriendt resistance positivity](results/resistance-positivity/) | A 74-vertex graph of toughness 38/25 has a negative-curvature vertex under every positive conductance assignment. | Not yet formalized |
+| [Positive-definite weak tiling](results/positive-definite-weak-tiling/) | A 90-point mask in ℤ/2700 answers two questions negatively using one construction. | [Finite cyclic counterexample Lean checked](results/positive-definite-weak-tiling/lean/) |
+| [Devriendt resistance positivity](results/resistance-positivity/) | A 74-vertex graph of toughness 38/25 has a negative-curvature vertex under every positive conductance assignment. | [Spanning-tree obstruction and exhibited cut Lean checked](results/resistance-positivity/lean/) |
 | [Burghart’s rooted-tree invariant](results/burghart-tree-invariant/) | Two nonisomorphic rooted trees on 39 vertices have the same invariant M. | [Lean checked from the published recurrences](results/burghart-tree-invariant/lean/) |
 | [Subprime recurrence 2-cycles](results/subprime-two-cycles/) | Divisibility holds when c₁ ≠ 0; it can fail in the literal extension c₁ = 0. | [Main theorem and counterexamples Lean checked](results/subprime-two-cycles/lean/) |
 | [Pittel’s second-moment conjecture](results/pittel-second-moment/) | The normalized second moment diverges for every positive sublinear imbalance. | Not yet formalized |
 | [Bondy’s minimum-degree longest-cycle conjecture](results/bondy-longest-cycle/) | An independent proof of the minimum-degree specialization; not the stronger degree-sum conjecture. | Not yet formalized |
 | [Green’s Problem 39](results/green-39-random-translates/) | With high probability, no fixed multiple of √p translates covers ℤ/pℤ for a random subset of size ⌊√p⌋. | Not yet formalized |
-| [CRIM Conjecture 1](results/crim-even-rank/) | A boundary-word rule classifies normal-play losing positions and implies even Dyson rank. | Not yet formalized |
+| [CRIM Conjecture 1](results/crim-even-rank/) | A boundary-word rule classifies normal-play losing positions and implies even Dyson rank. | [Even Dyson rank Lean checked in boundary words](results/crim-even-rank/lean/) |
 | [CRIM Conjecture 6](results/crim-conway-pair/) | Among nonempty partitions, pair (0,1) occurs exactly for even-by-even hooks; the empty partition also has this pair. | Not yet formalized |
 | [CRIM Conjecture 7](results/crim-meld-thick-hooks/) | Melding losing thick hooks preserves losing play. | Not yet formalized |
 | [CRIM Conjecture 8](results/crim-stack-hooks/) | Stacking a losing position into a losing hook preserves losing play when defined. | Not yet formalized |
@@ -45,4 +45,4 @@ These AI-assisted working proofs were reviewed mathematically. Lean status is li
 | [Alikhani–Peng domination polynomial conjecture](results/alikhani-peng-few-leaf-trees/) | All trees with at most six leaves, a restricted seven-leaf family, and all trees of sufficiently large order with no explicit universal cutoff. The all-tree statement is unresolved here. | Not yet formalized |
 | [Bermond–Thomassen, four directed cycles](results/bermond-thomassen-four-cycles/) | A smallest counterexample at minimum outdegree seven, if one exists, has order 18–87. | Not yet formalized |
 | [Hadamard maximal determinant, order 23](results/hadamard-maximal-determinant-23/) | The normalized maximum lies between 662,671,875 and 689,999,999. | Not yet formalized |
-| [Lih–Wang permanent inequality](results/lih-wang-order-four/) | Order four for the full stated mixing interval, plus a restricted larger-order family. | Not yet formalized |
+| [Lih–Wang permanent inequality](results/lih-wang-order-four/) | Order four for the full stated mixing interval, plus a restricted larger-order family. | [Sum-of-squares identity and matrix reduction Lean checked](results/lih-wang-order-four/lean/) |

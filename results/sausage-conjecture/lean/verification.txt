@@ -1,0 +1,7 @@
+'Sausage.exact_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sausage.least_table_entry' does not depend on any axioms
+'Sausage.strict_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sausage.propagation_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sausage.parity_extension' depends on axioms: [propext, Quot.sound]
+'Sausage.coordinate_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sausage.circumradius' depends on axioms: [propext, Classical.choice, Quot.sound]

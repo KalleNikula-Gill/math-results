@@ -1,0 +1,2 @@
+'OddStack.triangle_exact' depends on axioms: [propext, Quot.sound]
+'OddStack.pentagon_exact' depends on axioms: [propext, Quot.sound]

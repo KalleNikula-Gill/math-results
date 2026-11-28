@@ -1,0 +1,37 @@
+
+theorem quartic_certificate_bound
+    [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+    (a b c d e f g h i : R) :
+    -(L a b c d e f g h i ^ 2) / 28 ≤ permanentY a b c d e f g h i / 256 := by
+  let l := L a b c d e f g h i
+  have hl : 0 ≤ l := by dsimp [l, L]; positivity
+  have heq := published_sos_identity a b c d e f g h i
+  have hpos := sos_nonneg a b c d e f g h i
+  rw [← heq] at hpos
+  by_cases hz : l = 0
+  · have hs : 0 ≤ a^2 ∧ 0 ≤ b^2 ∧ 0 ≤ c^2 ∧ 0 ≤ d^2 ∧ 0 ≤ e^2 ∧
+          0 ≤ f^2 ∧ 0 ≤ g^2 ∧ 0 ≤ h^2 ∧ 0 ≤ i^2 :=
+      ⟨sq_nonneg a, sq_nonneg b, sq_nonneg c, sq_nonneg d, sq_nonneg e,
+        sq_nonneg f, sq_nonneg g, sq_nonneg h, sq_nonneg i⟩
+    obtain ⟨ha,hb,hc,hd,he,hf,hg,hh,hi⟩ := hs
+    have hz' : a^2 + b^2 + c^2 + d^2 + e^2 + f^2 + g^2 + h^2 + i^2 = 0 := hz
+    have z (x : R) (hx : 0 ≤ x^2) (hu : x^2 ≤ 0) : x = 0 :=
+      pow_eq_zero (le_antisymm hu hx)
+    have za : a = 0 := z a ha (by linarith)
+    have zb : b = 0 := z b hb (by linarith)
+    have zc : c = 0 := z c hc (by linarith)
+    have zd : d = 0 := z d hd (by linarith)
+    have ze : e = 0 := z e he (by linarith)
+    have zf : f = 0 := z f hf (by linarith)
+    have zg : g = 0 := z g hg (by linarith)
+    have zh : h = 0 := z h hh (by linarith)
+    have zi : i = 0 := z i hi (by linarith)
+    simp [za,zb,zc,zd,ze,zf,zg,zh,zi,L,permanentY,
+      y00,y01,y02,y03,y10,y11,y12,y13,y20,y21,y22,y23,y30,y31,y32,y33]
+  · have hl' : 0 < l := lt_of_le_of_ne hl (Ne.symm hz)
+    have hp : 0 ≤ l * (permanentY a b c d e f g h i / 256 + l^2 / 28) := by
+      change 0 ≤ 4032 * l ^ 3 + 441 * l * permanentY a b c d e f g h i at hpos
+      linarith only [hpos]
+    have hp' := nonneg_of_mul_nonneg_right hp hl'
+    change -(l^2) / 28 ≤ _
+    linarith only [hp']

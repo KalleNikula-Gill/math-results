@@ -1,6 +1,6 @@
 # Stacking every even cycle
 
-**Lean status:** Not yet formalized in Lean. **Review status:** AI-assisted manuscript; not externally refereed.
+**Lean status:** Partial formalization: Lean proves the all-size lower bound and exact subthreshold obstructions. The matching upper bound is not formalized. [Lean source and replay](lean/). **Review status:** AI-assisted manuscript; not externally refereed.
 
 
 **Theorem.** For n≥2, the stacking number of C₂ₙ is 2ⁿ⁺¹−1.

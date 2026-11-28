@@ -1,6 +1,6 @@
 # Stacking on odd cycles: proof and reproducibility files
 
-**Lean status:** Not yet formalized in Lean. **Review status:** AI-assisted manuscript; not externally refereed.
+**Lean status:** Partial formalization: Lean proves exact stacking numbers 4 for the triangle and 8 for the pentagon. The general formula for larger odd cycles is not formalized. [Lean source and replay](lean/). **Review status:** AI-assisted manuscript; not externally refereed.
 
 
 **Result.** For the ordinary undirected pebbling move (two at a vertex become one at a neighbor), the stacking number is 4 on C3, 8 on C5, and **5·2^(n−1)−3 on every C_(2n+1) with n≥3**. Stacking means moving all surviving pebbles to one vertex, which may be chosen after seeing the initial configuration.

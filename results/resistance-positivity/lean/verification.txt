@@ -1,0 +1,8 @@
+Lean 4.24.0; mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
+Lean replay completed with no diagnostics other than these axiom reports (warningAsError enabled):
+'Resistance.cost_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resistance.graph74_tree_cost_at_least_160' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resistance.graph74_weighted_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resistance.graph74_has_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resistance.displayedCut_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Resistance.displayedCut_components' depends on axioms: [propext, Classical.choice, Quot.sound]

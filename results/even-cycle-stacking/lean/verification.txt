@@ -1,0 +1,2 @@
+'EvenStack.even_cycle_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EvenStack.even_cycle_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

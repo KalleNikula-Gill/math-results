@@ -1,0 +1,9 @@
+name = "crim"
+version = "1.0.0"
+defaultTargets = ["Crim", "BoundaryGame"]
+
+[[lean_lib]]
+name = "Crim"
+
+[[lean_lib]]
+name = "BoundaryGame"

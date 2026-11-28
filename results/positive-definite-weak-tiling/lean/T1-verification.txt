@@ -1,0 +1,5 @@
+'PDWeakTiling.failure_T1' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
