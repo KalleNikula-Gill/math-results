@@ -12,9 +12,9 @@ AI-assisted mathematical work collected by Kalle Nikula-Gill. Each result has it
 
 Start with the README in the result directory. The paper gives the mathematical argument, the supplement contains exact computations used by that argument, and the Lean project records its pinned toolchain and proof dependencies. Machine verification and journal peer review are separate; these manuscripts have not been peer reviewed.
 
-## Proofs and counterexamples without Lean formalization
+## Additional proofs and counterexamples
 
-These AI-assisted working proofs were reviewed mathematically. Some include computer-assisted finite checks. They have not been externally refereed, and no priority claim is made.
+These AI-assisted working proofs were reviewed mathematically. Lean status is listed per result. Some include computer-assisted finite checks. They have not been externally refereed, and no priority claim is made.
 
 | Result | Claim | Lean status |
 | --- | --- | --- |
@@ -26,8 +26,8 @@ These AI-assisted working proofs were reviewed mathematically. Some include comp
 | [Weak tiling by intervals](results/weak-tiling-intervals/) | An explicit finite union of intervals weakly tiles the line but does not tile by translations. | Not yet formalized |
 | [Positive-definite weak tiling](results/positive-definite-weak-tiling/) | A 90-point mask in ℤ/2700 answers two questions negatively using one construction. | Not yet formalized |
 | [Devriendt resistance positivity](results/resistance-positivity/) | A 74-vertex graph of toughness 38/25 has a negative-curvature vertex under every positive conductance assignment. | Not yet formalized |
-| [Burghart’s rooted-tree invariant](results/burghart-tree-invariant/) | Two nonisomorphic rooted trees on 39 vertices have the same invariant M. | Not yet formalized |
-| [Subprime recurrence 2-cycles](results/subprime-two-cycles/) | Divisibility holds when c₁ ≠ 0; it can fail in the literal extension c₁ = 0. | Not yet formalized |
+| [Burghart’s rooted-tree invariant](results/burghart-tree-invariant/) | Two nonisomorphic rooted trees on 39 vertices have the same invariant M. | [Lean checked from the published recurrences](results/burghart-tree-invariant/lean/) |
+| [Subprime recurrence 2-cycles](results/subprime-two-cycles/) | Divisibility holds when c₁ ≠ 0; it can fail in the literal extension c₁ = 0. | [Main theorem and counterexamples Lean checked](results/subprime-two-cycles/lean/) |
 | [Pittel’s second-moment conjecture](results/pittel-second-moment/) | The normalized second moment diverges for every positive sublinear imbalance. | Not yet formalized |
 | [Bondy’s minimum-degree longest-cycle conjecture](results/bondy-longest-cycle/) | An independent proof of the minimum-degree specialization; not the stronger degree-sum conjecture. | Not yet formalized |
 | [Green’s Problem 39](results/green-39-random-translates/) | With high probability, no fixed multiple of √p translates covers ℤ/pℤ for a random subset of size ⌊√p⌋. | Not yet formalized |

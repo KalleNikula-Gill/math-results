@@ -1,0 +1,5 @@
+'SubprimeTwoCycles.exactTwoCycle_divisibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubprimeTwoCycles.zero_first_coefficient_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SubprimeTwoCycles.zero_first_coefficient_composite_inputs_counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
