@@ -1,0 +1,4 @@
+'Hadamard23.witness_sign' does not depend on any axioms
+'Hadamard23.witness_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hadamard23.witness_det_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hadamard23.exists_sign_witness' depends on axioms: [propext, Classical.choice, Quot.sound]

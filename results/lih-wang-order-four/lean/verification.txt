@@ -1,0 +1,12 @@
+Lean 4.24.0; Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7
+All four modules checked with -DwarningAsError=true; exit code 0.
+'LihWangOrderFour.scalar_factor_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LihWangOrderFour.scalar_permanent_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LihWangOrderFour.lih_wang_order_four_of_quartic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LihWangOrderFour.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LihWangOrderFour.centered_permanent_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LihWangOrderFour.published_sos_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LihWangOrderFour.sos_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LihWangOrderFour.quartic_certificate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LihWangOrderFour.matrix_quartic_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LihWangOrderFour.lih_wang_order_four' depends on axioms: [propext, Classical.choice, Quot.sound]

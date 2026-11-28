@@ -1,5 +1,6 @@
 name = "lih_wang_order_four"
 version = "0.1.0"
+defaultTargets = ["LihWangOrderFour"]
 
 [[require]]
 name = "mathlib"
@@ -14,3 +15,6 @@ name = "LihWangScalar"
 
 [[lean_lib]]
 name = "MatrixReduction"
+
+[[lean_lib]]
+name = "LihWangOrderFour"

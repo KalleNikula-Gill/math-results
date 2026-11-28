@@ -32,17 +32,17 @@ These AI-assisted working proofs were reviewed mathematically. Lean status is li
 | [Bondy’s minimum-degree longest-cycle conjecture](results/bondy-longest-cycle/) | An independent proof of the minimum-degree specialization; not the stronger degree-sum conjecture. | [Path-chord packing and degree contradiction Lean checked](results/bondy-longest-cycle/lean/) |
 | [Green’s Problem 39](results/green-39-random-translates/) | With high probability, no fixed multiple of √p translates covers ℤ/pℤ for a random subset of size ⌊√p⌋. | [Witness packing and alignment lemmas Lean checked](results/green-39-random-translates/lean/) |
 | [CRIM Conjecture 1](results/crim-even-rank/) | A boundary-word rule classifies normal-play losing positions and implies even Dyson rank. | [Even Dyson rank Lean checked in boundary words](results/crim-even-rank/lean/) |
-| [CRIM Conjecture 6](results/crim-conway-pair/) | Among nonempty partitions, pair (0,1) occurs exactly for even-by-even hooks; the empty partition also has this pair. | Not yet formalized |
-| [CRIM Conjecture 7](results/crim-meld-thick-hooks/) | Melding losing thick hooks preserves losing play. | Not yet formalized |
-| [CRIM Conjecture 8](results/crim-stack-hooks/) | Stacking a losing position into a losing hook preserves losing play when defined. | Not yet formalized |
-| [CRIM Conjecture 9](results/crim-parity-self-conjugate/) | Classifies the winning parity self-conjugate positions. | Not yet formalized |
+| [CRIM Conjecture 6](results/crim-conway-pair/) | Among nonempty partitions, pair (0,1) occurs exactly for even-by-even hooks; the empty partition also has this pair. | [All hooks and misère-zero classifier Lean checked](results/crim-conway-pair/lean/) |
+| [CRIM Conjecture 7](results/crim-meld-thick-hooks/) | Melding losing thick hooks preserves losing play. | [Meld theorem Lean checked in boundary words](results/crim-meld-thick-hooks/lean/) |
+| [CRIM Conjecture 8](results/crim-stack-hooks/) | Stacking a losing position into a losing hook preserves losing play when defined. | [Stacking theorem Lean checked in boundary words](results/crim-stack-hooks/lean/) |
+| [CRIM Conjecture 9](results/crim-parity-self-conjugate/) | Classifies the winning parity self-conjugate positions. | [Odd-stack winning direction Lean checked](results/crim-parity-self-conjugate/lean/) |
 
 ## Partial results on broader problems
 
 | Problem | Established scope | Lean status |
 | --- | --- | --- |
 | [Alexandersson’s long-cycle excedance interlacing](results/alexandersson-long-cycle-interlacing/) | Strict interlacing in explicit parameter regions, including all cutoffs once n ≥ 64·10³². The remaining finite range is unresolved here. | Restricted theorems Lean-checked; full problem not verified |
-| [Alikhani–Peng domination polynomial conjecture](results/alikhani-peng-few-leaf-trees/) | All trees with at most six leaves, a restricted seven-leaf family, and all trees of sufficiently large order with no explicit universal cutoff. The all-tree statement is unresolved here. | Not yet formalized |
-| [Bermond–Thomassen, four directed cycles](results/bermond-thomassen-four-cycles/) | A smallest counterexample at minimum outdegree seven, if one exists, has order 18–87. | Not yet formalized |
-| [Hadamard maximal determinant, order 23](results/hadamard-maximal-determinant-23/) | The normalized maximum lies between 662,671,875 and 689,999,999. | Not yet formalized |
-| [Lih–Wang permanent inequality](results/lih-wang-order-four/) | Order four for the full stated mixing interval, plus a restricted larger-order family. | [Sum-of-squares identity and matrix reduction Lean checked](results/lih-wang-order-four/lean/) |
+| [Alikhani–Peng domination polynomial conjecture](results/alikhani-peng-few-leaf-trees/) | All trees with at most six leaves, a restricted seven-leaf family, and all trees of sufficiently large order with no explicit universal cutoff. The all-tree statement is unresolved here. | [Rooted polynomial recurrence and stars Lean checked](results/alikhani-peng-few-leaf-trees/lean/) |
+| [Bermond–Thomassen, four directed cycles](results/bermond-thomassen-four-cycles/) | A smallest counterexample at minimum outdegree seven, if one exists, has order 18–87. | [Feedback bounds and incidence calculations Lean checked](results/bermond-thomassen-four-cycles/lean/) |
+| [Hadamard maximal determinant, order 23](results/hadamard-maximal-determinant-23/) | The normalized maximum lies between 662,671,875 and 689,999,999. | [Explicit lower-bound witness Lean checked](results/hadamard-maximal-determinant-23/lean/) |
+| [Lih–Wang permanent inequality](results/lih-wang-order-four/) | Order four for the full stated mixing interval, plus a restricted larger-order family. | [Full order-four inequality Lean checked](results/lih-wang-order-four/lean/) |

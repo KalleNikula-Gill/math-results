@@ -112,7 +112,6 @@ out += f"\ntheorem sos_nonneg [CommRing R] [LinearOrder R] [IsStrictOrderedRing 
 case = sos_nonneg_proofs.pop(0)
 for proof in sos_nonneg_proofs: case=f"(add_nonneg {case} {proof})"
 out += f"  exact {case}\n"
-out += Path(__file__).with_name("scalar.txt").read_text()
 out += Path(__file__).with_name("quartic.txt").read_text()
-out += "\nend LihWangOrderFour\n\n#print axioms LihWangOrderFour.published_sos_identity\n#print axioms LihWangOrderFour.sos_nonneg\n#print axioms LihWangOrderFour.scalar_permanent_gap\n#print axioms LihWangOrderFour.quartic_certificate_bound\n"
+out += "\nend LihWangOrderFour\n\n#print axioms LihWangOrderFour.published_sos_identity\n#print axioms LihWangOrderFour.sos_nonneg\n#print axioms LihWangOrderFour.quartic_certificate_bound\n"
 Path(__file__).with_name("LihWangSOS.lean").write_text(out)

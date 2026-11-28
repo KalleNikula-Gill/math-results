@@ -1,0 +1,3 @@
+'BoundaryGame.exact_outcome' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryGame.even_length_of_losing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BoundaryGame.even_dyson_rank' depends on axioms: [propext, Classical.choice, Quot.sound]

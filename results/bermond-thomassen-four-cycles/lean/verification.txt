@@ -1,0 +1,13 @@
+'Bermond.prefix_lower_bound' depends on axioms: [propext, Quot.sound]
+'Bermond.rank_of_subsequence' depends on axioms: [propext, Quot.sound]
+'Bermond.feedback_row_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bermond.tagged_charges' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'Bermond.diagonal_charges' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'Bermond.pure_source_charges' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'Bermond.cap_table' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Bermond.order_inequality' depends on axioms: [propext, Quot.sound]
+'Bermond.feedback_cap' depends on axioms: [propext, Quot.sound]
+'Bermond.family_cases_four' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'Bermond.girth_five_family_exclusion' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Bermond.local_cycle_omits_source' does not depend on any axioms
+'Bermond.omitted_incidence_count' depends on axioms: [propext, Classical.choice, Quot.sound]

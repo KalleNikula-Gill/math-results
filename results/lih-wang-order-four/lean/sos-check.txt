@@ -1,8 +1,0 @@
-Lean 4.24.0; Mathlib f897ebcf72cd16f89ab4577d0c826cd14afaafc7.
-lake env lean -DwarningAsError=true path/to/LihWangSOS.lean
-The command was run on the identical file before renaming.
-Exit code 0 (real 2m40s).
-'LihWangOrderFour.published_sos_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LihWangOrderFour.sos_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LihWangOrderFour.scalar_permanent_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'LihWangOrderFour.quartic_certificate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
