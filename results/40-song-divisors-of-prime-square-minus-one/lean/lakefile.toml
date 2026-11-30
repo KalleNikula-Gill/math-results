@@ -1,0 +1,7 @@
+name = "result_40_song_divisors_of_prime_square_minus_one"
+version = "0.1.0"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"

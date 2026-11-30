@@ -1,0 +1,95 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{230A}{\ensuremath{\lfloor}}
+\DeclareUnicodeCharacter{230B}{\ensuremath{\rfloor}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\newtheorem{theorem}{Theorem}
+\title{Smaller perimeter does not imply more polyiamond tilings}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two boards of 114 unit triangles for which the one of smaller perimeter has fewer tilings by connected polyiamond pieces. Their adjacency graphs are chains of cycles linked by bridges; both tiling counts have simple closed forms. A second pair shows the failure for outer perimeter, and a separate construction gives hole-free examples.
+\end{abstract}
+This disproves \href{https://oeis.org/A367172/a367172_1.pdf}{Conjecture 4 in the note attached to OEIS A367172}. It predicts that, among boards of the same size, a strictly smaller perimeter gives strictly more tilings by arbitrary edge-connected polyiamond pieces. Tilings are placements on a fixed board; they are not identified under a symmetry of the board. Holes are allowed.
+
+\subsection{The counterexample}\label{the-counterexample}
+
+Both boards contain 114 unit triangles. Their perimeters count the unit edges incident to just one triangle of the board.
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+Board & Triangles & Perimeter & Number of tilings \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+P & 114 & 102 & 1302206856809000058989592724671299584 \\
+Q & 114 & 100 & 1209521609596310360013888670266294272 \\
+\end{longtable}
+
+Thus the board with smaller perimeter has \emph{fewer} tilings.
+
+\subsection{Explicit boards}\label{explicit-boards}
+
+Use lattice basis vectors at 60 degrees. For each integer pair \((i,j)\), let \(U(i,j)\) be the unit triangle with vertices \((i,j),(i+1,j),(i,j+1)\), and \(D(i,j)\) the one with vertices \((i+1,j+1),(i+1,j),(i,j+1)\). The neighbors of \(U(i,j)\) are \(D(i,j),D(i-1,j),D(i,j-1)\). On row \(j=0\), assign index \(2i\) to \(U(i,0)\) and \(2i+1\) to \(D(i,0)\); consecutive indices share an edge.
+
+Write \(U_{i,j}=U(i,j)\) and similarly for \(D\). Use these two sets of triangles, listed in cyclic adjacency order:
+
+\begin{itemize}
+\tightlist
+\item
+  \(C_{12}\): \(D_{0,0}, U_{0,1}, D_{-1,1}, U_{-1,1}, D_{-1,0},
+  U_{-1,0},D_{-1,-1},U_{0,-1},D_{0,-1},U_{1,-1},D_{1,-1},U_{1,0}\). Its row-0 ports are \(U_{-1,0},U_{1,0}\), at indices \(-2,2\).
+\item
+  \(C_6\): \(D_{0,0},U_{0,1},D_{-1,1},U_{-1,1},D_{-1,0},U_{0,0}\). Its row-0 ports are \(D_{-1,0},D_{0,0}\), at indices \(-1,1\).
+\end{itemize}
+
+For P take seven copies of \(C_{12}\) translated by \((5a,0)\) for \(0\le a<7\), filling row 0 between successive right and left ports. For Q take eight copies of \(C_6\) translated by \((5a,0)\) for \(0\le a<8\), similarly fill the gaps, and append 17 consecutive row-0 triangles to the right of the last right port.
+
+The neighbor rule shows each listed cycle has exactly its listed edges and each connector is attached only at the designated ports. Here is a finite replay of that check: compute the three sides of every triangle, count equal pairs, and remove bridges. The included standard-library checker performs this directly with lattice vertices, confirms the graph remains a single connected board before bridges are removed, then verifies the sizes and degrees of all remaining nontrivial components. P has seven 12-cycle components and 36 bridges; Q has eight 6-cycle components and 73 bridges.
+
+P has \(7\cdot12+6\cdot5=114\) vertices and \(7\cdot12+36=120\) edges. Q has \(8\cdot6+7\cdot7+17=114\) vertices and \(8\cdot6+73=121\) edges. For \(n\) triangles with \(e\) shared sides the perimeter is \(3n-2e\).
+
+\subsection{Counting the tilings exactly}\label{counting-the-tilings-exactly}
+
+The tilings are exactly the partitions of the adjacency vertices into connected sets. A bridge contributes a factor of two: for each pair of connected partitions on its two sides, either leave the endpoint blocks separate or join them across the bridge. A simple cycle of length \(c\) contributes \(2^c-c\): the uncut cycle is one partition, all single cuts give that same partition, and every set of at least two cuts gives a distinct partition. Successively cutting the bridges therefore gives \[
+T(P)=2^{36}(2^{12}-12)^7,\qquad
+T(Q)=2^{73}(2^6-6)^8.
+\] These are the exact numbers in the table. Appending matching outward paths of any length \(b\) to both boards multiplies each count by \(2^b\), increases both perimeters by \(b\), and preserves the strict reversal. The checker also verifies the 370-triangle pair with \(b=256\); both counts then have 114 digits.
+
+\subsection{If only the outer boundary is counted}\label{if-only-the-outer-boundary-is-counted}
+
+There is a different counterexample for that convention. Join two copies of \(C_6\) at shifts 0 and 5 as above. Compare with a single \(C_{12}\) with seven triangles appended at its right port. Both boards have 19 triangles. The former has outer perimeter 17 and \(2^8\cdot58^2=861184\) tilings. The latter has total exposed perimeter 19, consisting of outer perimeter 16 and one triangular hole of perimeter 3, and has \(2^7\cdot4084=522752\) tilings. Thus smaller outer perimeter also fails to imply more tilings. The checker computes outer perimeter by flood-filling the exterior independently.
+
+These pairs refute Conjecture 4. They do not claim to settle the separate conjecture about a board achieving the maximum number of tilings among all boards of a given size.
+
+For another explicit version where both boards are hole-free, see the \href{../supplement/HOLE-FREE.md}{750-digit variant} and its independent exact checker.
+
+\subsection{Acknowledgments}\label{acknowledgments}
+
+This work was developed with AI research and writing assistance. The accompanying notes distinguish the scope of the mathematical argument and the separate computational checks.
+
+\end{document}

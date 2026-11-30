@@ -1,0 +1,6 @@
+p=17 q=43 r=7907 K=2245633 coefficient=7
+p=19 q=47 r=14951 K=5352460 coefficient=7
+p=17 q=101 r=7159 K=5669938 coefficient=7
+p=43 q=107 r=47513 K=137930387 coefficient=7
+p=29 q=73 r=47591 K=65580425 coefficient=7
+261 eligible prime pairs through p<3500 replayed exactly

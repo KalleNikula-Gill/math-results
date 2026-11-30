@@ -1,0 +1,8 @@
+digit table False [(1, 4, 3, 4), (4, 6, 3, 4), (2, 7, 4, 3), (1, 6, 5, 2), (5, 8, 4, 3), (3, 8, 2, 5), (2, 6, 2, 5), (4, 5, 2, 5), (3, 4, 3, 4), (1, 5, 4, 3), (1, 3, 2, 5), (7, 8, 5, 2), (2, 5, 5, 2), (2, 3, 3, 4), (4, 7, 5, 2), (6, 8, 3, 4), (1, 7, 3, 4)]
+digit table True [(1, 4, 4, 7), (4, 6, 6, 4), (2, 7, 4, 6), (2, 4, 6, 6), (5, 8, 4, 6), (1, 2, 6, 6), (5, 7, 6, 6), (3, 7, 6, 6), (3, 4, 6, 4), (1, 5, 4, 6), (5, 6, 6, 6), (3, 6, 6, 6), (4, 8, 6, 6), (2, 3, 6, 4), (1, 8, 6, 6), (6, 8, 6, 4), (1, 7, 6, 4)]
+s 4 infinite ladder from 12528150 exact windows 8 individually verified 317 max 317 smallest window (318, 2190)
+s 8 infinite ladder from 13530402 exact windows 18 individually verified 408 max 845 smallest window (284, 720)
+s 5 infinite ladder from 13363360 exact windows 32 individually verified 195 max 195 smallest window (196, 348)
+s 6 infinite ladder from 13363360 exact windows 32 individually verified 147 max 147 smallest window (148, 512)
+s 7 infinite ladder from 13363360 exact windows 32 individually verified 226 max 401 smallest window (174, 348)
+s 10 infinite ladder from 13363360 exact windows 31 individually verified 738 max 1103 smallest window (264, 348)

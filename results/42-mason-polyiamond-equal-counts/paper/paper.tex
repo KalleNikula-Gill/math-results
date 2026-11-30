@@ -1,0 +1,83 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{230A}{\ensuremath{\lfloor}}
+\DeclareUnicodeCharacter{230B}{\ensuremath{\rfloor}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\newtheorem{theorem}{Theorem}
+\title{Equal-area polyiamonds with equal tiling counts and unequal perimeters}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct two polyiamonds, each with $56{,}920{,}531{,}564$ unit triangles, that have exactly the same number of tilings by connected polyiamond pieces despite differing in both perimeter and number of interior vertices. A ledger of 65 finite blocks specifies the boards. The common tiling count is an exact power product with $18{,}772{,}532{,}459$ decimal digits.
+\end{abstract}
+\textbf{Full disproof of Conjecture 1} in the 2024 \href{https://oeis.org/A367172/a367172_1.pdf}{Polyiamond tiling note of Craig Knecht, John Mason and Walter Trump}, attached to A367172. Counts are for a fixed board, not quotiented by rotations or reflections.
+
+\begin{longtable}[]{@{}lrr@{}}
+\toprule\noalign{}
+Quantity & Board P & Board Q \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Unit triangles & 56,920,531,564 & 56,920,531,564 \\
+Exposed unit sides & 45,069,784,264 & 45,181,233,344 \\
+Completely surrounded vertices & 3,486,365,394 & 3,057,149,299 \\
+Tiling count & \(T\) & \(T\) \\
+\end{longtable}
+
+Here \(T\) is one exactly specified positive integer: multiply the powers in the \texttt{common\_count\_factorization} in \href{../supplement/counterpair_large.json}{counterpair\_large.json}. For example, its power of 2 is \(2^{18,075,745,451}\). It has 18,772,532,459 digits. Indeed the sum of the exponents times the base-10 logarithms in the power product lies between 18,772,532,458.57 and 18,772,532,458.58. For this interval the replay computes correctly rounded base-10 logs with 80 significant digits; the total rounding error is less than \(10^{-60}\). The replay also certifies with rational log bounds that its first 24 digits are \texttt{375214071668442624380067}. Its last 24 digits before exactly 1,203,090,746 trailing zeroes are \texttt{746161208634701703544832}, checked by modular exponentiation. The power product is the exact representation used in the proof. The two boards and all products have a compact finite description, so neither the boards nor the decimal expansion needs to be materialized.
+
+\subsection{Geometric construction}\label{geometric-construction}
+
+Use oblique lattice coordinates with basis vectors of angle \(60^\circ\). Triangle \((0,x,y)\) has corners \((x,y),(x+1,y),(x,y+1)\), and triangle \((1,x,y)\) has corners \((x+1,y+1),(x+1,y),(x,y+1)\). The tile adjacency graph of a board joins triangles exactly when they share a side. Tilings by arbitrary connected polyiamond pieces are therefore precisely partitions of this graph's vertices into connected blocks.
+
+The certificate contains 65 ordered finite blocks with signed multiplicities. Repeat every positive multiplicity on board P, and the absolute value of every negative multiplicity on board Q, in listed order. To join an existing board \(S\) to the next block \(B\), let \(h(s,x,y)=2x+y+s\). Choose the maximum of \(S\) and minimum of \(B\) by the tuple \((h,s,x,y)\). Translate \(B\) by integer lattice coordinates until the chosen triangles have equal \(y\) and their heights differ by 4 or 5, whichever is achievable. Add the unique triangle at each intervening height in that common row \(y\).
+
+Indeed in row \(y\) the triangle at height \(t\) is \((r,\lfloor (t-y)/2\rfloor,y)\) with \(r=(t-y)\bmod2\). Each triangle has two same-row neighbors, at heights \(t-1,t+1\), and its third neighbor is at height \(t\). This is immediate from the corner lists. Thus the corridor contacts the old and new boards only at the chosen ends: the blocks occupy disjoint height intervals, and no block can touch a corridor triangle at the same height. All added adjacency edges are bridges. Each intermediate union is an induced edge-connected polyiamond. Finally extend the rightward constant-row tail of the smaller board by 4,194,686,765 triangles with the same rule, making the areas equal.
+
+\subsection{Certificate verification}\label{certificate-verification}
+
+For a block \(B\), let \(n_B,e_B,i_B,t_B\) be its area, number of shared sides, number of vertices incident to all six triangles, and number of connected partitions. Coordinates certify \(n_B,e_B,i_B\) directly by counting triangles, shared sides and corners.
+
+Here is a finite exact method for verifying \(t_B\). For a connected partition, retain all graph edges whose ends are in the same part. This retained set \(F\) is a \emph{flat}: whenever two vertices are joined by a path in \(F\), their shared edges are also in \(F\). Every flat arises from exactly one connected partition, namely its spanning graph's components. In a plane graph, an edge \(e\notin F\) is spanned by \(F\) if and only if its dual edge is a bridge in the spanning dual subgraph on the complements of \(F\). One proof is the cycle--cut correspondence: a path in \(F\) with endpoints of \(e\) gives a cycle in \(F\cup\{e\}\) containing \(e\), hence a dual cut intersecting the complement in only \(e^*\). Conversely a cut in the complement meeting only \(e^*\) extends to a cut of the full dual graph whose other edges are in \(F^*\); the primal edges of that cut decompose into cycles, with one containing \(e\). So \(t_B\) is the number of subsets of plane-dual edges having no bridges.
+
+The packaged standard-library verifier computes rotations, verifies dual face count by Euler's formula and counts precisely these bridgeless edge subsets. It counts all connected subgraphs by subtracting out lower-sized components, then subtracts connected subgraphs whose root bridge-free component is proper. After removing that component, each branch is a connected graph attached by exactly one edge, giving the indicated product recursion. Finally it counts arbitrary bridgeless subgraphs as independent bridgeless components. A separate implementation \href{../supplement/root_audit.py}{root\_audit.py} obtains the same 65 counts by enumerating the simple supports of the dual parallel-edge classes. A class of size \(w\) with non-bridge support edge contributes \(2^w-1\); if that support edge is a bridge it contributes \(2^w-1-w\). Dual loops contribute a factor of two apiece. The \href{../supplement/ROOT-REPLAY.txt}{second audit transcript} and \href{../supplement/linear_fast2.log}{its exact signed input} are included.
+
+A bridge joining two connected graphs multiplies their count product by two: the two endpoint parts can either stay separate or merge across the bridge. Thus the normalized quantity \(t_B/2^{n_B-1}\) is multiplicative in this construction; corridor and padding triangles have normalized count one. The ledger in the JSON expresses each \(t_B\) as a product of small factors. The exact verifier multiplies those factors back to \(t_B\) and then balances signed exponents after subtracting \(n_B-1\) from the power of 2 for each block. The resulting normalized products are identical. Since both boards have the same area, their actual counts are equal to the common integer \(T\).
+
+Cycle rank \(e-n+1\) is additive under bridge joins. An entirely surrounded lattice vertex corresponds to an elementary six-cycle in the adjacency graph, so no such vertex can be newly formed across a bridge; the joining and padding add none. The certificate sums these two statistics with the respective multiplicities. Since the perimeter is \(3n-2e=n+2-2(e-n+1)\), the ranks 5,925,373,651 and 5,869,649,111 give the perimeters in the table. Both advertised invariants differ, and either difference suffices to refute Conjecture 1.
+
+\subsection{Computational supplement}\label{computational-supplement}
+
+In this folder, run \texttt{python\ build\_certificate.py\ counterpair\_large.json} with Python 3. It checks all coordinate blocks, their exact counts, factor products, equal-count identity, construction size and board statistics. Expected output is \href{../supplement/verify_large.log}{verify\_large.log}. The second checker uses locally available SymPy only to independently refactor the small block counts; it is not required for the standard-library replay.
+
+This is not a claim about Conjecture 3 (maximal tiling counts versus minimal perimeter).
+
+\subsection{Acknowledgments}\label{acknowledgments}
+
+This work was developed with AI research and writing assistance. The accompanying notes distinguish the scope of the mathematical argument and the separate computational checks.
+
+\end{document}

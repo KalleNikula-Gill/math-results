@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{A power-of-two condition on tetrahedral numbers}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For positive tetrahedral numbers $T$, the quantity $3T/2+2$ is a power of two exactly when $T$ is $4$, $20$, or $84$. The proof combines a logarithmic bound in a cubic field with three exact rational reductions.
+\end{abstract}
+\textbf{Theorem.} For positive integers \(N\), the tetrahedral number \(T=N(N+1)(N+2)/6\) has \(3T/2+2\) a power of two only for \(N=2,4,7\), giving \(T=4,20,84\), respectively. In particular none exists above \(84\).
+
+The proof uses an explicit form of Matveev's theorem followed by three short rational certificates. The companion standard-library Python verifier checks the numerical certificates with rational arithmetic; it does not invoke a computer algebra system or use floating point.
+
+\section{Reduction and the cubic field}
+With \(x=N+1\), four times \(3T/2+2\) is \(f(x)=x^3-x+8\). We therefore show there is no solution
+
+\[
+f(x)=2^e,\qquad x\ge9.
+\]
+
+Here \(e\) is an integer, and \(e\) is odd by reduction modulo \(3\).
+
+Let \(\theta\) be the unique real root of \(f\) and put \(\beta=(\theta^2+\theta)/2\). The cubic \(f\) is irreducible by the rational-root test; its discriminant is \(-1724\), so the other two roots are conjugate nonreal. In \(K=\mathbb Q(\theta)\) the identities
+
+\[
+\theta^2=2\beta-\theta,\qquad \theta\beta=\beta-4,\qquad
+\beta^2=\beta-2\theta-4
+\]
+
+show that the lattice spanned by \(1,\theta,\beta\) is an order. Its discriminant is \(-1724/4=-431\), which is squarefree, so this is the full ring of integers \(\mathcal O_K\).
+
+Modulo 2, evaluation of \((\theta,\beta)\) at \((0,0),(1,1),(1,0)\), respectively, gives three ring homomorphisms to \(\mathbb F_2\) by the displayed identities. Together they are an isomorphism \(\mathcal O_K/2\mathcal O_K\simeq\mathbb F_2^3\): the images of \(1,\theta,\beta\) are linearly independent. Thus \((2)=\mathfrak p_0\mathfrak p_+\mathfrak p_-\), the three kernels of these residue maps, each of norm 2. Explicit generators, in order, are
+
+\[
+ \pi_0=-2-\theta,\qquad \pi_+=\beta-1,\qquad \pi_-=1+\theta+\beta.
+\]
+
+Each has norm \(2\) by taking the determinant of multiplication in the integral basis, and it vanishes at the indicated kernel. Consequently these three prime ideals are principal.
+
+Write \(v_{\pm}\) for the ideal valuations at \(\mathfrak p_{\pm}\). At \(\mathfrak p_+\), \(\beta\) is a unit and \((\theta-1)\beta=-4\), giving \(v_+(\theta-1)=2\) and \(v_+(\theta+1)=1\). Since \(|\operatorname{Norm}(\theta+1)|=8\) and \(\theta+1\) is not in \(\mathfrak p_0\), we get \(v_-(\theta+1)=2\). In particular, for an odd integer \(x\), if \(x\equiv1\bmod4\) then \(v_-(x-\theta)=1\), by comparing \(x+1\) with \(\theta+1\); if \(x\equiv-1\bmod4\) then \(v_+(x-\theta)=1\).
+
+The norm of \(x-\theta\) is \(f(x)=2^e\), so its ideal factors only over 2. For even \(x\) the only possible factor is \(\mathfrak p_0\). For odd \(x\) both other factors occur, and the preceding paragraph specifies which has exponent 1. Thus \(x-\theta\), up to a unit, is one of
+
+\[
+ \pi_0^e,\qquad \pi_+^{e-1}\pi_-,\qquad \pi_-^{e-1}\pi_+ .
+\]
+
+\section{The positive unit group}
+The element \(\varepsilon=13+6\theta\) has norm \(1\), and its real value lies strictly between \(1/484\) and \(1/400\). The real values of all three \(\pi_i\) lie strictly between \(9/100\) and \(1\). These rational inequalities and the norms of \(\varepsilon,\pi_i\) are checked directly by the companion verifier. We show \(\varepsilon\) generates the real-positive units.
+
+Let \(u=a+b\theta+c\beta\) be a unit with real value in \([\varepsilon,1]\). Its norm is positive and hence \(1\); both other conjugates have absolute value at most \(1/\sqrt{\varepsilon}<22\). At the three roots \(\theta_i\) of \(f\), all \(|\theta_i|<3\) and all \(|f'(\theta_i)|>9\). Indeed the real root is in \((-2.17,-2.16)\) by direct rational substitution. If \(z\) is the upper nonreal root, then \(\operatorname{Re}z=-\theta/2\) is between \(1\) and \(1.1\), and \(|z|^2=-8/\theta\) is between \(3.6\) and \(4\). Hence \(\operatorname{Im}z>3/2\), \(|z-\overline z|>3\), and \(|z-\theta|>3\). The real derivative bound is immediate, and the nonreal bound follows by multiplying the root differences.
+
+The quadratic interpolating the three conjugates \(u_i\) of \(u\) is
+
+\[
+ a+(b+c/2)T+(c/2)T^2
+ =\sum_i \frac{u_i}{f'(\theta_i)}
+       \bigl(T^2+\theta_iT+\theta_i^2-1\bigr).
+\]
+
+Therefore \(|a|<50\), \(|b+c/2|<15\), and \(|c/2|<5\); in particular \(|b|<20\), \(|c|<10\). Testing the integer triples in these ranges for norm \(1\) and real value in \([\varepsilon,1]\) leaves just \((1,0,0)\) and \((13,6,0)\). The verifier even checks this using outward rational enclosures for the real value of each triple. Any positive unit can be multiplied by a suitable integer power of \(\varepsilon\) to put its real value in \([\varepsilon,1]\), so all such units are powers of \(\varepsilon\).
+
+Consequently, for one row \((i,j,F)\) of the list \((0,\varnothing,0),(+,-,1),(-,+,1)\), we have
+
+\[
+ x-\theta=\pi_i^E\pi_j^F\varepsilon^k,\qquad E=e-F,\quad k\in\mathbb Z.
+\]
+
+In the first row the \(j\) factor is absent. The unit is positive by the real signs of the other factors.
+
+\section{An effective bound}
+Put \(Z=2^{e/3}\), and write \(\alpha_i=\pi_i^3/2\). Since \(x\ge9\),
+
+\[
+ (x-1)^3<x^3-x+8<x^3,
+\]
+
+so \(Z<x<Z+1\), \(Z>8\), and \(Z<x-\theta<Z+4\). In the real embedding the quantity
+
+\[
+ \Gamma=\frac{(x-\theta)^3}{2^e}
+       =\alpha_i^E\alpha_j^F\varepsilon^{3k}
+\]
+
+therefore obeys
+
+\[
+ 0<\Gamma-1 <20/Z,\qquad 0<\log\Gamma<12/Z.
+\]
+
+For the first bound, expand \((1+4/Z)^3-1\) and use \(Z>8\); the second follows from \(\log(1+t)<t\) for \(t>0\). Since \(-\log\pi_i<3\) and \(-\log\varepsilon>5\), taking logs of \(x-\theta\) gives
+
+\[
+ |3k|<\frac{e\log2+12/Z+9e}{5}<3e.
+\]
+
+We use Matveev's bound as stated in Theorem 9.4 of \href{https://annals.math.princeton.edu/2006/163-3/p05}{Bugeaud, Mignotte and Siksek (2006)}: for a nonzero \(\prod_{\nu=1}^t\gamma_\nu^{b_\nu}-1\) with positive \(\gamma_\nu\) in a real degree-\(D\) number field, its log absolute value exceeds
+
+\[
+ -1.4\cdot30^{t+3} t^{4.5} D^2 (1+\log D)(1+\log B)
+   A_1\cdots A_t ,
+\]
+
+where \(B=\max|b_\nu|\) and \(A_\nu\ge\max\{D h(\gamma_\nu),|\log\gamma_\nu|,0.16\}\), with \(h\) the absolute logarithmic height.
+
+In this application \(D=3\) and \(t=2\) or \(3\). One can use \(A=15\) for each \(\alpha_i\), and \(A=7\) for \(\varepsilon\). Indeed, the nonreal conjugates of each \(\pi_i\) have absolute value \(\sqrt{2/\pi_i}<5\); its real conjugate is less than 1. Since \(\pi_i\) is integral, \(3h(\pi_i)\le2\log5\). The standard height inequalities \(h(a^3)=3h(a)\), \(h(ab)\le h(a)+h(b)\) yield \(3h(\pi_i^3/2)\le6\log5+3\log2<15\); also \(|\log(\pi_i^3/2)|<10\). Likewise the integral unit \(\varepsilon\) has nonreal conjugates of absolute value below 22, so \(3h(\varepsilon)<2\log22<7\) and \(|\log\varepsilon|<\log484<7\).
+
+Even with these coarse constants the coefficient of \(1+\log B\) is below \(10^{16}\) (use \(3^{4.5}<162\) and \(1+\log3<3\)). With \(B\le3e\) and \(\Gamma\ne1\), the upper bound on \(\Gamma-1\) forces
+
+\[
+ \frac{e\log2}{3}<\log20+10^{16}(1+\log(3e)).
+\]
+
+This implies \(e<10^{20}\). Indeed \(\log2>3/5\); at \(e=10^{20}\) the linear lower bound \(e/5\) already exceeds the right side (use \(\log20<4\), \(\log3<2\), and \(\log10<3\)), and the difference is increasing thereafter.
+
+\section{Three rational reductions}
+Write \(A_i=\log(\alpha_i)/\log\varepsilon\), and let \(\|t\|\) denote distance to the nearest integer. With \(M=10^{20}\), we know \(0<E<M\) and
+
+\[
+ |E A_i+F A_j+3k|<\frac{12}{5}\,2^{-e/3}.
+\]
+
+The following integers give all the needed distance certificates. The symbol \(\varnothing\) means the column is unused.
+
+\[
+\begin{array}{c|c|r|r|r}
+ i&j&h&q&r\\\hline
+ 0&\varnothing&155041744805072328445&157080433716512505086&\varnothing\\
+ +&-&100678234311724409819&131935931517162067834&164905976430335228993\\
+ -&+&149487699645197677025&119600267558397547304&91265083154568717343
+\end{array}
+\]
+
+All three rows have \(M<q<16\cdot10^{19}\). In the even row, \(\gcd(h,q)=1\) and \(M|qA_i-h|<1/2\). Since \(0<E<q\), we have \(\|Eh/q\|\ge1/q\), so the triangle inequality gives
+
+\[
+ \|EA_i\|>\frac1{2q}.
+\]
+
+In either odd row, \(r\) is the nearest integer to \(qA_j\), and
+
+\[
+ |qA_j-r|-M|qA_i-h|>\frac1{20}.
+\]
+
+Here subtracting the integer \(Eh\) and applying the triangle inequality on distance to the integers yields \(\|q(EA_i+A_j)\|>1/20\). Since \(\|qt\|\le q\|t\|\) for integer \(q\), it follows that \(\|EA_i+A_j\|>1/(20q)\). Thus all rows require
+
+\[
+ 2^{e/3}<48q<48\cdot16\cdot10^{19}<2^{73},\qquad e<219.
+\]
+
+The entries in the table can be checked using only bisection for \(\theta\) and the exact rational series bound
+
+\[
+ 2\sum_{\ell=0}^{64}\frac{w^{2\ell+1}}{2\ell+1}
+ \ \le\ \log t\ \le\
+ 2\sum_{\ell=0}^{64}\frac{w^{2\ell+1}}{2\ell+1}
+       +\frac{2w^{131}}{131(1-w^2)},\qquad
+ w=\frac{t-1}{t+1},\quad 1\le t\le2 .
+\]
+
+Multiplying a positive argument by a power of 2 reduces all logarithms to this interval. The Python verifier implements those bounds, with no reliance on a floating-point approximation.
+
+\section{Exact remaining check}
+For the 109 odd exponents \(1,3,\ldots,217\), the only possible \(x\ge9\) is \(1+\lfloor\sqrt[3]{2^e}\rfloor\) by the strict inequalities in Section 3. The verifier uses exact integer bisection for this floor and checks \(x^3-x+8\ne2^e\) for each candidate \(x\ge9\). Finally \(2\le x\le8\) gives precisely \(x=3,5,8\) (with \(e=5,7,9\)), proving the theorem.
+
+
+\end{document}

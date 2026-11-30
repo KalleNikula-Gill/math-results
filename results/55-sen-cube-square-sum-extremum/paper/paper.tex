@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\DeclareUnicodeCharacter{010D}{\v{c}}
+\DeclareUnicodeCharacter{00E1}{\'{a}}
+\DeclareUnicodeCharacter{0151}{\H{o}}
+\title{Largest entries in cube-sum tuples}
+\author{Kalle Nikula-Gill}
+\date{}
+\hypersetup{pdfauthor={Kalle Nikula-Gill}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(A(n)\) be the largest entry in a positive integer \(n\)-tuple whose cube sum is the square of its sum. We prove \(A(n)\sim (4/27)^{1/3}n^{4/3}\), strengthening Sen\'s conjectured lower exponent of \(5/4\). We also give an eventual two-integer range and an infinite family of exact maxima.
+\end{abstract}
+This proves \href{https://oeis.org/A225819}{Balarka Sen's A225819 conjecture}. Write \(A(n)\) for the largest possible entry of a positive-integer \(n\)-tuple satisfying \((\sum_i x_i)^2=\sum_i x_i^3\). We prove
+\[
+A(n)\sim (4/27)^{1/3}n^{4/3}.
+\]
+In particular the conjectured lower exponent \(5/4\) is exceeded, and the exact limiting exponent is \(4/3\).
+
+\section{Upper bound}
+
+The feasible set is nonempty (use \(1,\ldots,n\)). Put \(S=\sum_i x_i\) and \(M=\max_i x_i\). Jensen's inequality gives \(S^2\ge S^3/n^2\), hence \(S\le n^2\) and \(M\le n^{4/3}\). Apply Jensen also to the other \(n-1\) entries (for \(n\ge2\)), and put \(s=S/n^2,\ w=M/n^2\). Then
+\[
+\frac{M^3}{n^4}\le s^2-(s-w)^3\frac{n^2}{(n-1)^2}
+\le s^2-s^3+3w\le \frac4{27}+3n^{-2/3},
+\]
+using \(0\le w\le s\le1\) and the maximum of \(s^2-s^3\).
+
+\section{Integer construction for every sufficiently large length}
+
+Let \(c=(4/27)^{1/3}\), \(\alpha=2/3\), \(a=\lfloor\alpha n\rfloor\), and \(X=\lfloor c n^{4/3}\rfloor\). Start with one \(X\), eight copies of \(a+1\), one \(a+\epsilon\), and \(n-10\) copies of \(a\), taking \(0\le\epsilon\le5\) so the sum \(S\) is a multiple of 6. If \(B\) is the cube sum, then \(D=(S^2-B)/6\) is an integer by \(x^3\equiv x\pmod 6\). In fact
+\[
+S=\alpha n^2+c n^{4/3}+O(n),\qquad
+B=(c^3+\alpha^3)n^4+O(n^3)=\alpha^2 n^4+O(n^3),
+\]
+so \(6D=2\alpha c n^{10/3}+O(n^3)\) is positive for large \(n\).
+
+Write \(D=au+(a+1)v\), choosing \(v\) to be the residue of \(D\) in \([0,a-1]\). Then \(u\) is a nonnegative integer for sufficiently large \(n\), and \(u=O(n^{7/3})\). Replacing a pair \((b,b)\) by \((b+d,b-d)\) adds \(6bd^2\) to the cube sum without changing the sum. Lagrange's four-square theorem allows the four pairs centered at \(a+1\) to contribute \(6(a+1)v\), with deviations less than \(a+1\). For the other contribution let \(g=\lfloor(n-10)/8\rfloor\). For large \(n\), \(g(a-1)^2\ge u\) since that capacity is of order \(n^3\). Split \(u\) into \(g\) summands in \([0,(a-1)^2]\). Express each as four squares and use a separate eight-entry block centered at \(a\). The deviations are at most \(a-1\), retaining positivity. The final cube sum is \(B+6D=S^2\), and the entry \(X\) is unchanged. This proves the claimed asymptotic.
+
+\section{An eventual two-integer range and exact large maxima}
+
+For \(n\ge2\), put \(m=n-1\), let \(b>1\) solve \(2b^3-3b=m\), and set
+\[
+a_*=\frac23(m+b),\quad T=ba_*,\quad y_*=ma_*.
+\]
+The solution \(b\) is unique by strict monotonicity on \((1,\infty)\). We claim \(\lfloor T\rfloor-1\le A(n)\le\lfloor T\rfloor\) for sufficiently large \(n\).
+
+Write \(F(x,y)=(x+y)^2-y^3/m^2-x^3\). The identities \(T+y_*=3a_*^2/2\) and \(m+b^3=9a_*/4\) give \(F(T,y_*)=0\). For fixed \(x=T\), the derivative \(2(T+y)-3y^2/m^2\) is positive up to \(y_*\) and negative after it, so \(F(T,y)\le0\) for \(y\ge0\). A feasible maximum \(M>T\) with other sum \(y\) would give \(F(M,y)\ge0\) by Jensen. But on \([T,M]\), \(F_x(x,y)\le2n^2-3T^2<0\) for large \(n\), as \(M+y\le n^2\) and \(T\sim c n^{4/3}\). This is impossible.
+
+For the lower bound set \(X=\lfloor T\rfloor-1\), \(a=\lfloor a_*\rfloor\), and use the same baseline pattern and congruence adjustment as above. At \(y_*\), decreasing \(x\) from \(T\) to \(X\) increases \(F\) by a positive quantity of order \(n^{8/3}\), because \(1\le T-X<2\) and \(-F_x(x,y_*)\) is of that order across the interval. The new sum of other entries is \(y=y_*+O(n)\). At \((X,y_*)\) we have \(F_y=2(X-T)=O(1)\); also \(F_{yy}=2-6y/m^2=O(1)\) throughout this change. Therefore \(F(X,y)=F(X,y_*)+O(n^2)\). The other entries differ from their mean \(y/m\) by bounded deviations totaling zero, so their cube sum differs from \(y^3/m^2\) by \(O(n^2)\) by expanding each cube. It follows that \(D=(S^2-B)/6\) is positive of order \(n^{8/3}\). The previous decomposition and four-square correction now apply with \(u=O(n^{5/3})\), giving the claimed lower bound.
+
+For every integer \(b\ge2\), the particular length \(n=2b^3-3b+1\) has the exact maximum
+\[
+A(2b^3-3b+1)=\frac43 b^2(b^2-1).
+\]
+Indeed \(a_*=\frac43 b(b^2-1)\) is integral, because 3 divides \(b(b^2-1)\). One \(T\) and \(n-1\) copies of \(a_*\) satisfy the equality. The upper argument works at these lengths without any large-\(n\) qualification: \(T\ge b^4\), \(n\le2b^3\), and \(3b^8>8b^6\) for \(b\ge2\).
+
+For instance, \(b=10^{20}\) gives an 81-digit exact maximum at length \(2\cdot10^{60}-3\cdot10^{20}+1\).
+\end{document}

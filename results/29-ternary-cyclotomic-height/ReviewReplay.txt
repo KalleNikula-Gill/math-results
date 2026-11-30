@@ -1,0 +1,1 @@
+Checked independent arithmetic construction at 9341 odd coprime pairs, including huge multiplier

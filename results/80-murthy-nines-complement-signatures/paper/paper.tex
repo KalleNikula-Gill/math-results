@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2223}{\ensuremath{\mid}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\square}}
+\title{Prime signatures of decimal nine's complements}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+There exists a pair of complementary decimal integers with equal prime signature at every digit length. Every positive exponent occurs in some such signature, but no nonempty signature comprising only even exponents occurs. We give additional obstructions for odd singleton signatures and a block extension for arbitrary matching pairs.
+\end{abstract}
+The questions are posed by Amarnath Murthy in
+\href{https://oeis.org/A087324}{OEIS A087324}. The prime signature of
+\(n>0\) is the multiset of the positive exponents in its prime
+factorization, with the empty multiset for \(1\). For a \(d\)-digit
+positive integer \(n\), its decimal nine's complement is
+\(c(n)=10^d-1-n\). A matching pair requires \(c(n)>0\); an initial zero
+in the complemented numeral is ignored. All examples below have no
+initial zero.
+
+\subsection{Matching pairs}\label{matching-pairs}
+
+Define the \(d\)-digit repunit \[
+R_d=1+10+\cdots+10^{d-1}=\frac{10^d-1}{9}.
+\] The complement of \(2R_d\) is \(7R_d\). The number \(R_d\) is odd,
+and \[
+7\mid R_d\ \Longleftrightarrow\ 10^d\equiv1\pmod7
+\ \Longleftrightarrow\ 6\mid d,
+\] because \(9\) is a unit modulo \(7\), \(10^3\equiv-1\pmod7\), and
+\(10\) and \(10^2\) are not congruent to \(1\pmod7\). Thus whenever
+\(6\nmid d\), both multipliers add one prime not dividing \(R_d\), with
+exponent \(1\), to the very same exponent multiset. The integers
+\(2R_d\) are strictly increasing with \(d\), so there are infinitely
+many. This family matches \emph{exactly} when \(6\nmid d\): otherwise
+\(7R_d\) has the same number of distinct prime factors as \(R_d\), and
+\(2R_d\) has one more.
+
+In fact, there is a matching pair at \textbf{every} digit length, with
+both members having that length. When \(6\mid d\), put \(C=(10^d-1)/7\).
+Then \(C\) is a positive integer coprime to \(10\), so \(2C\) and \(5C\)
+have the same signature: both adjoin a fresh exponent \(1\) to the
+signature of \(C\). These are the \(d\)-digit numbers obtained by
+repeating the blocks ``285714'' and ``714285'', as is seen from
+\(999999/7=142857\). For example, the two blocks can each be repeated
+\(166667\) times to obtain a matching pair of \(1{,}000{,}002\)-digit
+integers.
+
+The same idea also shows that \textbf{every positive exponent occurs in
+some matching signature}, although not every complete signature occurs.
+Given \(e\ge1\), set \(M=2^e+5^e\). Since \(\gcd(M,10)=1\), take any
+\(d\) divisible by the multiplicative order of \(10\) modulo \(M\). Then
+\(C=(10^d-1)/M\) is a positive integer coprime to \(10\), and \(5^eC\)
+and \(2^eC\) have the same signature, that of \(C\) with an additional
+exponent \(e\). The first has \(d\) digits, because \(5^e/M\ge 5/7\);
+its complement may start with zeros, which do not affect the signature.
+
+\subsection{Signatures that cannot
+occur}\label{signatures-that-cannot-occur}
+
+In fact, no nonempty signature consisting entirely of even exponents
+occurs. Matching integers with that signature would both be positive
+squares. If \(d\ge2\), their sum \(10^d-1\) is \(3\pmod4\), impossible
+for two squares. If \(d=1\), the sum is \(9\); reducing modulo \(3\),
+both positive squares must be divisible by \(3\) and thus each is at
+least \(9\). For example, the prime signature \(\{2\}\) never occurs.
+Under the empty-signature convention, that signature is absent as well:
+it would require the pair \(1,1\).
+
+\subsection{Odd singleton signatures that never
+occur}\label{odd-singleton-signatures-that-never-occur}
+
+There are systematic obstructions that have nothing to do with squares.
+Suppose \(a\) is odd and that a pair has singleton signature \(\{a\}\).
+Each member is an \(a\)-th power of a prime. Their sum is odd, so the
+even member is \(2^a\), and the other is \(r^a\) for an odd prime \(r\).
+Write the equation as \[
+10^d=1+2^a+r^a.
+\] If any odd prime \(\ell\) divides both \(a\) and \(d\), put
+\(j=a/\ell,\ U=10^{d/\ell},\ V=r^j\). It would follow that
+\(U^\ell-V^\ell=2^{\ell j}+1>0\), and hence \(U\ge V+1\). But \[
+U^\ell-V^\ell\ \ge\ (V+1)^\ell-V^\ell
+\ \ge\ \ell V^{\ell-1}
+\ \ge\ \ell 3^{j(\ell-1)}
+\ >\ 2^{\ell j}+1
+\] since \(3^{\ell-1}>2^\ell\) for every \(\ell\ge3\). This is a
+contradiction.
+
+\textbf{Every \(a\equiv5\pmod{20}\) is absent as a singleton signature.}
+Modulo \(41\), \(2^a\equiv32\). The values of \(10^d-1-2^a\pmod{41}\) as
+\(d\) runs through its five residue classes modulo \(5\), starting with
+\(0\), are \(9,18,26,24,4\). The fifth powers modulo \(41\) are
+\(0,1,3,9,14,27,32,38,40\), so \(r^a\) can be among the five values only
+if \(5\mid d\). Since \(5\mid a\), the gap argument applies. In
+particular, the odd singleton signature \(\{5\}\) never occurs.
+
+\textbf{A safe-prime obstruction.} Let \(\ell>5\) be prime with
+\(\ell\equiv1\pmod4\) and suppose \(P=2\ell+1\) is prime. Then the
+singleton signature \(\{a\}\) is absent for \textbf{every positive
+multiple} \(a\) of \(\ell\). It is enough to handle \(a=\ell j\) odd,
+since even \(a\) was excluded separately. As \(P\equiv3\pmod8\), the
+supplementary law of quadratic reciprocity gives
+\(2^\ell\equiv-1\pmod P\) by Euler's criterion. Since \(j\) is odd,
+\(1+2^a\equiv0\pmod P\), so \(10^d\equiv r^a\pmod P\). If \(r=P\) this
+is impossible; otherwise \(r^\ell\equiv\pm1\pmod P\). The order of
+\(10\) modulo \(P\) is therefore a divisor of \(2d\); it is also a
+divisor of \(2\ell\), and is not \(1\) or \(2\) since
+\(10\not\equiv\pm1\pmod P\). Consequently \(\ell\mid d\), and the gap
+argument finishes the proof.
+
+Small examples include \(\ell=29,41\), with \(P=59,83\) respectively.
+One much larger explicit odd exponent ruled out is \[
+2870377039889727698798465402950535629323579294894690953917481.
+\] It and twice it plus one are both prime. The optional verifier gives
+a five-line exact primality certificate for this 61-digit example, and
+verifies the needed modular identity directly. The absent singleton
+signature has this integer as its \textbf{exponent}, not as its sole
+prime factor.
+
+\subsection{Digit-block extension}\label{digit-block-extension}
+
+Every positive matching pair generates more matching pairs by repeating
+its decimal digit block. Suppose \(1\le u,v<10^m\), \(u+v=10^m-1\), and
+\(u,v\) have the same signature. Choose \(u\) to have \(m\) digits (at
+least one of the two does), and pad \(v\) to \(m\) digits if needed. Put
+\(Q=10^m\) and \[
+L=\mathop{\mathrm{lcm}}_{\ell\mid uv,\ \ell\ \mathrm{prime}} \ell(\ell-1),
+\qquad
+B_t=1+Q+\cdots+Q^{t-1}.
+\] Take the empty lcm as \(1\). For every \(t\equiv1\pmod L\),
+\(B_t\equiv1\pmod\ell\) for all primes \(\ell\mid uv\). If
+\(Q\equiv0\pmod\ell\), this is automatic; if \(Q\equiv1\pmod\ell\), use
+\(t\equiv1\pmod\ell\); otherwise \(\ell-1\mid t-1\) yields
+\((Q^t-1)/(Q-1)\equiv1\pmod\ell\). Hence \(\gcd(B_t,uv)=1\). The
+\(mt\)-digit integer \(uB_t\) has complement \(vB_t\), and both
+signatures are the original common signature with the same exponents of
+\(B_t\) adjoined. This proves infinitely many matching pairs without
+asserting that the original fixed signature recurs.
+
+For instance, \(14+85=99\), where \(14=2\cdot7\) and \(85=5\cdot17\).
+Thus repeating the two-digit blocks ``14'' and ``85'' for any
+\(t\equiv1\pmod{28560}\) gives another matching pair. At \(t=28561\)
+these are 57,122-digit integers with identical signatures. The simpler
+all-2 and all-7 pair can be taken to have 1,000,003 digits each.
+
+\end{document}

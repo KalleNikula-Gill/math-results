@@ -1,0 +1,5 @@
+'flatPeriod' depends on axioms: [propext, Quot.sound]
+'twoStep' depends on axioms: [propext, Quot.sound]
+'reducedStep' depends on axioms: [propext, Quot.sound]
+'strictReduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'normalizedOuterParity' depends on axioms: [propext, Quot.sound]

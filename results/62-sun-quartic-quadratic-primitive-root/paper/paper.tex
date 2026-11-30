@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\DeclareUnicodeCharacter{010D}{\v{c}}
+\DeclareUnicodeCharacter{00E1}{\'{a}}
+\DeclareUnicodeCharacter{0151}{\H{o}}
+\title{A counterexample to the quartic--quadratic primitive-root conjecture}
+\author{Kalle Nikula-Gill}
+\date{}
+\hypersetup{pdfauthor={Kalle Nikula-Gill}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The prime \(71\) refutes the primitive-root clause of Sun\'s quartic--quadratic conjecture. The proof enumerates the eligible primes and gives an exact modular obstruction for each.
+\end{abstract}
+The prime \textbf{\(p=71\)} refutes the primitive-root clause of \href{https://oeis.org/A344174}{A344174}. None of the primes below 71 of the form \(x^4+y^2\), with \(x,y\) positive integers and \(y+1\) prime, is a primitive root modulo 71.
+
+\textbf{Complete enumeration.} The case \(x=0\) gives a square and cannot contribute a prime; negative \(x\) do not change \(x^4\). Since \(3^4=81\), the only possible \(x\) are 1 and 2. Since \(x^4+y^2\le70\) and \(x\ge1\), one has \(y\le8\); requiring \(y+1\) prime leaves \(y=1,2,4,6\). The eight sums are
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lllll}\toprule
+\(x\) & \(y=1\) & \(y=2\) & \(y=4\) & \(y=6\)\\
+\midrule
+1 & 2 & 5 & 17 & 37\\
+2 & 17 & 20 & 32 & 52\\
+\bottomrule\end{tabular}}
+\end{center}
+
+Thus the eligible prime set is exactly \(\{2,5,17,37\}\).
+
+\textbf{Orders.} A primitive root modulo 71 has order 70. The four possible orders here are
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{ll}\toprule
+\(q\) & Exact multiplicative order modulo 71\\
+\midrule
+2 & 35\\
+5 & 5\\
+17 & 10\\
+37 & 7\\
+\bottomrule\end{tabular}}
+\end{center}
+
+For direct modular checks, \(2^5=32\), \(2^7\equiv57\), \(2^{28}\equiv5\), so \(2^{35}\equiv1\) while neither \(2^5\) nor \(2^7\) is 1. Also \(5^5=3125\equiv1\). Since \(17^2\equiv5\) and \(17^5\equiv-1\), \(17\) has order 10. Finally \(37^2\equiv20,\ 37^4\equiv45,\ 37^5\equiv32\), so \(37^7\equiv32\cdot20\equiv1\), giving order 7. Hence no eligible prime has order 70.
+
+This does \textbf{not} refute the weaker quadratic-nonresidue statement: \(17^{35}\equiv-1\bmod71\).
+
+The exact standard-library verification is:
+
+    python verify.py
+
+\subsection{Three further exact prime fields}
+
+The same exhaustive positive-pair check gives three more failures. In each row the entries are \(q:\operatorname{ord}_p(q)\), including every eligible \(q<p\).
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{ll}\toprule
+\(p\) & Complete eligible primes and orders\\
+\midrule
+89 & \(2:11,\ 5:44,\ 17:44,\ 37:8\)\\
+151 & \(2:15,\ 5:75,\ 17:75,\ 37:75,\ 97:75,\ 101:50\)\\
+229 & \(2:76,\ 5:114,\ 17:19,\ 37:57,\ 97:114,\ 101:76,\ 181:114\)\\
+\bottomrule\end{tabular}}
+\end{center}
+
+The verifier checks all four rows by the bounds \(x^4\le p-2\), \(y^2\le p-1-x^4\), trial division, and exact modular powers. It also tests all smaller primes \(p>5\), so that 71 is the first counterexample.
+\end{document}

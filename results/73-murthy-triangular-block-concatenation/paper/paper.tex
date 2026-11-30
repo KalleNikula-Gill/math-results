@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Divisible concatenations of triangular blocks}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The $n$ consecutive integers between two successive triangular numbers can always be reordered so that their decimal concatenation is divisible by $n$. The proof separates the factors $2$ and $5$, builds local residue sets, and handles the small cases explicitly.
+\end{abstract}
+\textbf{Theorem.} For each positive integer \(n\), the \(n\) consecutive integers
+
+\[
+ A=T(n-1)+1,\quad A+1,\quad\ldots,\quad T(n)=A+n-1
+\]
+
+can be permuted so that their base-10 concatenation is divisible by \(n\).
+
+There is a uniform proof for \(n\ge324\), and already for every \(n\ge23\) whose tokens have one digit length. The remaining 24 rows are given explicit, short witnesses in Section 5.
+
+\section{A five-token additive lemma}
+For any odd modulus \(e>1\) and unit \(B\bmod e\), define \(w_0=0\) and \(w_j=1+B+\cdots+B^{j-1}\) for \(j\ge1\). Then
+
+\[
+ S(B,e)=\left\{\sum_{j=0}^{4}\pi(j) w_j\bmod e:
+                      \pi\in\operatorname{Sym}(\{0,1,2,3,4\})\right\}
+\]
+
+has at least \(\min(7,e)\) elements.
+
+The six permutations in the first three positions, relative to the reference permutation and up to a common sign, give
+
+\[
+ \{0,1,B,B+2,2B+1,2B+2\}.
+\]
+
+Two of these coincide only if \(B\) is \(0,1,-1,-2\), or \(-1/2\bmod e\), by inspecting the linear differences and using that 2 is invertible. The first case is not a unit. If none coincide, the triple gives six distinct residues and \(e\ge7\). Swapping the remaining two consecutive values adds a translate by \(B^3\), up to sign, to this six-element set. Because \(B^3\) generates the additive cyclic group and the set is proper, it cannot be invariant under this translate. This gives seven residues.
+
+In the four exceptional cases, direct substitution gives the following short certificate. Each listed permutation in position order \(j=0,1,2,3,4\) gives the seven consecutive sums beginning with the specified value. The scaling by 8 in the last row is a unit.
+
+
+\begin{center}\small
+\begin{tabular}{p{0.12\linewidth}p{0.16\linewidth}p{0.42\linewidth}p{0.20\linewidth}}\toprule
+\(B\) & Weights, scaled by 8 in the last row & First sum & Seven permutations\\
+\midrule
+\(1\) & \(0,1,2,3,4\) & \(10\) & 43210, 34210, 34120, 24310, 23410, 23401, 14320\\
+\(-1\) & \(0,1,0,1,0\) & \(1\) & 20314, 10324, 01324, 01234, 01243, 02143, 03142\\
+\(-2\) & \(0,1,-1,3,-5\) & \(-22\) & 21304, 12304, 20314, 13204, 02314, 10324, 01324\\
+\(-1/2\) & \(0,8,4,6,5\) & \(28\) & 40312, 40213, 41302, 40123, 30412, 30421, 30214\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Seven consecutive values give at least \(\min(7,e)\) residues.
+
+We use the following consequence of \textbf{Kneser's addition theorem}. In \(\mathbf Z/e\mathbf Z\), consider \(k\) translates and unit multiples of these five-position sets, allowing different bases for different sets. If \(6k\ge e-1\), their sum is the full group. The assertion is automatic for \(e=1\). Otherwise, if the sum is not full, quotient by its stabilizer, with quotient order \(f>1\). Kneser's theorem bounds the projected sum size below by
+
+\[
+ 1+\sum_{i=1}^k (|S_i\bmod f|-1)
+ \ \ge\ 1+k(\min(7,f)-1).
+\]
+
+If \(f\le7\), this is at least \(f\) because \(k\ge1\); otherwise \(6k\ge e-1\ge f-1\). Both contradictions prove the consequence.
+
+\section{Fix the factors 2 and 5 by at most two suffix tokens}
+Let \(n\ge23\) and write
+
+\[
+ n=D n_0,\qquad D=2^\alpha5^\beta,\qquad \gcd(n_0,10)=1.
+\]
+
+Let \(d\) be the smallest decimal digit length of a token. The ratio \((A+n-1)/A\) is less than 2, so there are either one digit length \(d\), or two consecutive lengths \(d,d+1\). Also \(d\ge3\), \(n^2\le4A<4\cdot10^d\), and \(25^d>4\cdot10^d,\ 16^d>4\cdot10^d\). Thus \(5^d>n\) and \(2^{2d}>n\), giving \(\beta\le d\) and \(\alpha\le2d\).
+
+Call a digit-length group containing the largest number of tokens the \textbf{majority group}; its size is at least \(n/2\). If \(D=1\) there is no suffix constraint and we fix no suffix. Otherwise, if \(n_0>1\), then \(n_0\ge3\) and \(D\le n/3\), so this group of consecutive integers contains a multiple of \(D\). If \(D>1\) and \(n_0=1\), the entire interval contains one. When \(D>1\), put such a multiple last, and if \(\alpha\le d\) this is the only fixed suffix token needed.
+
+If \(\alpha>d\), put a separate multiple of \(2^{\alpha-d}\) in the penultimate position. This may also be selected from the majority group: since \(n/2\ge 2^{d-1}2^{\alpha-d}\) and \(2^{d-1}\ge4\), the group contains more than one such multiple. In either case, the selected suffix ensures divisibility by \(D\), regardless of all earlier tokens. For the two-token suffix, the penultimate value is multiplied by a power of 10 divisible by \(10^d\), and all earlier ones by a power divisible by \(10^{2d}\). If \(n_0=1\) nothing more is needed. Henceforth assume \(n_0>1\); all suffix tokens were chosen from the majority group.
+
+\section{Normalize the other modulus; two kinds of group}
+Let \(B_i=10^{d_i}\) for each digit length present and set
+
+\[
+ \delta=\gcd(n_0,\{B_i-1\}_i),\qquad m=n_0/\delta,
+ \qquad c_i=(B_i-1)/\delta.
+\]
+
+Every concatenation is 0 modulo \(\delta\): all \(B_i\) are 1 modulo \(\delta\), so its residue there is the sum of the \(n\) consecutive tokens, divisible by \(\delta\) since \(\delta\mid n\) and \(\delta\) is odd. If \(m=1\) we are done.
+
+Form disjoint groups of tokens, concatenate each group as an internal block, and place the blocks and remaining singletons in any fixed order before the fixed suffix. Internal permutations preserve the total digit length of each block. The effect of changing a block is therefore independent of all others and is multiplied by a fixed external power of 10. After dividing all effects by \(\delta\), we work in \(\mathbf Z/m\mathbf Z\), where external decimal factors are units. If the attainable sum of normalized changes is all residues, it can cancel the initial concatenation divided by \(\delta\), giving divisibility by \(n_0\) as well as by \(D\).
+
+\textbf{Pure blocks.} For five tokens \(x,x+s,\ldots,x+4s\) of one digit length, their block value in order \(\pi\) is \(\sum_j(x+s\pi(j))B_i^j\), counting \(j\) from the right. Its variation from a fixed order, divided by \(\delta\), is a translate of a unit multiple of \(s c_i S(B_i,m)\). Indeed \(B_i^j=1+(B_i-1)w_j\), and the term not involving \(w_j\) is order-independent. If \(h\mid m\), \(h\mid s c_i\), and \(s c_i/h\) is a unit modulo \(m/h\), these changes lie in the multiples of \(h\) subgroup. Any collection of \(k\) such blocks with \(6k\ge m/h-1\) fills that subgroup by Section 1, after division by \(h\). If \(m/h=1\) it is trivial.
+
+\textbf{Mixed block.} With two lengths, use \(t=2\lceil\sqrt h\rceil\) consecutive tokens of one length with base \(B_i\), and one marker of the other length with base \(B_j\), where \(h\mid m\), \(h\mid c_i\), and \(c_j\) is a unit modulo \(h\). Its normalized changes attain all residues modulo \(h\). Indeed \(B_i\equiv1\bmod\delta h\), so placing a subset before the marker changes the block value, relative to putting the marker first, by
+
+\[
+ (B_j-1)\sum_{\text{tokens placed before the marker}}x
+                       \pmod{\delta h}.
+\]
+
+After division by \(\delta\), the coefficient \(c_j\) and the external decimal factor are units modulo \(h\). Take subsets of exactly \(k=t/2\) tokens. Their sums run through an interval of \(k^2+1\ge h+1\) integers: for an increment \(kb+r\) over the smallest sum, with \(0\le r<k\), increase the first \(k-r\) chosen indices by \(b\) and the last \(r\) by \(b+1\). These are valid distinct indices (if \(b=k\) then \(r=0\)). Hence the changes cover modulo \(h\le m\le n\). For disjoint pure blocks filling multiples of \(h\) and a mixed block filling mod \(h\), the combined changes fill all of \(\mathbf Z/m\mathbf Z\).
+
+\section{Produce enough disjoint blocks}
+A run of consecutive tokens or an arithmetic run of a fixed step can be split into five-token blocks leaving at most four unused.
+
+\textbf{One length, \(n\ge23\).} The relevant \(c_i\) is a unit modulo \(m\) by the definition of \(\delta\). If \(D=1\) there is no fixed suffix, and \(k=\lfloor n/5\rfloor\) pure blocks of step 1 satisfy \(6k\ge n-1\ge m-1\). If \(D>1\), after removing at most two suffix tokens at most three runs remain; hence \(k\ge(n-14)/5\). Now \(m\le n/2\), and \(6(n-14)/5\ge n/2-1\) for \(n\ge23\).
+
+For two digit lengths assume \(n\ge324\). For every mixed block below, \(t\le2\sqrt n+2\). Let \(i\) be the majority length, \(j\) the minority length, and \(L\) the majority size. Put \(h_i=\gcd(c_i,m),\,h_j=\gcd(c_j,m)\). Their gcd is 1 by the choice of \(\delta\), so the opposite coefficient is a unit at each of these moduli.
+
+\textbf{Case A: \(h_i>1\).} Use a minority marker and a run of \(t\) consecutive majority tokens for the mixed block. Such a run exists: the free majority has at most three runs and size at least \(n/2-2\), so its longest run has size at least \((n/2-2)/3\ge t\). Removing the mixed-block run leaves at most four majority runs. There are at least \((n/2-2-t-16)/5\) remaining pure majority blocks of step 1. Thus
+
+\[
+ 6k\ge 3n/5-(12/5)\sqrt n-24
+      \ge n/3-1\ge m/h_i-1,
+\]
+
+using that \(h_i>1\) is odd. The pure blocks fill the multiples of \(h_i\) and the mixed block fills mod \(h_i\).
+
+\textbf{Case B: \(h_i=h_j=1\).} No mixed block is required. There are at most three majority runs and one minority run after the suffix. At least \((n-18)/5\) pure blocks of step 1 are available, all with unit coefficients, and \(6(n-18)/5\ge m-1\).
+
+\textbf{Case C: \(h_i=1<h_j\).} If \(L\ge5n/6+14\), then the majority alone supplies \(k\ge(L-14)/5\) pure blocks and \(6k\ge n\). Otherwise the minority length exceeds \(n/6-14\). Use a majority marker and \(t=2\lceil\sqrt{h_j}\rceil\) consecutive minority tokens (take them from an end of its run). This is possible since \(n/6-14\ge2\sqrt n+2\ge t\) and there are no suffix holes in the minority. The mixed block fills modulo \(h_j\), since \(c_i\) is a unit. If \(h_j=m\) that already finishes. Otherwise we fill the subgroup as follows.
+
+
+\begin{itemize}
+
+\item If \(h_j\ge11\), the leftover minority run provides at least \((n/6-14-t-4)/5\) pure blocks of step 1. Then
+\end{itemize}
+\[
+     6k\ge n/5-24-(12/5)\sqrt{h_j}\ge m/h_j-1.
+  \]
+
+For the second inequality, put \(u=\sqrt{h_j}\). Since the proper quotient \(m/h_j\) is odd, \(u\in[\sqrt{11},\sqrt{n/3}]\). The convex function \(n/u^2+(12/5)u\) attains its maximum on this interval at one of the endpoints. The endpoint bounds \(n/11+8\) and \(3+(7/5)\sqrt n\) are each at most \(n/5-23\) for \(n\ge324\). The pure blocks therefore fill the multiples of \(h_j\).
+
+
+\begin{itemize}
+
+\item If \(h_j\le9\), group majority tokens into runs of step \(h_j\) (within residue classes modulo \(h_j\)). Deleting the majority marker and at most two suffix tokens leaves at most \(h_j+3\le12\) runs. There are at least \((n/2-3-48)/5\) pure blocks of step \(h_j\), with
+\end{itemize}
+\[
+  6k\ge 3n/5-306/5\ge n/3-1\ge m/h_j-1.
+  \]
+
+Dividing each normalized coefficient \(h_j c_i\) by \(h_j\) gives a unit, so they fill the same subgroup.
+
+All other size inequalities in the three cases follow directly by substituting \(x=\sqrt n\ge18\). In all cases the normalized changes fill modulo \(m\). This completes the uniform proof.
+
+\section{Explicit remaining witnesses}
+For \(23\le n<324\), the smallest token is at least 254 and the largest at most 52,326. Hence the only possible digit boundaries are 1,000 and 10,000, which occur at \(n=45,141\) respectively (compare \(T(44),T(45)\) and \(T(140),T(141)\)). The remaining rows are exactly \(1\le n\le22\) and \(45,141\).
+
+Start each row in increasing order. The following are the only changes needed; for all unlisted rows among these 24, use the increasing order. When both changes are listed, first do the move, then the swap. Entries in the swap column are token values.
+
+
+\begin{center}\small
+\begin{tabular}{p{0.18\linewidth}p{0.14\linewidth}p{0.60\linewidth}}\toprule
+\(n\) & Move to end & Swap\\
+\midrule
+2 & --- & 2, 3\\
+4 & 8 & ---\\
+6 & --- & 16, 21\\
+7 & --- & 22, 24\\
+10 & --- & 50, 55\\
+12 & --- & 68, 78\\
+13 & --- & 80, 81\\
+14 & 92 & 93, 94\\
+17 & --- & 138, 140\\
+18 & --- & 154, 171\\
+19 & --- & 172, 186\\
+20 & --- & 200, 210\\
+21 & --- & 211, 216\\
+22 & --- & 242, 253\\
+141 & --- & 9871, 9875\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+These explicit residues are checked by \(r\leftarrow(r\,10^{\operatorname{digits}(x)}+x)\bmod n\) on the indicated order; the included short program verify\_small.py performs exactly this check. For example, for \(n=141=3\cdot47\) the increasing row is already 0 modulo 3. Modulo 47 its short and long portions are respectively 4 and 9, using bases 36 and 31, and the full increasing row is 25. The swap increases it by \(4(36^{128}-36^{124})31^{12}\equiv22\bmod47\), giving 0. The increasing row for \(n=45\) ends in 1035 and is divisible by 5 and 9.
+
+The uniform arguments and these explicit rows prove the theorem for every positive integer \(n\).
+
+\section{A compact enormous example}
+Take \(n=10^{100}-1\) and concatenate the tokens in increasing order, without any moves or swaps. Each token has 200 digits: the smallest exceeds \(10^{199}\) and the largest is below \(10^{200}\). Thus the concatenation has exactly \(200(10^{100}-1)\) digits. Modulo \(n\), each place multiplier \(10^{200}\) is 1; the concatenation is congruent to the sum of its \(n\) consecutive tokens. As \(n\) is odd, this sum is a multiple of \(n\). The same example works for \(n=10^k-1\) for every positive integer \(k\).
+
+
+\end{document}

@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\title{Large gaps in Murthy's prime-signature sequence}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Murthy's greedy sequence of coprime successors with a different prime signature has a gap of $11$, disproving the proposed maximum of $7$. A local reachability lemma and explicit arithmetic certificates give further gaps of $53$ and $103$.
+\end{abstract}
+The greedy sequence in \href{https://oeis.org/A077214}{OEIS A077214} has consecutive terms \(14{,}986{,}230\) and \(14{,}986{,}241\). Their difference, \(11\), exceeds the conjectured maximum of \(7\).
+
+For a positive integer, define its signature as the sorted list of the exponents in its prime factorization. The greedy rule takes the least larger integer coprime to the current one and with a different signature.
+
+\textbf{Reachability.} The initial terms are \(1,2,9\): the numbers 3, 5, 7 have the same signature as 2, and 4, 6, 8 are not coprime to 2. Every prime \(p>7\) occurs. Indeed the sequence is well-defined and unbounded: from a composite current term any sufficiently large prime is eligible; from an odd prime \(x\), \(x+1\) is a coprime composite and eligible, and the cases 1 and 2 were just handled. If a prime \(p>7\) were skipped, there would be a step \(x<p<y\). If \(x\ge9\) is composite, \(p\) is eligible from \(x\), contradiction. If \(x\ge9\) is prime, then \(x+1\) is eligible and less than \(p\), again a contradiction. Since the sequence has already reached 9, these exhaust the possibilities.
+
+Put \(x=14{,}986{,}230\). Its predecessor in the integers, \(x-1=14{,}986{,}229\), is a prime, hence appears. The immediate integer successor \(x\) is coprime to that prime and composite, so the next term of the sequence is \(x\).
+
+The exact factorizations are \[
+\begin{aligned}
+ x&=2\cdot3\cdot5\cdot7\cdot71363,\\
+ x+1&=13\cdot17\cdot19\cdot43\cdot83,\\
+ x+11&=541\cdot27701.
+\end{aligned}
+\] The first two have the same signature, so the offset 1 is rejected. Every offset 2 through 10 is divisible by one of \(2,3,5,7\), hence rejected for noncoprimality. At offset 11 none of the prime factors of \(x\) divides 11, and the signature has two entries rather than five. Thus \(x+11\) is exactly the next term.
+
+The included verify\_small.py checks every numerical claim by integer multiplication, gcd, and trial division. No long replay of the initial orbit is required.
+
+\section{A gap of 103}\label{a-gap-of-103}
+
+The same reachability argument also certifies the two consecutive terms \[
+\begin{aligned}
+x={}&\begin{gathered}10000000000013278364596531171862405934620781789577910940022876863222\\ 79209286427435472476393773185943236789759075748363027331680248526452\\ 09411047571521574990346668502916441699137430461315360568679797645049\\ 167944236009275340140826846945012691934586814099598696190\end{gathered},\\
+y={}&x+103.
+\end{aligned}
+\] The certificate is stored in huge103.json. The following simple conditions are enough, without checking any earlier part of the orbit:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(x-1\) is prime greater than 7, so \(x-1\) and then \(x\) are reached.
+\item
+  \(x\) is divisible by every prime less than 103. Thus for any integer \(2\le j<103\), some prime divisor of \(j\) also divides \(x\) and \(x+j\).
+\item
+  \(x\) and \(x+1\) are both squarefree with exactly 27 prime factors. They have the same signature, so the offset 1 is rejected.
+\item
+  \(y=x+103\) is coprime to \(x\), and \(251^2\mid y\). It is therefore nonsquarefree and has a different signature from \(x\).
+\end{enumerate}
+
+The included verifier checks these conditions, in particular exact primality rather than a probable-prime status. The same files also give a 129-digit example with exact gap 53 (huge53.json).
+
+\subsection{Verification of large primality claims}\label{verification-of-large-primality-claims}
+
+In either example the data has \(x=A\ell,\ x+1=Bq\), where \(A\) and \(B\) have explicit lists of equally many distinct small prime factors, and \(\ell,q\) are large primes exceeding those factors. Each small prime is verified by trial division. The certificates for the two large primes use the following elementary partial Pocklington argument with a cube-root cutoff.
+
+Suppose \(F=r^k\mid N-1\), where \(r\) is prime and \(N<F^3\). The verifier exhibits an integer \(a\) with \[
+ a^{N-1}\equiv1\bmod N,\qquad
+ \gcd\big(a^{(N-1)/r}-1,N\big)=1.
+\] Thus for every prime divisor \(p\) of \(N\), the order of \(a\bmod p\) has the full \(r\)-part of \(N-1\). In particular \(p\equiv1\bmod F\). If \(N\) were composite, then \(N<F^3\) would force it to have exactly two prime factors counted with multiplicity, expressible as \(1+F s,1+F t\) with \(s,t\ge1\). The bound gives \(st<F\), so \(1\le s+t\le st+1\le F\). Writing \(R=(N-1)/F\), we would have \(R=s+t+Fst\). The sum \(S=s+t\) is therefore the unique integer in \([1,F]\) congruent to \(R\bmod F\), and the putative product is \(C=(R-S)/F\). The verifier computes that either \(C\le0\) or \(S^2-4C\) is not a nonnegative square, ruling out the composite case.
+
+Finally, to prove \(N=x-1\) prime, use the already verified prime factor \(\ell\) of \(N+1=x\), with \(N<(\ell-1)^2\). In the quadratic algebra \((\mathbb Z/N\mathbb Z)[s]/(s^2-D)\) the certificate provides a norm-one element \(a=u+vs\) satisfying \[
+ \gcd(D,N)=1,\qquad a^{N+1}=1,\qquad
+ \gcd(N,u_0-1,v_0)=1
+ \quad\text{where }u_0+v_0s=a^{(N+1)/\ell}.
+\] For every prime \(p\mid N\), the last gcd certifies that the order of \(a\bmod p\) is divisible by \(\ell\). Since \(p\) is odd and \(D\ne0\bmod p\), the norm-one group modulo \(p\) has order \(p-1\) if \(D\) is a square and \(p+1\) otherwise. In the square case the algebra is a product of two copies of \(\mathbb F_p\), with norm the coordinate product. In the nonsquare case it is \(\mathbb F_{p^2}\) with the usual norm. Thus in either case \(p\ge\ell-1\). Two prime divisors counted with multiplicity would imply \(N\ge(\ell-1)^2\), a contradiction. This proves \(x-1\) prime by finite, exact modular arithmetic.
+
+To replay all three witnesses:
+
+\begin{verbatim}
+python verify_small.py
+python huge_certificate.py
+\end{verbatim}
+
+The first takes the small gap 11, and the second checks the two larger examples using only the Python standard library. The expected outputs are in verify\_small.log and huge\_replay.log. These examples refute the proposed maximum 7; no claim of unboundedness is needed.
+
+\end{document}

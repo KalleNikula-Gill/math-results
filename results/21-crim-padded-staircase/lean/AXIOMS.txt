@@ -1,0 +1,1 @@
+'CRIM.paddedSmallCases' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]

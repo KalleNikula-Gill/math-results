@@ -1,0 +1,102 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{230A}{\ensuremath{\lfloor}}
+\DeclareUnicodeCharacter{230B}{\ensuremath{\rfloor}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\newtheorem{theorem}{Theorem}
+\title{Simultaneous prime-square obstructions to quadratic-form representations}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Infinitely many primes $P$ have no representation $P^2=x^2+t y^2+c4^j$ with $t\in\{1,2\}$ and $c\in\{1,2,3,5,6,17,65\}$. One collection of local obstructions works simultaneously for the fourteen pairs $(t,c)$, giving counterexamples to six conjectures of Zhi-Wei Sun.
+\end{abstract}
+Let \(\mathcal C=\{1,2,3,5,6,17,65\}\). There are infinitely many primes \(P\) for which \textbf{none} of the following representations is possible: \[
+ P^2=x^2+t y^2+c\,4^j,\qquad
+ t\in\{1,2\},\quad c\in\mathcal C,\quad x,y,j\in\mathbb Z_{\ge0}.
+\] For any Linnik exponent \(A>0\) the same proof gives at least \(X^{1/A-o(1)}\) such primes at most \(X\). This disproves the following full conjectures:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Original statement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Required norm and shifts
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\href{https://oeis.org/A301452}{A301452, Sun's 2--3 conjecture} & \(t=2\), \(c=2,3\) \\
+\href{https://oeis.org/A300510}{A300510, Sun's 2--5 conjecture} & \(t=1\), \(c=2,5\) \\
+\href{https://oeis.org/A302920}{A302920, Sun's prime-square conjecture} & \(t=2\), shifts \(3\cdot2^e\), i.e.~\(c=3,6\) depending on parity \\
+\href{https://oeis.org/A300448}{A300448, Conjecture 1} & \(t=1\), \(c=1,2,5\) \\
+\href{https://oeis.org/A300448}{A300448, Conjecture 2} & \(t=1\), \(c=1,5,17\) \\
+\href{https://oeis.org/A300448}{A300448, Conjecture 3} & \(t=1\), \(c=1,5,65\) \\
+\end{longtable}
+
+The first two conjectures were also posed by Sun in \href{https://mathoverflow.net/questions/356905/write-n2-as-x2y22-times4z-or-x2y25-times-4z}{his MathOverflow post}. The previously known \textbf{composite} base noted in A302920 does not disprove that conjecture, which requires the base to be prime.
+
+\subsection{A shared supply of local obstructions}\label{a-shared-supply-of-local-obstructions}
+
+Let \[
+ E=\mathbb Q(i,\sqrt2,\sqrt3,\sqrt5,\sqrt{13},\sqrt{17}).
+\] The signed square classes \(-1,2,3,5,13,17\) are independent, so \(E\) is multiquadratic of degree 64. Let \(\sigma\) act by \(i\mapsto-i\) and fix each positive square root in the displayed generators. A prime \(q\) unramified in \(E\) with this Frobenius has every \(c\in\mathcal C\) a nonzero square modulo \(q\); here \(6=2\cdot3\) and \(65=5\cdot13\). It has both \(-1\) and \(-2\) nonsquares. Call such a prime \textbf{eligible}. In particular it is odd and does not divide any \(c\in\mathcal C\).
+
+For either \(t\in\{1,2\}\), if \(q\mid x^2+t y^2\), the nonsquare property of \(-t\bmod q\) forces \(q\mid x,y\); hence \(q^2\mid x^2+t y^2\). Thus a condition \(q\mid P^2-c4^j\), \(q^2\nmid P^2-c4^j\) excludes the indicated shift in \textbf{both} norms, including a residual of zero.
+
+For odd primes \(q\) let \(d_q=\operatorname{ord}_q(2)\) and \(I_q=(q-1)/d_q\). The essential estimate is \[
+ \frac{1}{\log\log z}\sum_{\substack{q\le z\\q\ {\rm eligible}}}\frac{I_q}{q}
+ \longrightarrow +\infty.
+\] Fix \(k\ge1\) coprime to \(2\cdot3\cdot5\cdot13\cdot17\), and put \(K_k=\mathbb Q(\zeta_k,2^{1/k})\). It is Galois, its degree is at most \(k\varphi(k)\), and its relative degree over \(\mathbb Q(\zeta_k)\) is odd (its automorphisms inject into the group of \(k\)-th roots of unity). Every quadratic subfield of \(K_k\) therefore lies in \(\mathbb Q(\zeta_k)\). Every quadratic subfield of \(E\) ramifies at one or more primes dividing \(2\cdot3\cdot5\cdot13\cdot17\), at which \(\mathbb Q(\zeta_k)\) is unramified. The intersection \(K_k\cap E\) is trivial, since any nontrivial subfield of \(E/\mathbb Q\) contains a quadratic subfield.
+
+In the compositum the element \((1,\sigma)\) is a singleton conjugacy class, with Chebotarev density \(1/(64[K_k:\mathbb Q])\ge1/(64k\varphi(k))\). Its primes are eligible, split in \(K_k\), and have \(k\mid I_q\), since \(k\mid(q-1)\) and 2 is a \(k\)-th power modulo \(q\). This elementary splitting criterion is recorded in \href{https://papparnta.github.io/pappa/papers/math_comp_2015.pdf}{Pappalardi, equation (9)}. Use \(I_q=\sum_{k\mid I_q}\varphi(k)\) and retain, for any fixed finite cutoff \(K\), only the terms \(k\le K\) coprime to \(2\cdot3\cdot5\cdot13\cdot17\). Chebotarev prime counting followed by partial summation shows the liminf in the displayed estimate is at least the sum of \(1/(64k)\) over those \(k\). Those harmonic sums are unbounded. All Chebotarev applications are to fixed fields; no uniform error term or RH assumption enters.
+
+\subsection{From the prime supply to exact square-residual obstructions}\label{from-the-prime-supply-to-exact-square-residual-obstructions}
+
+Take \(z=\log X/(\log\log X)^2\), \(L=\lceil\log_2 X\rceil\). At each eligible prime \(q\le z\) choose independently and uniformly a coefficient \(c\in\mathcal C\) and an exponent class \(r\bmod d_q\). Choose once a root \(b_c\bmod q\) of \(c\); prescribe a uniform lift of \(b_c\,2^r\bmod q\) modulo \(q^2\) as the residue for the unknown \(P\).
+
+For any fixed labelled shift \((c,j)\) with \(0\le j\le L\), the right label and exponent class are chosen with probability \(1/(7d_q)\). Then exactly one of the \(q\) lifts would have \(P^2\equiv c4^j\bmod q^2\), because the root modulo \(q\) is a unit and its derivative \(2P\) is a unit. Thus the chance of blocking that shift with valuation exactly one is at least \(I_q/(7q)\). This argument does not require the order modulo \(q^2\) to be \(q d_q\).
+
+By independence the mean number of unblocked shifts is at most \[
+ 7(L+1)\exp\!\left(-\frac17\sum_{\substack{q\le z\\q\ {\rm eligible}}}I_q/q\right)
+ =o(z/\log z).
+\] For example, the sum divided by 7 is eventually at least \(6\log\log z\). Choose a realization with at most the mean number of misses. Patch every miss using its own unused eligible prime in \((z,2z]\), lifting a root of \(c4^j\bmod q\) to any of the \(q-1\) residues that block it. There are enough such primes since their counting asymptotic follows from Chebotarev for \(E\) alone, of density \(1/64\).
+
+CRT, together with \(P\equiv1\bmod2\), now gives a reduced residue class \(a\bmod M\). All imposed residues are units. Its logarithmic modulus is at most \[
+ \log 2+2\sum_{q\le2z,\ q\ {\rm prime}}\log q=(4+o(1))z=o(\log X).
+\] Every positive integer \(P\le X\) in this class has all shifts with \(0\le j\le L\) blocked; for \(j>L\), \(c4^j>X^2\ge P^2\), so that shift cannot occur. This also yields \(X^{1-o(1)}\) simultaneous integer counterexamples on \([X/2,X]\).
+
+\subsection{Enforcing that the square base is itself prime}\label{enforcing-that-the-square-base-is-itself-prime}
+
+Fix any absolute constants \(C,A>0\) for \href{https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/150/1/83078/on-the-least-prime-in-an-arithmetic-progression-and-estimates-for-the-zeros-of-dirichlet-l-functions}{Linnik's least-prime theorem, as stated by Xylouris}: each reduced residue class modulo \(Q\) contains a prime at most \(CQ^A\). Put \(Y=(X/C)^{1/A}/M\). For sufficiently large \(X\), Bertrand's postulate gives a prime \(r\) between \(Y/3\) and \(Y\), and \(r>2z\) is coprime to \(M\). For each \(s\in\{1,\dots,r-1\}\), use CRT to combine \(P\equiv a\bmod M\) and \(P\equiv s\bmod r\). Linnik gives a prime at most \(C(Mr)^A\le X\) in each of these reduced classes. Different \(s\) produce different primes. Hence at least \(r-1=X^{1/A-o(1)}\) distinct primes are simultaneous counterexamples. This proves the claim over the full ranges of all six conjectures.
+
+\subsection{Acknowledgments}\label{acknowledgments}
+
+This work was developed with AI research and writing assistance. The accompanying notes distinguish the scope of the mathematical argument and the separate computational checks.
+
+\end{document}

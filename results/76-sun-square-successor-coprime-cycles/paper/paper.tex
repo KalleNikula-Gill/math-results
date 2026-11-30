@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Coprime cycles for the square-plus-successor condition}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A permutation of $0,\ldots,n$ from $0$ to $n$ with $i_j^2+i_{j+1}$ coprime to $n^2-1$ on every cyclic edge exists precisely when $n$ is not $2$, $5$, or $11$. The proof lifts a quotient circulation and checks a bounded range exactly.
+\end{abstract}
+\textbf{Theorem.} For a positive integer \(n\), there is a permutation
+
+\[
+0=i_0,i_1,\dots,i_n=n
+\]
+
+such that \(\gcd(i_j^2+i_{j+1},n^2-1)=1\) for every \(j\), with \(i_{n+1}=0\), if and only if \(n\notin\{2,5,11\}\).
+
+This is a computer-assisted proof with small, exact finite verification. The proof reduces every \(n\ge 10^7\) to an elementary bound and a finite table involving primes below 8000, not to checking Hamilton cycles up to an unbounded cutoff. Up to \(10^7\) the main criterion suffices except for 159 specified integers; 156 have explicit paths, and 2, 5, 11 are ruled out exhaustively. Run \texttt{./replay.sh} with Python 3 and a C++17 compiler to reproduce both finite parts. The problem statement appears at \href{https://oeis.org/A229130}{OEIS A229130}.
+
+\section{Criterion}
+Assume \(n\ge2\). Let \(B\) be the product of some distinct prime divisors of \(n^{2}-1\), including every active prime 2 and 3; allow \(B=1\). Call the other prime divisors \emph{tail primes}. Set
+
+\[
+q=\lfloor(n+1)/B\rfloor,\qquad Q=\lceil(n+1)/B\rceil,\qquad
+T=\sum_{\text{tail }p}\lceil Q/p\rceil.
+\]
+
+We will show that the desired path exists whenever
+
+\[
+\boxed{q\ge 3T+7.}\tag{1}
+\]
+
+Identify the vertices \(0,\ldots,n\) with their classes modulo \(B\), and write \(m_u\) for the number of vertices of class \(u\). Then \(q\le m_u\le Q\le q+1\). A \textbf{quotient edge} \(u\to v\) means that \(u^2+v\) is coprime to \(B\). Among members of the target class of any quotient edge, a fixed actual source misses at most \(T\) neighbors: for each tail prime \(p\) there is one forbidden target residue modulo \(p\). In the reverse direction a fixed actual target misses at most \(2T\) source neighbors, because a quadratic equation has at most two roots. Indeed, every class is a progression of step \(B\), coprime to each tail prime.
+
+\subsection{Coarse residue flow}
+Write \(B=bR\), where \(b\mid6\) is the exact product of the active primes 2 and 3, so \((R,6)=1\). Let \(n=b h+d\), \(0\le d<b\). The coarse residues are \(0,\ldots,b-1\), and their basic cycle is \(r\mapsto r-1\bmod b\). This is a quotient edge modulo \(b\): it flips parity if applicable and modulo 3 it follows \(0\to2\to1\to0\).
+
+Designate the edge \(n\to0\) to enforce the desired endpoints. It is valid since \(\gcd(n^2,n^2-1)=1\). Each coarse residue has \(h+\mathbf 1_{r\le d}\) vertices. After accounting for the designated edge, the excess supply above \(h\) is one at each of \(0,\dots,d-1\), and the excess demand above \(h\) is one at each of \(1,\dots,d\). The possible pairs \((b,d)\) and valid correction arcs are:
+
+
+\begin{center}\small
+\begin{tabular}{p{0.18\linewidth}p{0.14\linewidth}p{0.60\linewidth}}\toprule
+\(b\) & \(d\) & arcs\\
+\midrule
+1 & 0 & none\\
+2 & 1 & \(0\to1\)\\
+3 & 1 & \(0\to1\)\\
+3 & 2 & \(0\to2,\ 1\to1\)\\
+6 & 1 & \(0\to1\)\\
+6 & 5 & \(0\to5,\ 1\to4,\ 2\to1,\ 3\to2,\ 4\to3\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The cases exhaust the possibilities because \(2\mid n^2-1\) iff \(n\) is odd and \(3\mid n^2-1\) iff \(n\not\equiv0\bmod3\). Assign each correction an arbitrary valid fine edge modulo \(R\), for example \(0\to1\) if \(R>1\), or the single class edge if \(R=1\). After subtracting supply and demand for the designated edge and these corrections, every fine residue \(u\) has supply and demand between \(q-1\) and \(q+1\). No coarse source or target is decremented twice on its own side. In each coarse class both the total supply and the total demand are exactly \(h\), so supply from \(r\) can all be directed to demand at \(r-1\bmod b\).
+
+\subsection{A spanning quotient cycle and weighted matchings}
+For each \(p\mid R\), the directed graph on residues modulo \(p\) allows \(x\to y\) whenever \(x^2+y\ne0\bmod p\). It has a Hamilton cycle. Start with the 4-cycle \((0,1,2,3)\) for \(p=5\) and \(p\ge11\), or \((0,1,3,2)\) for \(p=7\). A new vertex \(x\) can be inserted at any cycle arc \(y\to z\) except at at most three arcs: at most two have \(y^2+x=0\bmod p\), and at most one has \(x^2+z=0\bmod p\). Repeated insertion proves the claim. By the Chinese remainder theorem, advancing along each prime's cycle simultaneously with the coarse cycle gives \textbf{one cycle \(C\) through all classes modulo \(B\)}, since the cycle lengths \(b\) and the distinct primes dividing \(R\) are pairwise coprime. For \(B=1\) this means one loop in the quotient, not a loop in the final graph of actual vertices.
+
+Reserve \(q-4\) copies of \(C\). After this subtraction, each remaining fine supply and demand is an integer between 3 and 5, and the totals on the two sides of every transition \(r\to r-1\bmod b\) are equal. The following weighted Hall property shows that these supplies and demands can all be satisfied by valid arcs modulo \(R\).
+
+\textbf{Weighted Hall property.} In the bipartite graph on residues modulo \(R\) with \(x\to y\) allowed when \(\gcd(x^2+y,R)=1\), arbitrary integral supplies and demands in \([3,5]\) with equal totals have a feasible integral transport.
+
+To prove the property, the case \(R=1\) is immediate. For a prime \(p\mid R\), let \(F_{xy}=1\) if \(y=-x^2\bmod p\), and \(0\) otherwise. Each row of \(F\) has one 1, and the columns have 0, 1, or 2 ones. Begin with the matrix \((J-F)/(p-1)\), where \(J\) is the all-ones matrix. Rows have sum 1. A column with zero forbidden positions has excess \(1/(p-1)\); a column with two forbidden positions has the same deficit. Pair these two equally numerous kinds of columns. For each pair transfer \(c=1/((p-1)(p-2))\) from the excess column to the deficit column in each of the \(p-2\) rows where the deficit column is allowed. This gives a nonnegative doubly stochastic matrix \(P_p\), supported on allowed edges.
+
+On the mean-zero subspace, \((J-F)/(p-1)\), projected back onto that subspace, has operator norm at most \(\sqrt{2}/(p-1)\), since \(F^{\mathsf T}F\) is diagonal with maximum entry 2. Let \(\Pi\) be projection onto that subspace. The projected transfer term acts by taking the differences of coordinates of the disjoint column pairs (operator norm at most \(\sqrt{2}\)), multiplying by \(c\), and assigning each result, up to sign, to the projection of an indicator of the two rows where the deficit column is forbidden. Before projection these row pairs are disjoint, so that map also has norm at most \(\sqrt{2}\). Thus
+
+\[
+\left\|P_p|_{\mathbf1^\perp}\right\|\le
+\frac{\sqrt{2}}{p-1}+\frac{2}{(p-1)(p-2)}
+\le\frac{13}{24}<\frac35.
+\]
+
+The tensor product \(P=\bigotimes_{p\mid R}P_p\) is doubly stochastic, supported on the desired edges, with norm at most \(\lambda=13/24\) on its mean-zero subspace: decompose the tensor factors into the constant line and its invariant orthogonal complement.
+
+Let \(S\) be a nonempty set of sources and \(U=N(S)\) its set of allowable targets. When \(U\) is not full, use the mean-zero projections of the indicator vectors of \(S\) and of the complement of \(U\), between which there is no mass of \(P\). With \(s=|S|/R\) and \(u=|U|/R\), this gives
+
+\[
+s(1-u)\le\lambda\sqrt{s(1-s)u(1-u)},\qquad
+\frac{|U|}{|S|}\frac{R-|S|}{R-|U|}\ge\lambda^{-2}.
+\]
+
+(There are no zero rows or columns; in particular a full \(S\) has full \(U\).) At least one of the two ratios is therefore at least \(5/3\). In the first case, the total demand in \(U\) is at least \(3|U|\ge5|S|\), which is at least the total supply in \(S\). In the second, the total supply outside \(S\) is at least \(3(R-|S|)\ge 5(R-|U|)\), which is at least the total demand outside \(U\). Equality of total supply and demand gives the desired inequality again. The inequality is immediate for full \(U\) and empty \(S\). This proves the weighted Hall condition. Replacing source and target classes by copies gives integral transport by Hall's marriage theorem.
+
+\subsection{From quotient circulation to an actual Hamilton cycle}
+Apply the weighted Hall property on each coarse transition to finish the quotient flow. Let \(L=q-5\). Set aside \(L\) of the \(q-4\) copies of \(C\), leaving a residual circulation with the designated edge \(n\to0\), the corrections, the transport arcs, and one entire copy of \(C\). Every class \(u\) then has residual outdegree and indegree \(m_u-L\), which is 5 or 6. The residual multigraph has an Euler circuit because it is balanced and contains \(C\). Cut it at the designated edge, prescribing the actual vertices \(0\) and \(n\) to its first and last positions. Realize all other positions as distinct actual vertices of their required classes, greedily in order. At each position there are at least \(L+1\) candidates not used or reserved, since the residual needs only \(m_u-L\) members of its class. At most \(T\) candidates are incompatible with the preceding vertex, plus at most \(2T\) with the last vertex \(n\) if this is the last intermediate position. By (1) this succeeds. It gives one directed cycle including the edge \(n\to0\).
+
+Each class now has exactly \(L\) unused vertices. Match the unused vertices bijectively along each class transition of \(C\), except the last transition back to its first class. Each bipartite graph of a transition has minimum outdegree at least \(L-T\) and minimum indegree at least \(L-2T\). Their sum is at least \(L\), which gives a perfect matching: a Hall-deficient source set \(S\) and an excluded target would force the degree sum at most \(|N(S)|+L-|S|<L\). The composition of those matchings is a bijection \(\psi\) from the first class to the last, the identity if there is just one class. On the first class define a digraph with arcs \(x\to y\) when the actual edge \(\psi(x)\to y\) is valid, deleting loops. Its minimum outdegree and indegree are at least \(L-T-1\) and \(L-2T-1\). The sum is at least \(L\) by (1). By \textbf{Woodall's directed Hamiltonicity criterion} (D. R. Woodall, \href{https://doi.org/10.1112/plms/s3-24.4.739}{Sufficient Conditions for Circuits in Graphs}, 1972: for every absent arc between distinct vertices, the outdegree of its tail plus the indegree of its head is at least the order), this digraph has a Hamilton cycle. Unfolding the matchings gives a single cycle on all the unused vertices. Here \(L\ge2\); no convention about a Hamilton cycle on one vertex is needed.
+
+Finally, choose an edge \(x\to y\) of the residual cycle from the reserved copy of \(C\), different from the designated edge. Along its class transition the unused cycle has \(L\) edges \(u\to v\) (also when \(B=1\)). Among these, at most \(T\) fail \(x\to v\) and at most \(2T\) fail \(u\to y\), since all the respective endpoints are distinct. Switch a surviving pair to \(x\to v,\ u\to y\). This joins the two cycles and leaves the edge \(n\to0\) in place. Cutting there proves (1).
+
+\section{A working choice of \(B\) for every \(n\ge10^7\)}
+Start with \(B=b\). Examine the active primes \(p\ge5\) in ascending order, adjoining \(p\) if \(n\ge 8Bp^2\), and stopping at the first failure. Let \(a\) be the last adjoined prime, or \(a=3\) if there was none. Put \(P(a)=\prod_{p\le a}p\), so \(B\le P(a)\). If there is no tail then (1) follows from \(q\ge8a\) when \(a\ge5\), or \(q\ge\lfloor(n+1)/6\rfloor\) otherwise. If the tail is nonempty, let \(s\) be its smallest prime, \(k\) its size, \(H\) its prime product and \(\sigma\) its reciprocal sum. We have
+
+\[
+n<8Bs^2,\qquad H < n^2/B < 64P(a)s^4,\qquad
+H < B(q+1)^2,\qquad 3T+7\le 3(q+1)\sigma+3k+7. \tag{2}
+\]
+
+\subsection{\(s\ge2000\)}
+Use the elementary \(\log P(x)<2x\) for integer \(x\ge2\). For completeness, primes in \((m,2m]\) divide \(\binom{2m}{m}\), and primes in \((m+1,2m+1]\) divide \(\binom{2m+1}{m}\). The binomial bounds \(2^{2m}\) and \(2^{2m+1}\), together with \(\log 2<3/4\), prove the inequality by induction from \(x\le5\). As \(\log s>7\) and \(2\log8<5\), (2) and \(s^k\le H\) give \(k<2a/7+5\) and \(\sigma\le k/s\).
+
+
+\begin{itemize}
+
+\item For \(a\ge128\), we have \(q\ge8a\ge1024\), \(\sigma<2/7+5/2000\), and \(k/q<(2/7+5/128)/8\). Consequently the right side of the final inequality in (2), divided by \(q\), is at most
+\end{itemize}
+\[
+3(1+1/1024)(2/7+5/2000)+3(2/7+5/128)/8+7/1024<1.
+\]
+
+
+\begin{itemize}
+
+\item For \(13\le a<128\), we have \(q\ge8a\ge104\), \(\sigma<1/45\), and \(k/q<(2/7+5/13)/8\). The corresponding bound is \(3(1+1/104)/45+3(2/7+5/13)/8+7/104<1\).
+\item For \(a\le11\), we have \(q\ge\lfloor(10^7+1)/2310\rfloor\ge4000\), \(k<9\), and \(\sigma<9/2000\), again giving a bound less than 1.
+\end{itemize}
+This proves (1) for every \(s\ge2000\).
+
+\subsection{\(s<2000\): exact finite inequality}
+For each prime \(a<s<2000\) with \(a\ge3\), omit the pair if \(8P(a)s^2\le10^7\), since then it is infeasible. Put \(M=64P(a)s^4\) and
+
+\[
+q_0=\max\left(\lfloor(10^7+1)/P(a)\rfloor,\
+\begin{cases} 8a & \text{if } a\ge5,\\ 0 & \text{otherwise}. \end{cases}\right).
+\]
+
+For each \(k\ge1\), let \(H_k\) and \(\sigma_k\) be the product and reciprocal sum of the \(k\) smallest primes at least \(s\). Only \(H_k<M\) can occur; for that \(k\), \(\sigma\le\sigma_k\) and by (2)
+
+\[
+q\ge q_k=\max(q_0,\lfloor\sqrt{\lfloor H_k/P(a)\rfloor}\rfloor).
+\]
+
+The supplied exact-integer script \texttt{exact\_infinite\_check.py} checks that \(3(q_k+1)\sigma_k+3k+7\le q_k\) in all such cases. It can skip a pair early when even replacing all tail primes by \(s\), with \(k\le\lfloor\log_s M\rfloor\), suffices at \(q_0\). Each successful inequality implies \(3\sigma_k<1\) (or the same for the early bound), so it persists when \(q\) increases. The script checks 45,281 pairs by the early bound and 192 individual \((a,s,k)\) triples by the finer bound, with no failures. This proves (1) for the remaining infinite range.
+
+\section{Finite range and exceptions}
+The supplied exact C++17 program \texttt{finite\_probe.cpp} computes the distinct active primes by sieving \(n-1\) and \(n+1\), for every \(2\le n\le 10^7\). It tests (1) on each prefix of the active primes \(\ge5\), including the empty prefix, together with the mandatory active primes 2 and 3. It omits only prefixes with \(q\le6\), which necessarily fail (1), and larger prefixes that would have even smaller \(q\). There are 159 values not covered by this criterion.
+
+The explicit paths in \texttt{finite\_paths.json} cover exactly 156 of these 159 values. The independent \texttt{verify\_paths.py} confirms all endpoints, that each list is a permutation, and every cyclic gcd. For the three remaining values \(2,5,11\), it counts paths exhaustively by the recurrence that, from current vertex \(u\) and remaining interior vertices \(S\), sums over every \(v\in S\) with \(\gcd(u^2+v,n^2-1)=1\), deleting \(v\). When \(S\) is empty it tests \(u\to n\). In each case the count is zero. Finally, \(n=1\) has the direct cycle \((0,1)\), with both gcds \(\gcd(1,0)=1\).
+
+
+\end{document}

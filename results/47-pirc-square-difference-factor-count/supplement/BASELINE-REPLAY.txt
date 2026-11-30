@@ -1,0 +1,7 @@
+K 1 pairs a<=b [(1, 1)] ordered 1
+K 2 pairs a<=b [(1, 2)] ordered 2
+K 3 pairs a<=b [] ordered 0
+K 225 pairs a<=b [(9, 25), (15, 15)] ordered 3
+K 36 pairs a<=b [(2, 18), (3, 12), (6, 6)] ordered 5
+K 360000 pairs a<=b [(200, 1800), (300, 1200), (576, 625), (600, 600)] ordered 7
+Rank and torsion residue computations, duplication, and baselines verified.

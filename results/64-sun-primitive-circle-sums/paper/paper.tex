@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\DeclareUnicodeCharacter{010D}{\v{c}}
+\DeclareUnicodeCharacter{00E1}{\'{a}}
+\DeclareUnicodeCharacter{0151}{\H{o}}
+\title{Circles of squares with primitive-root adjacent sums}
+\author{Kalle Nikula-Gill}
+\date{}
+\hypersetup{pdfauthor={Kalle Nikula-Gill}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each prime \(p>19\) the nonzero squares modulo \(p\) admit a circular ordering whose adjacent sums are all primitive roots. Character estimates and a connectivity criterion prove the result apart from an explicit finite set, for which exact searches verify cycles.
+\end{abstract}
+\textbf{Theorem.} For every prime \(p>19\), the nonzero quadratic residues
+modulo \(p\) can be ordered on a circle so that the sum of each
+adjacent pair is a primitive root modulo \(p\).
+
+This proves the adjacent-sum clause of Zhi-Wei Sun, *Some new
+problems in additive combinatorics*, \href{https://arxiv.org/pdf/1309.1679\#page=11}{Conjecture 3.6}.
+The adjacent-difference clause is separate and is not claimed here.
+The proof has an analytic all-large-primes portion and a deterministic,
+exact finite check, with source, verification logs, and replay below.
+No floating-point test is used to make a certification.
+
+\section{Character estimates}
+
+Let \(M=p-1\), \(n=M/2\), \(f=\varphi(M)\),
+\(d=f/M\), \(\delta=f/p\), \(k=\omega(M)\),
+\(L=2^k\), and \(K=L-1\).
+Let \(P\) be the set of primitive roots and \(Q\) the set of
+nonzero quadratic residues modulo \(p\). All multiplicative
+characters, including the principal character, have value zero at zero.
+For \(u\ne0\),
+\[
+ \mathbf 1_P(u)
+ =d\sum_{e\mid M}\frac{\mu(e)}{\varphi(e)}
+          \sum_{\operatorname{ord}\chi=e}\chi(u).                       \tag{1}
+\]
+For example, write \(u=g^j\) using any primitive generator.
+The coprimality condition \((j,M)=1\) is the product over
+primes \(\ell\mid M\) of the complements of the condition \(\ell\mid j\);
+expand the latter indicators using the \(\ell\) roots of unity in
+the exponent. This yields (1); both sides at zero
+are zero. The sum of absolute values of coefficients before
+the common factor \(d\) is \(2^k\).
+
+Use the additive Fourier convention \(\widehat h(t)=\sum_u h(u)e^{2\pi i tu/p}\).
+At each \(t\ne0\) the additive transform of the principal character
+has absolute value 1, and each nonprincipal multiplicative character
+has additive transform of absolute value \(\sqrt p\). To see
+the latter, expand the squared norm and substitute the ratio
+of the two nonzero summation variables, using that a nonprincipal
+character sums to zero. In particular, with
+\[
+ \lambda=d(1+K\sqrt p),
+\]
+we have \(|\widehat{\mathbf 1_P}(t)|\le\lambda\) for all \(t\ne0\).
+Fourier inversion, Cauchy--Schwarz, and Parseval give
+\[
+ \left|\sum_{a\in A,b\in B}\mathbf 1_P(a+b)-\delta|A||B|\right|
+      \le\lambda\sqrt{|A||B|}                                         \tag{2}
+\]
+for all \(A,B\subseteq Q\).
+
+Let \(\eta\) denote the quadratic character. Because a primitive
+root is nonsquare, \(a\notin P\) for \(a\in Q\). Therefore the number
+of \(b\in Q\), allowing \(b=a\) temporarily, with \(a+b\in P\) is
+\[
+ \frac f2+\frac12\sum_{u\in P}\eta(u-a).
+\]
+In (1) the principal-character term of the last sum, with weight
+1, gives \(-\eta(-1)\). The order-two character has coefficient
+\(-1\), and its inner sum is \(\sum_u\eta(u)\eta(u-a)=-1\),
+so the two terms contribute \(d(1-\eta(-1))\ge0\).
+For the displayed value \(-1\), rescale by \(a\), complete
+the square, and count \(z^2=y^2-1\) by
+\((y-z)(y+z)=1\), which has exactly \(p-1\) solutions.
+Every other nonzero-weight character in (1) has the corresponding
+inner sum of absolute value \(\sqrt p\). In fact it is, up to a
+unit-modulus factor, the Jacobi sum of \(\chi\) and \(\eta\);
+here both characters and their product are nonprincipal, so
+the identity expressing the Jacobi sum as the product of
+their Gauss sums divided by the product-character Gauss sum
+gives the magnitude. That identity follows by grouping the
+product of two Gauss sums by the sum of their variables.
+There is total remaining coefficient weight \(L-2=K-1\).
+After omitting the possible loop, all degrees in the undirected
+graph on \(Q\) defined by primitive adjacent sums are thus at least
+\[
+ \frac d2\big(M-(K-1)\sqrt p\big)-1.                                   \tag{3}
+\]
+
+\section{Hamiltonicity certificate}
+
+Let \(q=\lceil\sqrt p\rceil\) and define the following exact integer
+or rational parameters:
+\[
+ s=\left\lceil\frac{p(1+Kq)}{M}\right\rceil,\qquad
+ t=s+\left\lceil\frac p f\right\rceil,\qquad
+ D=\frac{f\big(M-(K-1)q\big)}{2M}-1.
+\]
+We certify Hamiltonicity whenever
+\[
+                      n>t,\qquad D\ge t+\frac{2s^2}{n-t}.              \tag{4}
+\]
+To prove this, let \(\alpha\) be the independence number. Apply
+(2) with \(A=B\) independent; the sum on the left before subtraction
+can have at most \(|A|\) from the diagonal. Thus
+\(\alpha\le(\lambda+1)/\delta\le t\).
+Suppose a set of fewer than \(\alpha\) vertices disconnects the
+remaining graph, and partition it into two nonempty parts \(A,B\)
+with no cross edge and \(|A|\le|B|\). Equation (2) yields
+\(|A||B|\le(\lambda/\delta)^2\le s^2\); since
+\(|B|\ge(n-t)/2\), it follows that \(|A|\le2s^2/(n-t)\).
+A vertex in \(A\) has degree at most \(|A|-1+t-1\),
+contradicting (3) and (4). Hence the vertex connectivity is
+at least \(\alpha\).
+
+For completeness, that inequality implies Hamiltonicity as follows
+(the Chvátal--Erdős argument). A complete graph of order at least
+3 is Hamiltonian. Otherwise \(\alpha\ge2\), and the graph has a
+cycle by its connectivity and minimum degree. If a longest
+cycle omits a connected component \(H\) of its complement, its
+neighbor set \(S\) on the cycle has no two consecutive
+vertices, since one could extend the cycle through \(H\).
+Deleting \(S\) separates \(H\) from the nonempty rest of the cycle,
+so \(|S|\ge\alpha\). In a fixed direction around the cycle,
+the successors of \(S\) are mutually nonadjacent: an edge
+between two successors lets one traverse the cycle in the
+opposite direction on one of its two arcs and join through
+\(H\), producing a longer cycle. More explicitly, for
+\(x\to x^+\to\cdots\to y\to y^+\to\cdots\to x\),
+take a path from \(x\) through \(H\) to \(y\), travel backwards
+to \(x^+\), cross to \(y^+\), and continue forwards to \(x\).
+No successor has a neighbor in \(H\), since it is not
+in \(S\). Adding any one vertex of \(H\) to the successor
+set gives \(\alpha+1\) independent vertices, a contradiction.
+All graphs at issue have order at least 3.
+
+\section{A certified finite cutoff}
+
+Write \(R=\sqrt p\). We first show (4) whenever
+\[
+                         R\ge\frac{9L}{2d}.                           \tag{5}
+\]
+Since \(d\le1/2\), this gives \(R\ge9L\ge18\). Use
+\(q\le R+1\) and \(p/M=1+1/(R^2-1)\). The rounded
+quantity \(s\) is at most \((L-1)R+L+2\):
+the expression \(1+Kq\) is at most \((L-1)R+L\), and
+multiplication by \(p/M\) adds at most 1 before rounding.
+Also \(\lceil p/f\rceil\le2/d+1\), so from (5)
+\(t\le(L-1)R+L+3+2/d\le LR\).
+It follows that \(n-t\ge R^2/3\), and the right
+side of (4) is at most \(LR+6L^2\le(5/3)LR\).
+Meanwhile
+\[
+ D\ge\frac d2(R^2-LR)-1\ge 2LR-1>(5/3)LR .
+\]
+The first bound follows from
+\(1+(L-2)(R+1)\le LR\); the second from \(dR/2\ge9L/4\)
+and \(dL/2\le L/4\). This proves (5).
+
+Let \(P_j\) be the product of the first \(j\) primes,
+and \(d_j=\varphi(P_j)/P_j\). For \(k=\omega(M)\) one has
+\(M\ge P_k\) and \(d\ge d_k\).
+If \(k\le8\), (5) holds for every \(p\ge50,000,000\):
+\[
+ P_8=9,699,690,\quad \varphi(P_8)=1,658,880,\quad
+ \left(\frac{9\,2^8}{2d_8}\right)^2
+   =\frac{104537762329}{2304}<50,000,000 .
+\]
+If \(k\ge9\), (5) holds regardless of \(p\).
+Indeed at \(k=9\),
+\[
+ P_9=223,092,870,\quad\varphi(P_9)=36,495,360,\quad
+ \left(\frac{9\,2^9}{2d_9}\right)^2
+   =\frac{457028729521}{2304}<P_9.
+\]
+When advancing by the next prime \(\ell\ge29\), the left
+squared threshold multiplies by \(4(\ell/(\ell-1))^2<\ell\),
+while the primorial multiplies by \(\ell\).
+Thus it remains only to test (4) and directly check its finite
+exceptions for primes \(23\le p\le50,000,000\).
+
+\section{The exact finite check and replay}
+
+Using either of two independent prime/factorization sieves, evaluate
+(4) at every prime \(23\le p\le50,000,000\). Use upward-rounded integer
+\(q\) and cross multiply (4); this is an exact rational comparison.
+For example it is equivalent, with \(n>t\), to
+\[
+ \big[f(M-(K-1)q)-2M(1+t)\big](n-t)\ge4Ms^2 .
+\]
+The independent sieves produce a byte-identical list of
+2,515 exceptions, the largest \(p=14,804,791\).
+For primes \(p\le500\), the finite data file lists actual cycles,
+independently checked by modular exponentiation.
+For all larger exceptions, the C++ program searches for a cycle
+by insertion using a fixed reproducible pseudo-random stream,
+then verifies the result exactly. Its random-looking
+search does not contribute to the validity of a certificate:
+each tested input is prime by separate trial division;
+a generator \(g\) is verified to have order \(M\);
+its powers \(g^j\) with \((j,M)=1\) mark the exact primitive
+root table; the cycle is checked to traverse precisely once
+the \(n\) distinct vertices represented by
+\(1^2,2^2,\ldots,n^2\); and every adjacent sum, including
+the wraparound, is checked against the primitive table.
+A premature return to the start, a missing closure, or
+a nonprimitive edge causes failure. All larger listed
+exceptions passed, none are skipped, and the certificate
+log digests allow deterministic replay. The small-cycle search
+is not necessary to replay the bundled explicit small-cycle data.
+
+The commands in the supplementary material reproduce the finite screen:
+\begin{quote}\small
+\begin{verbatim}
+g++ -std=c++17 -O3 exact_screen.cpp -o /tmp/sun_screen
+/tmp/sun_screen 50000000 > undirected_hard_50m.tsv
+g++ -std=c++17 -O3 exact_screen_independent.cpp -o /tmp/sun_screen_independent
+/tmp/sun_screen_independent 50000000 > undirected_hard_50m_independent.tsv
+cmp undirected_hard_50m.tsv undirected_hard_50m_independent.tsv
+
+g++ -std=c++17 -O3 verify_undirected_cycles.cpp -o /tmp/sun_cycle
+for k in 0 1 2 3; do
+  /tmp/sun_cycle undirected_hard_50m.tsv sum "$k" 4 501 > "sum_cert_${k}_of_4.log" &
+done
+wait
+python audit_sum_stdlib.py
+\end{verbatim}
+\end{quote}
+The last Python script uses trial division for independent verification of
+small explicit cycles, assesses complete finite coverage, and checks
+the rational primorial constants. This completes the finite cases
+unresolved by (4), and therefore the theorem.
+
+\section{A compact 41-digit-prime example}
+
+For a safe prime \(p=2r+1>19\) with \(r\) prime, the primitive roots are exactly the nonsquares other than \(-1\). Let \(h\) be a nonidentity square with \(1+h\) nonsquare. Then \(h\) generates the squares, and their geometric circle has all sums nonsquare, each occurring once. Just one sum is bad for primitive-root purposes: \(a+b=-1\), where \(a=-(1+h)^{-1}\) and \(b=ha\).
+
+There are \((p+1)/4\) squares \(c\) for which \(a+c\) is nonsquare: scaling by the square \(a\) reduces the sum of the relevant quadratic characters to \(\sum_{t\in Q}\chi(1+t)=-1\). This character identity follows by averaging the linear sum and the quadratic sum \(\chi(t(t+1))\); each full nonzero sum is \(-1\). None of the terms vanish, since \(-1\) is not square. Choose \(c\) outside \(\{a,b,h^{-1}a,-h^{-1}-a\}\) and put \(e=hc\). There are more than four choices. Remove the edges \(\{a,b\}\) and \(\{c,e\}\) and add \(\{a,c\}\) and \(\{b,e\}\), reversing the intervening segment of the circle. The four vertices are distinct. The new sums \(a+c\) and \(h(a+c)\) are both nonsquare and neither is \(-1\), by the exclusions on \(c\). The other sums are unchanged.
+
+In particular, take \(r=6847\cdot 2^{120}+1\), \(p=2r+1=18202448174278637963544733883479038623747\), \(h=4\), and \(c=1\). The program \texttt{verify\_safe\_prime.py} certifies both primes by exact arithmetic, the order of \(4\), all exclusions and both replacement sums. This describes the entire 40-digit-length circle by a geometric sequence and two replaced edges, without materializing it.
+
+The same two-edge construction works at the independently certified 61-digit safe prime
+\[
+p=5740754079779455397596930805901071258647158589789381907834963.
+\]
+Again take \(h=4\) and \(c=1\). The same verifier checks a four-step Pocklington chain and the two replacement sums, also without generating any long list of vertices.
+\end{document}

@@ -1,0 +1,1 @@
+Verified six-cycle, n=10..10000 and all valid count pairs with zero/one counts up to 80.

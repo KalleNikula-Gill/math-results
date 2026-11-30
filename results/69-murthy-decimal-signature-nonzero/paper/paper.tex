@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Prime-factor signatures with prescribed decimal prefixes}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every positive integer $n$ is the decimal prefix of some $n$-digit integer having the same multiset of prime-factor exponents. The proof uses an explicit short-interval theorem for primes.
+\end{abstract}
+\textbf{Theorem.} For every positive integer \(n\), there is an \(n\)-digit decimal integer beginning with the decimal digits of \(n\) and having the same multiset of prime-factor exponents as \(n\). Thus the sequence in \href{https://oeis.org/A086558}{OEIS A086558} has no zero entry. Only existence is asserted, not a formula for its least witness.
+
+An ingredient is Dusart's explicit short-prime-interval theorem: for every real \(x>396738\), there is a prime \(q\) with
+
+\[
+ x<q\le x\left(1+\frac{1}{25(\log x)^2}\right).
+\]
+
+See Pierre Dusart, \emph{Estimates of Some Functions Over Primes without R.H.} (\href{https://arxiv.org/pdf/1002.0442\#page=8}{arXiv:1002.0442}), Proposition 6.8. All logarithms below are natural unless marked otherwise.
+
+\section{Replacing one prime factor}
+For \(n>1\), let \(d\) be its decimal length, put \(B=10^{n-d}\), and choose any prime power \(p^e\) occurring exactly in \(n\). Write \(n=Kp^e\), so \(p\nmid K\). We seek \(Kq^e\) with prime \(q\) not dividing \(K\). To get the required prefix and length, it suffices that
+
+\[
+ nB\le Kq^e<(n+1)B.
+\]
+
+The corresponding permissible interval for \(q\) is
+
+\[
+ X\le q<Y,\qquad
+ X=p\,10^{(n-d)/e},\qquad
+ Y=X(1+1/n)^{1/e}.
+\]
+
+Any such \(q>n\) automatically does not divide \(K\), and then replacing \(p^e\) by \(q^e\) leaves the exponent multiset unchanged.
+
+We first show that whenever \(X>396738\), Dusart's interval is strictly inside the desired upper endpoint. For every integer \(e\ge1\),
+
+\[
+ e^3\le4\cdot2^e.
+\]
+
+It is directly true for \(e=1,2,3,4\), and for \(e\ge4\) the ratio from \(e^3\) to \((e+1)^3\) is at most \((5/4)^3<2\), so induction applies. Here \(2^e\le n\), hence \(e^3\le4n\).
+
+For \(n\ge2\), \(d\le n/2\): if \(d=1\) this is immediate, and for \(d\ge2\) use \(n\ge10^{d-1}\ge2d\). Thus \(\log X>n/e\), since \(\log 10>2\). It follows that
+
+\[
+ 25(\log X)^2>\frac{25n^2}{e^2}>e(n+1),
+\]
+
+where the last inequality uses \(e^3(n+1)\le4n(n+1)\le6n^2\). On the other hand, \(\log(1+1/n)\ge1/(n+1)\), by integrating \(1/t\) from 1 to \(1+1/n\) and using its minimum value on that interval. Hence
+
+\[
+ 1+\frac{1}{25(\log X)^2}
+ < \exp\!\left(\frac{1}{e(n+1)}\right)
+ \le (1+1/n)^{1/e}.
+\]
+
+So the prime supplied by Dusart satisfies \(q<Y\).
+
+\section{The short-interval theorem applies above the small cases}
+For \(n\ge24\), \(d\le n/8\): this follows at \(d=2\) from \(n\ge24\), and for \(d\ge3\) from \(10^{d-1}\ge8d\). For \(24\le n\le31\) we have \(e\le4\) and \((n-d)/e\ge22/4=11/2\). For \(n\ge32\) use \(e\le\log_2 n\) and monotonicity of \(x/\log_2 x\) for \(x\ge32\), as seen by differentiation. Then
+
+\[
+ \frac{n-d}{e}\ge\frac78\,\frac{n}{\log_2 n}
+ \ge\frac78\,\frac{32}{5}=\frac{28}{5}>\frac{11}{2}.
+\]
+
+Thus \(X\ge2\cdot10^{11/2}>396738\) throughout \(n\ge24\).
+
+Also, for \(n\ge24\), \(e^3\le4n\le n^{3/2}\), giving \(e\le\sqrt n\). Then \(\log X>n/e\ge\sqrt n>\log n\). The last inequality follows, for example, by minimizing \(\sqrt x-\log x\) at \(x=4\), where it is \(2-\log 4>0\). Consequently \(q>X>n\). Section 1 proves every \(n\ge24\).
+
+The same argument covers \(n=7\) and every \(10\le n\le23\) other than 16 by choosing a prime factor with exponent one. Each of these integers has such a factor, and the resulting \(X=p\,10^{n-d}\) is greater than \(396738\) and greater than \(n\) (including \(X=7\cdot10^6\) at \(n=7\)).
+
+\section{The remaining small sizes}
+For \(n=1\), the witness is 1, with empty exponent multiset. The remaining cases have the following explicit witnesses:
+
+
+\begin{center}\small
+\begin{tabular}{p{0.10\linewidth}p{0.12\linewidth}p{0.24\linewidth}p{0.16\linewidth}p{0.24\linewidth}}\toprule
+\(n\) & \(K\) & prime \(q\) & exponent \(e\) & \(Kq^e\)\\
+\midrule
+2 & 1 & 23 & 1 & 23\\
+3 & 1 & 307 & 1 & 307\\
+4 & 1 & 67 & 2 & 4489\\
+5 & 1 & 50021 & 1 & 50021\\
+6 & 2 & 300007 & 1 & 600014\\
+8 & 1 & 431 & 3 & 80062991\\
+9 & 1 & 30011 & 2 & 900660121\\
+16 & 1 & 6329 & 4 & 1604502443050081\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each primality can be checked by trial division, and each prefix and exponent multiset is as required. \texttt{verify\_small.py} replays these elementary checks independently. Thus the conjecture holds for all positive \(n\).
+
+
+\end{document}

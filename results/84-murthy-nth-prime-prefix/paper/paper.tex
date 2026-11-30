@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2223}{\ensuremath{\mid}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\square}}
+\title{The nth prime as a decimal prefix}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every positive $n$, an $n$-digit prime begins with the decimal expansion of the $n$th prime. An explicit prime-gap bound gives a prime in every sufficiently large prefix interval of the required form; the first six cases have small witnesses.
+\end{abstract}
+\textbf{Amarnath Murthy's conjecture
+(\href{https://oeis.org/A088104}{OEIS A088104}) is true.} For every
+positive integer \(n\), there is an \(n\)-digit prime whose first digits
+are exactly the decimal digits of the \(n\)-th prime \(p_n\).
+
+Let \(d\) be the number of digits in \(p_n\). When \(d\le n\), the block
+of integers in question is the half-open interval \[
+[x,y)=\bigl[p_n10^{n-d},(p_n+1)10^{n-d}\bigr).
+\] In particular, \(x\ge10^{n-1}\), and the available width is
+\(y-x=x/p_n\).
+
+For \(n\ge7\), the Rosser--Schoenfeld bound for the \(n\)-th prime gives
+\[
+p_n<n(\log n+\log\log n)<2n(n-1)<10^{n-1}.
+\] Here and below \(\log\) denotes the natural logarithm. The second
+inequality follows from \(\log\log n<\log n<n-1\); the last can be
+checked at \(n=7\), then propagated because \(2n(n-1)\) grows by a
+factor \((n+1)/(n-1)<10\) per step. Thus \(d\le n-1\). Also
+\(x\ge10^6>396738\), and \[
+p_n < 2n(n-1) < 100(n-1)^2 <25(\log x)^2.
+\] For the last strict inequality, \(\log x\ge(n-1)\log10>2(n-1)\).
+
+\href{https://arxiv.org/abs/1002.0442}{Dusart, \emph{Estimates of some
+functions over primes without R.H.}, Proposition 6.8} states that for
+\(x>396738\) there is a prime \(P\) with \[
+x<P\le x+\frac{x}{25(\log x)^2}.
+\] Our strict bound on \(p_n\) makes the right-hand side less than
+\(x+x/p_n=y\). So \(P\) has the required prefix and digit length.
+
+For the remaining six values, the witnesses are:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrr@{}}
+\toprule\noalign{}
+\(n\) & \(p_n\) & Witness prime \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 2 & 2 \\
+2 & 3 & 31 \\
+3 & 5 & 503 \\
+4 & 7 & 7001 \\
+5 & 11 & 11003 \\
+6 & 13 & 130003 \\
+\end{longtable}
+}
+
+Each witness is prime by trial division up to its square root (in the
+largest case, at most \(360\)). This completes all positive integers
+\(n\).
+
+Reference for the \(p_n\) upper bound: J. B. Rosser and L. Schoenfeld,
+\emph{Approximate formulas for some functions of prime numbers},
+Illinois Journal of Mathematics \textbf{6} (1962), 64--94.
+
+\subsection{Arbitrary prefixes, and
+abundance}\label{arbitrary-prefixes-and-abundance}
+
+Let \(a\ge1\) be any \(d\)-digit integer, take \(n\ge d\), and put
+\(x=a10^{n-d}\), \(y=(a+1)10^{n-d}\). If \(x>396738\), the number of
+primes with that prefix and length is at least \[
+\max\left\{0,\left\lceil \frac{25(\log x)^2}{a+1}\right\rceil-1\right\}.
+\] To see this, let \(\Delta=y/[25(\log x)^2]\) and use each disjoint
+interval \((x+(j-1)\Delta,x+j\Delta]\) with \(j\ge1\) and
+\(x+j\Delta<y\). At its left endpoint \(t\), the Dusart bound gives a
+prime in \((t,t+t/[25(\log t)^2]]\), which lies in the interval by
+\(t<y\) and \(\log t\ge\log x\). The number of intervals is precisely
+the stated bound, since \((y-x)/\Delta=25(\log x)^2/(a+1)\).
+
+This gives, in particular, a uniform lower bound of order \(n/\log n\)
+for the number of \(n\)-digit primes with prefix \(p_n\):
+\(\log x\ge(n-1)\log10\) and \(p_n=O(n\log n)\). More generally it gives
+an explicit existence criterion for arbitrary numerical prefixes of size
+\(O(n^2)\) with a sufficiently small implied constant.
+
+There is also a stronger asymptotic statement, using the short-interval
+prime theorem of Baker, Harman and Pintz
+(\href{https://doi.org/10.1112/plms/83.3.532}{\emph{The Difference
+Between Consecutive Primes, II}}, 2001): for all sufficiently large
+\(n\), \textbf{every} prefix of length at most \(\lfloor19n/40\rfloor\)
+appears on an \(n\)-digit prime. Their theorem guarantees a prime in
+\([y-y^{21/40},y]\) for sufficiently large \(y\). Here \(y\le10^n\), and
+the width of a prefix block is \(10^{n-d}\ge10^{21n/40}\ge y^{21/40}\).
+Thus the guaranteed prime has the required prefix: the interval lies in
+\([x,y]\), and \(y\) is composite since \(n>d\) and it is a multiple of
+\(10\).
+
+\subsection{A certified 1,001-digit
+instance}\label{a-certified-1001-digit-instance}
+
+The 1,001st prime is \(p_{1001}=7927\), as checked by an exact sieve up
+to \(7927\). Put \(M=2^{2203}-1\) and \(X=7927\cdot10^{997}\). One
+1,001-digit prime beginning with \(7927\) is \[
+N=2M\left(\left\lceil\frac{X-1}{2M}\right\rceil+290\right)+1.
+\] The full decimal expansion is provided with the ancillary files. The
+optional Python verifier uses no packages. It checks that \(M\) is prime
+by the Lucas--Lehmer test, then checks \(M^2>N\) and the exact residues
+\[
+2^{N-1}\equiv1\pmod N,\qquad
+\gcd\!\left(2^{(N-1)/M}-1,N\right)=1.
+\] For any prime \(r\mid N\), these equalities force the multiplicative
+order of \(2\) modulo \(r\) to divide \(N-1\) but not \((N-1)/M\), so
+that order is divisible by \(M\). Thus \(r\equiv1\pmod M\), forcing
+every prime divisor of \(N\) to exceed \(\sqrt N\), which implies \(N\)
+is prime. The verifier also checks \(X\le N<X+10^{997}\) and that the
+expanded integer equals the printed witness. The optional GMP scouting
+program is not part of the proof.
+
+\end{document}

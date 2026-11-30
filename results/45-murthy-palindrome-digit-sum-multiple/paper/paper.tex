@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\title{Palindromic multiples with prescribed length and divisible digit sum}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every positive integer $n$ there is an $n$-digit multiple of $n$ whose digit sum is a positive multiple of $n$ and whose digits are palindromic after the stipulated exception for terminal zeros. A cyclic-residue argument gives a construction for all $n\ge90$, complemented by finite certificates.
+\end{abstract}
+\textbf{Theorem.} For every positive integer \(n\), there is an \(n\)-digit positive decimal integer \(P\), divisible by \(n\), whose digit sum is also a positive multiple of \(n\). If \(10\nmid n\) then \(P\) is a palindrome. If \(10\mid n\), \(P\) becomes a palindrome after all trailing zeros are removed.
+
+This proves the authors' conjecture that \href{https://oeis.org/A084017}{A084017} has no zero entry, under their intended exception for multiples of 10 as made explicit in the companion \href{https://oeis.org/A084022}{A084022}. The construction proves existence; it does not minimize the integer.
+
+\section{An elementary residue lemma}\label{an-elementary-residue-lemma}
+
+Let \(U\) be a finite cyclic group of order \(M\), and let \(b_1,\ldots,b_r\in U\). Consider \[
+ S=\{x_1b_1+\cdots+x_rb_r: 0\le x_i\le8,\ x_i\text{ integers}\}.
+\] Suppose that for every prime \(q\mid M\), at least \(B\) of the \(b_i\) lie outside the index-\(q\) subgroup \(qU\), and \(8B\ge M-1\). Then \(S=U\).
+
+Indeed, if \(S\) were proper, its translation stabilizer \(H=\{u:S+u=S\}\) would be a proper subgroup. Choose a prime \(q\) dividing its index, so \(H\subseteq qU\). Build \(S\) from \(\{0\}\) by adding \(\{0,b_i\}\) eight times for each \(i\). Whenever \(b_i\notin H\), each such addition strictly enlarges the current set \(A\). Otherwise \(A\cup(A+b_i)=A\) would give \(A+b_i=A\), and all subsequent set additions would preserve this periodicity, giving \(b_i\in H\). Thus \(|S|\ge1+8B\ge M\), a contradiction. For \(M=1\) the conclusion is immediate.
+
+\section{The fixed digits and the digit sum}\label{the-fixed-digits-and-the-digit-sum}
+
+Suppose \(n\ge90\). Put \[
+ a=v_2(n),\quad b=v_5(n),\quad t=\max(a,b),\quad m=n/(2^a5^b).
+\] Use a palindrome \(Q\) of length \(L\), where \(L=n\) for \(10\nmid n\) and \(L=n-t\) otherwise. In the first case take \(P=Q\); in the second take \(P=10^tQ\). Index the digits of \(Q\) from the units digit, \(0\) through \(L-1\). Its mirror slots are indexed \(0,\ldots,\lfloor L/2\rfloor-1\): choosing a digit in slot \(i\) assigns it to positions \(i,L-1-i\).
+
+If \(10\nmid n\) and \(t>0\), exactly one of \(a,b\) is positive. Fix the first \(t\) mirror slots to the units-upward digits of \(2^a5^b\), zero-filled to \(t\) digits when necessary. This is possible since \(2^a5^b<10^t\) in this case. Its units digit is nonzero, so \(Q\) begins with a nonzero digit. Also \(2^a5^b\mid Q\), since \(2^a5^b\mid10^t\) and the low block is itself a multiple of \(2^a5^b\).
+
+In all other cases fix only slot 0, to digit 4. This ensures the desired length. If \(10\mid n\), the factor \(10^t\) in \(P=10^tQ\) already supplies \(2^a5^b\), and exactly \(t\) zeros are appended since \(Q\) ends in 4. If \(t=0\), no \(2,5\) condition needs to be imposed. In every case it remains only to get \(m\mid Q\), because \(\gcd(m,10)=1\).
+
+Choose \(j\) to be one of \(3t+3,3t+4\); if \(L\) is even, choose it so \(j\equiv L/2\pmod2\), and if \(L\) is odd use the smaller choice. Reserve the first \(j\) mirror slots. Among the subsequent slots group adjacent pairs, starting at \(i=j,j+2,\ldots,j+2(r-1)\), where \[
+ r=\left\lfloor\frac{\lfloor L/2\rfloor-j}{2}\right\rfloor.
+\] The estimates in Section 4 below in particular show \(r>0\). In each pair use digits \(x_i,8-x_i\), with \(0\le x_i\le8\). Leave any last unpaired mirror slot at 4, and take the middle digit, when present, to be 4.
+
+Each variable pair has the same total digit sum as assigning all its physical digits to 4. Hence we can make the digit sum of \(Q\), and thus of \(P\), exactly \(4n\) by choosing the as-yet unfilled reserved slots. Compared to all 4s, the required change in the sum of mirror-slot digits is \(2(n-L)\). If \(L=n,t>0\), the initially fixed \(t\) digits contribute a deviation of absolute value at most \(5t\); at least \(2t+3\) other reserved slots are available, each permitting any integer deviation from \(-4\) to \(5\). These slots can cancel that deviation. If \(10\mid n\), the only initially fixed digit is 4, and the \(j-1\) available slots can supply the required \(2t\). If \(t=0\), take all reserved slots to be 4. These choices are independent of the variables \(x_i\).
+
+\section{Varying the digits covers the required residues}\label{varying-the-digits-covers-the-required-residues}
+
+The place-value weight of a choice in mirror slot \(i\) is \(w_i=10^i+10^{L-1-i}\). A change in \(x_i\) therefore changes \(Q\) by a multiple of \[
+ A_i=w_i-w_{i+1}=9\cdot10^i(10^{e_i}-1),\qquad e_i=L-2-2i.
+\] As \(i\) runs over the starting indices, \(e_i\) is a positive arithmetic progression of step \(-4\). If \(L\) is odd all \(e_i\) are odd; if \(L\) is even all \(e_i\equiv2\pmod4\) by the choice of \(j\).
+
+Define \[
+ g=3^{\min(v_3(m),4)}
+ \begin{cases}
+ 11,& L\text{ even and }11\mid m,\\
+ 1,&\text{otherwise}.
+ \end{cases}
+\] Every palindrome of length \(L\) and digit sum \(s\) satisfies \[
+ 2Q\equiv (2+9(L-1))s\pmod{81}.
+\] In fact \(10^i\equiv1+9i\pmod{81}\), and palindromicity gives \(2\sum i d_i=(L-1)\sum d_i\). Since \(s=4n\), \(Q\) is divisible by the displayed power of 3. Also every even-length palindrome is divisible by 11, by pairing the opposite signs of its mirror positions modulo 11. Thus every current \(Q\) is divisible by \(g\). Each increment \(A_i\) is consequently also divisible by \(g\).
+
+Write \(U=g\mathbb Z/m\mathbb Z\), the cyclic group of residues divisible by \(g\), of order \(M=m/g\). For every prime \(q\mid M\), at most \(\lceil r/3\rceil\) increments \(A_i\) lie in \(qU\), that is, are divisible by \(qg\). To see this:
+
+\begin{itemize}
+\tightlist
+\item
+  If \(q=3\), then \(v_3(m)>4\). The elementary lifting identity \(v_3(10^e-1)=2+v_3(e)\) gives \(v_3(A_i)=4+v_3(e_i)\). Thus membership in \(qU\) requires \(3\mid e_i\), which happens at most \(\lceil r/3\rceil\) times.
+\item
+  If \(q=11\) and \(L\) is even, then \(v_{11}(m)>1\). The same lifting identity applied to \(10^2\) gives \(v_{11}(A_i)=1+v_{11}(e_i/2)\). The integers \(e_i/2\) have step \(-2\), so at most \(\lceil r/11\rceil\) are divisible by 11. If \(L\) is odd, \(10^{e_i}\equiv-1\pmod{11}\), so none are.
+\item
+  Otherwise \(q\notin\{2,3,5,11\}\). The order \(d\) of 10 modulo \(q\) cannot be 1 or 2, since \(q\) divides neither \(10-1\) nor \(10^2-1\). Membership requires \(d\mid e_i\). If \(L\) is odd, an even \(d\) never works, and for odd \(d\ge3\) a progression of step \(-4\) has at most \(\lceil r/d\rceil\) multiples of \(d\). If \(L\) is even, the choice \(e_i\equiv2\pmod4\) rules out \(4\mid d\). For other \(d\), its odd part \(d_0\) is at least 3, and there are at most \(\lceil r/d_0\rceil\) possible multiples of \(d\).
+\end{itemize}
+
+Here the lifting identity for an odd prime \(q\) and \(x\equiv1\pmod q\) is \(v_q(x^k-1)=v_q(x-1)+v_q(k)\); it follows by expanding \((1+(x-1))^k\), first for \(q\nmid k\) and then for multiplication of the exponent by \(q\).
+
+As soon as \(8(r-\lceil r/3\rceil)\ge M-1\), Section 1 shows that the set of achievable changes in \(Q\) is all of \(U\). The initial \(Q\) (for instance, taking all \(x_i=0\)) is itself divisible by \(g\), hence we can choose variables to give \(Q\equiv
+0\pmod m\). All preceding conditions remain intact.
+
+\section{The size bound}\label{the-size-bound}
+
+As \(L\ge n-t\) and \(j\le3t+4\), \[
+ r\ge\frac{n-7t-11}{4},\qquad
+ 8(r-\lceil r/3\rceil)=8\lfloor 2r/3\rfloor
+ \ge \frac{4n-28t}{3}-20.
+\] For \(t=0\) the right side is at least \(n-1\) for \(n\ge57\), and \(M\le n\). For \(t\ge1\), we have \(M\le n/2\), so it suffices that \(5n\ge56t+114\). This holds whenever \(n\ge90\): for \(90\le n<128\) use \(t\le6\); otherwise put \(u=\lfloor\log_2n\rfloor\ge7\) and use \(5n\ge5\cdot2^u\ge56u+114\ge56t+114\). The middle inequality holds at \(u=7\) and persists by doubling. These bounds also show \(n-7t-11>0\), so there is room for the reserved slots and variable pairs. This completes all \(n\ge90\).
+
+\section{Finite certificate}\label{finite-certificate}
+
+The file small\_witnesses.txt (\texttt{small\_witnesses.txt} in the supplement) supplies an explicit \(P\) for each \(n=1,\ldots,89\). Each listed integer can be checked by decimal length, reversal (after trimming zeros only for multiples of 10), digit sum, and ordinary division modulo \(n\). verify\_small.py (\texttt{verify\_small.py} in the supplement) is an independent standard-library replay. All 89 cases pass. Together with the unbounded argument, this proves the full conjecture.
+
+\section{Explicit examples}\label{explicit-examples}
+
+The independent constructor (\texttt{construct.py} in the supplement) follows the proof and finds the mirror-slot digits by exact modular dynamic programming. It checks the completed integer by streaming the decimal remainder. The included sample output (\texttt{CONSTRUCTED.txt} in the supplement) supplies a 2,026-digit palindrome divisible by 2,026 whose digit sum is 8,104, along with examples for 90 and 1,200 (both with the permitted trailing-zero convention). These examples are illustrations, not replacements for the unbounded proof.
+
+\end{document}

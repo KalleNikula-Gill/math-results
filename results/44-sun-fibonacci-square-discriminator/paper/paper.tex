@@ -1,0 +1,45 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\title{A Fibonacci square discriminator smaller than the predicted prime}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Fibonacci term $F_{65}$ separates the first $1{,}485{,}607{,}537$ positive squares even though every Fibonacci number between the stipulated threshold and $F_{65}$ is composite. Exact arithmetic checks certify this counterexample, its minimality, and two larger examples.
+\end{abstract}
+Let \(F_0=0,F_1=1,F_{k+2}=F_{k+1}+F_k\). In \href{https://oeis.org/A225577}{OEIS A225577}, Zhi-Wei Sun conjectures that for every \(n>17\), the least Fibonacci number separating \(1^2,\ldots,n^2\) modulo itself equals the least Fibonacci prime greater than \(2n-1\).
+
+\section{The compact counterexample}\label{the-compact-counterexample}
+
+Take \[
+n=1{,}485{,}607{,}537,\qquad
+M=F_{65}=17{,}167{,}680{,}177{,}565.
+\] We have \(2n-1=F_{47}=2{,}971{,}215{,}073\). Every one of \(F_{48},\ldots,F_{65}\) is composite. For indices with a proper divisor \(d\ge3\), use the proper divisor \(F_d\) of the term; Fibonacci divisibility \(F_d\mid F_{kd}\) follows by induction from the Fibonacci addition formula. The remaining indices \(53,59,61\) have proper divisors \(953,353,4513\), respectively, as direct division shows. The arithmetic verifier also checks independent base-\(2\) Fermat certificates.
+
+On the other hand \(M=5\cdot233\cdot14{,}736{,}206{,}161\), with the last factor prime by trial division. If two squares collide modulo \(M\), say \(1\le j<i\le n\), then this prime divides \((i-j)(i+j)\) and hence divides at least one factor. Both positive factors are smaller than \(2n\), which is smaller than the prime. Thus all the squares are distinct modulo \(M\). The minimum Fibonacci discriminator is at most \(M\), whereas every Fibonacci prime above \(2n-1\) exceeds \(M\).
+
+\section{Larger counterexamples}\label{larger-counterexamples}
+
+Take \(M=F_{2970}\) and \(n=\lfloor\sqrt{M-1}\rfloor\). The numbers have 621 and 310 decimal digits respectively; their complete decimal expansions appear in the replay (\texttt{REPLAY.txt} in the supplement). All positive square differences are strictly less than \(M\), so there can be no collision.
+
+The replay checks \(F_{1487}\le 2n-1<F_{1488}\). It verifies compositeness of every \(F_i\) for \(1488\le i\le2970\). At each composite index it supplies a proper Fibonacci divisor. At each of the 192 prime indices it verifies that \(2^{F_i-1}\not\equiv1\pmod{F_i}\), which by Fermat's little theorem is a compositeness certificate, not a probable-prime test. Hence no Fibonacci prime lies in \((2n-1,M]\), and this is also a counterexample. The intermediate example \(M=F_{274}\) is checked the same way.
+
+Run \texttt{python\ check\_witness.py} with Python 3. It uses only exact integer arithmetic, no external data, and no primality heuristics.
+
+\section{Minimality of the compact example}\label{minimality-of-the-compact-example}
+
+A separate exact enumeration proves that \(1{,}485{,}607{,}537\) is the \textbf{first} counterexample and that its least separating Fibonacci modulus is exactly \(F_{65}\).
+
+For each composite Fibonacci modulus \(M<F_{65}\), smallest.py (\texttt{smallest.py} in the supplement) independently factors \(M\) by a complete trial-prime sieve. Let \(P\) be the largest Fibonacci prime below \(M\), if one exists, and set \(n_0=\max(18,(P+1)/2)\) (use 18 if absent). When \(n<n_0\) and \(n>17\), the prime \(P\) is already eligible and smaller than \(M\), so \(M\) cannot beat the first eligible Fibonacci prime. For \(n\ge n_0\), it suffices to display a collision with both indices at most \(n_0\). The replay displays such a pair for every composite modulus below \(F_{65}\), and modulus 1 also collides. Each reported pair of positive indices is directly certified by writing their difference and sum as same-parity positive integers \(u<v\) with \(M\mid uv\): the indices are \((v-u)/2,(v+u)/2\). The divisor enumeration chooses complementary factors of \(M\) dividing \(u\) and \(v\), respectively, and tests their smallest permitted multiples.
+
+For any \(18\le n<1{,}485{,}607{,}537\), \(F_{47}\) is prime and exceeds \(2n-1\), so the eligible first Fibonacci prime is at most \(F_{47}\); the preceding check rules out all smaller composite moduli. An odd prime \(P\le2n-1\) also fails to separate the two squares at indices \((P-1)/2,(P+1)/2\), and modulus 2 fails at indices 1 and 3. Conversely any prime \(P>2n-1\) separates the squares, since both factors \(i-j,i+j\) of a nonzero difference have absolute value less than \(P\). This proves agreement with the conjecture below the witness, and the same checked pairs exclude every modulus below \(F_{65}\) at the witness itself. The factor list and pairs are in smallest.log (\texttt{smallest.log} in the supplement). The independent large-case replay is independent.py (\texttt{independent.py} in the supplement), with its output (\texttt{independent.log} in the supplement).
+
+The conjecture's predicted modulus at the smallest counterexample is the much larger prime \(F_{83}=99{,}194{,}853{,}094{,}755{,}497\), not \(F_{65}\). The exact prime certificate (\texttt{prime\_predictions.py} in the supplement) verifies that the intermediate \(F_{48},\ldots,F_{82}\) are composite and proves \(F_{83}\) prime by a modular order certificate. It likewise certifies \(F_{359}\) as the first eligible Fibonacci prime for the \(F_{274}\) witness. We make no claim about the separate Mersenne conjecture. In each certificate, the modular checks force every prime divisor to be 1 modulo a factored integer \(R\). The candidate is less than \((2R+1)^2\), and \(R+1\) is coprime to it, so it cannot have a prime divisor at most its square root.
+
+\end{document}

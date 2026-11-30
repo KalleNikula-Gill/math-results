@@ -1,0 +1,697 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{fontspec}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array}
+\usepackage{fancyvrb,newunicodechar}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setmonofont{lmmono10-regular.otf}[Scale=0.90]
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newtheorem{theorem}{Theorem}
+\title{Grundy values of staircases in CRIM}
+\author{Kalle Nikula-Gill}
+\date{}
+\emergencystretch=3em
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{η}{\ensuremath{\eta}}
+\newunicodechar{ρ}{\ensuremath{\rho}}
+\newunicodechar{ℓ}{\ensuremath{\ell}}
+\newunicodechar{≥}{\ensuremath{\ge}}
+\newunicodechar{≤}{\ensuremath{\le}}
+\newunicodechar{≠}{\ensuremath{\ne}}
+\newunicodechar{≡}{\ensuremath{\equiv}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{⌊}{\ensuremath{\lfloor}}
+\newunicodechar{⌋}{\ensuremath{\rfloor}}
+\newunicodechar{Φ}{\ensuremath{\Phi}}
+\newunicodechar{₀}{\ensuremath{{}_0}}
+\newunicodechar{₁}{\ensuremath{{}_1}}
+\newunicodechar{₂}{\ensuremath{{}_2}}
+\newunicodechar{₄}{\ensuremath{{}_4}}
+\begin{document}
+\maketitle
+\begin{abstract}The staircase of size \(n\) has normal-play Grundy value
+\(0\) for even \(n\), \(1\) for \(n=1,3,5\), and \(2\) for all other odd
+\(n\). Symbolic checks on boundary block types combine with induction on
+word length.\end{abstract}
+
+The normal Sprague--Grundy value of the staircase
+S\_n={[}n,n−1,\ldots,1{]} is 0 for even n, 1 for n=1,3,5, and 2 for
+every odd n≥7. This is the revised 2026 staircase conjecture of \href{https://arxiv.org/abs/2606.16828}{Ba\v{s}i\'c, Gottlieb and Krnc}. The proof
+uses finite, exact symbolic verifications of boundary-block
+\textbf{types}, followed by strong induction; the abstract verifications
+cover arbitrary exponent magnitudes and are not a scan bounded in
+perimeter or staircase size.
+
+The appendices give the even-word exclusion and the guarded-cell lemma
+used in the induction. The move model and normal g=0 theorem can also be
+read in the proof of CRIM Conjecture 1.
+
+\subsection{Exact rules used}\label{exact-rules-used}
+
+Write a nonempty boundary word as
+H\textsuperscript{\{a₁\}V}\{b₁\}···H\textsuperscript{\{a\_k\}V}\{b\_k\},
+with positive exponents, k blocks and perimeter equal to the sum of all
+exponents. A block is L if a=1 and b is odd, R if b=1 and a is odd,
+A=(1,1) if both, and \textbf{thick} if both exponents exceed 1;
+otherwise it is \textbf{thin}. A left-only / right-only block is
+abbreviated L\_+ / R\_+. Write ℓ for the maximal initial L run, ρ for
+the maximal terminal R run, and f=min(k,ℓ+ρ). Full means f=k.
+
+A legal move deletes one H or V. If it reduces a positive exponent
+without killing a run, decrement that exponent by one. If it deletes a
+singleton first H or last V, strip its now-dangling adjacent run.
+Otherwise deleting a singleton run merges the immediately adjacent runs
+(with exponent the sum of their lengths). Stripping deletes one block;
+merging also reduces block count by one; other moves keep block count.
+Conjugation reverses the word and swaps H with V. The only
+parity-preserving moves are precisely removal of a first L or final R
+block; they decrease f by one. In particular, odd words that have at
+least one block of odd length have disjoint eligible endpoint runs,
+because that block is neither L nor R.
+
+We use the established exact normal-zero rule:
+
+\begin{verbatim}
+g(w)=0  iff  perimeter(w) is even and f(w) is even.
+\end{verbatim}
+
+An N-position means g(w)\textgreater0. Every N-position has a g=0 child
+by mex. On each N-position, g=1 iff no child has g=1, and if it is not
+g=1 it has a g=1 child and is g=2 iff no child has g=2.
+
+The companion theorem in \href{../even_one_exclusion.md}{even-word
+exclusion}, with exact executable \texttt{even\_one\_exclusion.cpp},
+proves:
+
+\begin{verbatim}
+For every even-perimeter word with k≥6, g≠1.
+\end{verbatim}
+
+Consequently, for an odd word with k≥7, the g=1 test is exactly NOR on
+its two possible parity-preserving end peels; its parity-changing
+children are even of k≥6, none with g=1.
+
+\subsection{A uniform even-N exit from odd
+words}\label{a-uniform-even-n-exit-from-odd-words}
+
+Every odd word with f\textgreater0 has an even successor with odd f.~If
+f=0 and there is no such successor, it has g=1 (there are no
+parity-preserving moves and all successors have g=0).
+
+For completeness let the odd word have disjoint maximal eligible ends P
+and S bracketing nonempty core C, so
+(s=\textbar P\textbar+\textbar S\textbar=f). If s\textgreater0 is even,
+take a nonempty eligible end, say P by transpose. Delete V in its last L
+block. If that block is not A this breaks its eligibility; for A it
+merges its H into the first non-L core block, giving H-length at least
+2, still not L. Normally the R count is unchanged and f drops to s−1
+odd. The sole exception is singleton core (a even,1), where adding one H
+makes the core R and f=s even. Instead decrement the core's H-length to
+odd, making it R without merging. Then f is the original number of
+blocks s+1 odd.
+
+If s is odd, choose an odd-length block T in the core. When T is thick,
+decrement its odd exponent to make both even, retaining noneligibility
+at both ends and f=s. Otherwise reflect to T=(1,b even). If it is not
+first in C, delete its singleton H, adding its even V-length to the
+preceding block. This preserves the preceding block's L eligibility and
+makes it non-R. Neither endpoint run changes, even when T was last in C.
+If T is first in C, one may instead either decrement its even b, making
+it L, or delete its H, merging into the preceding L or stripping if
+there is none. The resulting f values differ by one: they are
+\textbar P\textbar+1+f(U) and \textbar P\textbar+f(U), where U is the
+suffix after T. Prepending m L blocks adds m to f, including when the
+suffix is entirely R. Both results are even and one has odd f.~Every
+move used here reduces the block count by at most one.
+
+\subsection{The small exact g=2 seam}\label{the-small-exact-g2-seam}
+
+The two following tables are finite symbolic verification results, with
+replay code included. The clipping preserves the parity and all tests
+against 1.
+
+\textbf{Small seam (k≤5).} The value min(g,3) depends only on the
+exponent types 1,2,3,4,5, where 1,2,3 are exact, 4 stands for even ≥4
+and 5 for odd ≥5. These are the \emph{coarse types}. For verification
+refine to 1,2,3,4,5,6,7, where 1--5 are exact, 6 even ≥6, and 7 odd ≥7.
+Every legal move from a refined type vector gives an exactly determined
+coarse successor type, including the merge of two positive exponents.
+Define the candidate table by recursion on the smallest representatives,
+clipping each successor; the canonical perimeter strictly decreases.
+Then verify on every refined vector that mex truncated to 0,1,2,≥3 gives
+its coarse prediction. Even P inputs need no search by the zero rule.
+This is the exhaustive finite check in
+\texttt{low\_five\_abstraction.cpp}, with non-P counts 31, 1344, 67168,
+3283944 and 160950976. Since the legal move type map is exact for every
+refined type, the verified recurrences constitute a strong-induction
+proof of the table for all magnitudes. The checker also verifies
+S\_1,S\_3,S\_5 have g=1.
+
+\textbf{Odd k=6 seam.} Exactly the odd six-block words of form
+
+\begin{verbatim}
+       L , L_+ , A , A , R_+ , (a even,1)
+\end{verbatim}
+
+or their transposes have g=2. This formula permits all positive
+exponents meeting its equality and parity conditions.
+
+The proof of this seam is a mutual induction for k=6. For an even
+six-block N-position, g≠1 by the companion theorem. Its even successors
+(end peels) are P. Its odd successors are either exact k≤5 entries, or
+odd k=6 entries of the candidate template. Thus an even f-odd six-block
+word has g=2 exactly when none of those odd successor flags is true.
+This test depends only on the coarse input: exponent-decrement ambiguity
+4→3 or odd≥5 makes no difference to the odd-six template (which in those
+positions only discriminates parity, 1, and odd≥3), and every
+block-losing option's coarse result is uniquely determined. Therefore
+its even-six g=2 indicator is exactly determined by the coarse vector,
+assuming the odd-six induction hypothesis at smaller perimeter.
+
+For an odd six-block word, g=1 exactly when it has no child of g=1; the
+only relevant children are block-losing k≤5 because same-k options are
+even and the global exclusion applies. This also is exact on coarse
+types. For an odd non-g1 six-block word, verify its g=2 status by
+checking its children for g=2: block losses use the small table, and
+same-k even children use the preceding even-six candidate. When
+decrementing an exponent in coarse class 4, its value may really be
+exactly 4 or a larger even value, so test both child types 3 and 5.
+Every other decrement's resulting coarse type is unique. For template
+membership to be true, no possible option may be g=2. For a nonmember of
+normal g≠1, it suffices that at least one move \textbf{always} gives
+g=2, regardless of that move's refinement. The exact check in
+\texttt{odd\_two\_exclusion.cpp} verifies this on all 122070312 odd
+coarse six-block vectors, of which 48 coarse vectors are template
+members. Thus the same mutual strong induction makes both the template
+and the even-six g=2 lookup exact for all exponent sizes.
+
+We will use that an even seven-block word with a thick block cannot have
+an odd six-block g=2 child. Indeed the template has all blocks thin. An
+inverse block-losing move on a thin word either inserts a thin endpoint
+block, or splits a run into two positive runs separated by a singleton
+of the opposite letter. If it split H lengths, the original V-length was
+one (a nontrivial H run in a thin block forces this), so the two
+resulting blocks remain thin; the same argument applies when splitting
+V. Thus all seven-block predecessors of the odd-six template are thin.
+
+\subsection{Exclusion of odd g=2 from seven blocks
+upward}\label{exclusion-of-odd-g2-from-seven-blocks-upward}
+
+Induct strongly on perimeter, with both statements understood together:
+- every odd word of k≥7 has g≠2; - every even word of k≥8 with odd f has
+g=2.
+
+For the even part, the companion theorem gives g≠1 and the zero theorem
+gives g≠0. Its even successors are P, and its odd successors have at
+least k−1≥7 blocks and thus g≠2 by induction. This proves g=2.
+Similarly, when considering a smaller even seven-block N-position in the
+odd step, it is g=2 iff it has no odd six-block template child: these
+are its only possible g=2 children (all odd seven-block children are
+smaller than the current odd input). In particular all such even
+seven-block N-positions containing a thick block are g=2.
+
+For odd words f=0 is harmless: with k≥7 there are no odd moves and no
+even g=1 options, so g=1. If k≥9 and f\textgreater0, use the even-N exit
+of Section 2, which leaves k≥8 and hence g=2 by induction. The odd
+original cannot also have g=2.
+
+It remains to prove the odd steps k=7,8 for f\textgreater0. The
+following cases need no finite verification:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{k=8, at least one thick block:} use any even-N exit. A same-k
+  exit is g=2 by induction. A block-losing move retains a thick block if
+  there was one: stripping removes only a thin block, and a singleton
+  merge affecting a thick block preserves or increases both of its
+  exponents. Thus a k=7 exit is thick, hence also g=2.
+\item
+  \textbf{k=7, odd f, at least two thick blocks or one thick block with
+  an exponent ≥3:} If an exponent in a thick block is at least 3,
+  decrement it. Otherwise all thick blocks are (2,2); decrement one
+  while retaining another thick block. The modified block remains
+  neither L nor R: in the (2,2) case its decrement goes to (1,2) or
+  (2,1), still ineligible. Then f stays odd and the even exit is a thick
+  seven-block N, of value 2.
+\item
+  \textbf{k=7, even positive f and a thick block:} if some left-only
+  block is at an index p≡ℓ (mod 2) in the initial L run, decrement its
+  long V exponent. The R-suffix is unchanged, f becomes p−1+ρ odd, and
+  the thick block survives. So this is a same-k even N of value 2. There
+  is the analogous move when a long R occurs at distance p≡ρ from the
+  right end.
+\end{itemize}
+
+The remaining source types are precisely covered by the following finite
+enumeration in \texttt{odd\_two\_exclusion.cpp}: 1. thin odd words of
+k=7 or 8 (9 coarse possibilities per block); 2. odd k=7 with odd f,
+exactly one thick block (2,2), and all other blocks thin; 3. odd k=7
+with even positive f, a thick block, and every L block in the parity
+class p≡ℓ (or R block at distance p≡ρ) equal to A. Transpose to ℓ≥ρ.
+Their designated maximal endpoint counts are enumerated, so the
+arbitrary core has at most five blocks (because f≥2).
+
+For each source type, g=1 is tested exactly by the odd endpoint-peel NOR
+down to six blocks. At six blocks the only possible g=1 options are the
+k≤5 exact block-loss options; larger even g=1 flags are ruled out. If
+the odd source is not g=1, the checker finds a single move guaranteed to
+give g=2 on each refinement of that move, using the k≤6 exact table, the
+conditional k=7 even test against the six-block template, and the
+conditional even k=8 test f odd. Odd successors of k≥7 are never used as
+g=2 witnesses. From any coarse type, each decrement is exact except the
+class 4 alternatives 3 and 5, and merged/stripped outcomes have unique
+coarse type. Therefore the verified move works on every actual exponent
+vector of the claimed type. All 18238236 enumerated odd k=7
+representatives and 21523360 thin odd k=8 representatives pass. This
+closes both steps of the strong induction.
+
+\subsection{The staircase formula}\label{the-staircase-formula}
+
+The staircase has word A\^{}n.~For even n it is P by even perimeter and
+f=n.~The k≤5 table handles 1,3,5. For odd n≥7, there are two kinds of
+options:
+
+\begin{itemize}
+\tightlist
+\item
+  The boundary peels both give A\^{}\{n−1\}, of value 0.
+\item
+  Every other move gives A\textsuperscript{i(1,2)A}j or the transpose,
+  with i+j=n−2. The companion theorem and its verified small seed give
+  g=1 exactly when i\textgreater j on this odd diagonal. In particular a
+  g=1 child exists.
+\end{itemize}
+
+For n=7 the odd options have six blocks and cannot have g=2 by the exact
+six-block template (none has both L\_+ and R\_+). For all odd n≥9 the
+odd options have at least eight blocks and cannot have g=2 by Section 4.
+Their parent has g=2 by mex. This proves the conjecture.
+
+\subsection{Appendix: Exclusion of Grundy value
+one}\label{appendix-exclusion-of-grundy-value-one}
+
+This is a complete computer-assisted universal theorem, not a
+bounded-perimeter scan:
+
+\begin{quote}
+If an even-perimeter CRIM diagram has at least six boundary blocks, its
+normal Grundy value is not 1.
+\end{quote}
+
+It proves a uniform g=1 reply on every odd staircase S\_n with n≥7 and
+hence its value is \textbf{at least} 2. It alone does \textbf{not}
+exclude value 2 among odd responses, and does not prove Conjecture 4.
+
+\subsection{Encoding and small symbolic
+base}\label{encoding-and-small-symbolic-base}
+
+Use f, L, R, and A=(1,1) as in the main proof. Exact normal zero is even
+perimeter and even f.~Any non-P position has a g=0 option, so its g=1
+indicator is the NOR of the g=1 indicators of its options. If odd, the
+only odd options are eligible end peels, and its maximal L-prefix and
+R-suffix are disjoint.
+
+For k≤5, label even words by replacing each exponent with its type in
+\{1,2,3,4\}, where 3 means odd ≥3 and 4 means even ≥4. Label odd words
+with \{1,2,3,4,5\}, with 4 meaning even ≥4 and 5 odd ≥5. The even label
+convention is also used for k=6, at which the prediction is that the g=1
+flag is constantly false on even words. For the other values the
+candidate flag is computed by recursively playing on the smallest
+representatives and clipping each resulting word to its own parity's
+convention; the clip does not increase perimeter and a move strictly
+reduces perimeter, so this computation is well-defined.
+
+Here is the universal finite test. For an odd word, every move's child
+type is already determined by its type vector. A parity-changing move
+goes to a coarser even type so, e.g., 4 or any larger even decrement
+gives odd ≥3. An odd-to-odd move is a full end peel, and changes no
+surviving exponent. Merges add the neighboring positive exponents; the
+parity and minimum thresholds determine the resulting even type. For an
+even word, refine to six types \{1,2,3,4,5,6\}, where 1--4 are exact, 5
+means odd ≥5 and 6 means even ≥6. Then every possible child type is
+determined, including decrement of 4 versus 6, and every merge that adds
+a high exponent. Checking the NOR prediction on every refined even-N
+vector gives an induction certificate for arbitrary exponents. Even P
+cases are already known. The loop may suppose a leading L block because
+even f odd forces some eligible endpoint, and transpose exchanges the
+sides without changing flags or clipping.
+
+The supplied checker \texttt{even\_one\_exclusion.cpp} verifies the
+small base for k=1,..,6 and two useful further conditions from its
+actual k=5 table: 1. A blocked even word of five blocks never has g=1.
+2. An all-L word of five blocks ending in a left-only block never has
+g=1 (and reflect).
+
+The numbers of refined even-N inputs up to the chosen transpose
+convention are 3, 39, 1710, 59859, 2162376, and 77816133. In particular
+the k=6 constantly-false prediction is exact.
+
+\subsection{Odd peel grid in the large
+induction}\label{odd-peel-grid-in-the-large-induction}
+
+Assume inductively the theorem for all smaller even perimeters. For any
+smaller odd word write it as P C S with maximal L-prefix P and R-suffix
+S and core of d blocks. To compute its g=1 flag, retain i blocks of P
+nearest the core and j of S nearest the core. At every grid cell with
+d+i+j≥7, any even successor has k≥6 and hence g≠1 by induction. The
+exact flag is therefore the NOR of the two predecessor flags at (i−1,j)
+and (i,j−1), omitting nonexistent entries. Cells with d+i+j≤6 use the
+symbolic seam. In particular: - d≥7 gives flag 1 exactly for even i+j. -
+d=6 has the same checkerboard if the core flag is 1. - d=5 has the same
+checkerboard if the core flag is 1, since the two cells at i+j=1 are
+already forced 0 by that core regardless of their even options.
+
+A core of d≥5 with \textbf{one hard end, the opposite ineligible} has
+g=1. Its odd core has no same-parity peel. Its even non-P options can
+only enable the opposite end and leave the hard end untouched. Such
+options have k≥4 and are excluded from g=1 by the hard barrier lemma of
+guarded\_cells.md. Thus the odd core has g=1 by exact mex.
+
+\subsection{Even sources with a blocked
+core}\label{even-sources-with-a-blocked-core}
+
+Let an even non-P source have core size d and endpoint counts ℓ,ρ with
+odd s=ℓ+ρ. Up to transpose suppose ℓ\textgreater0. Breaking its last L
+block by deleting V decreases f to s−1 (even), and makes the core remain
+of size d if that L is A (from the H merger), or size d+1 if it is
+left-only (from decrement of its long V-run), apart from a
+singleton-core compensation irrelevant when d≥5.
+
+\begin{itemize}
+\tightlist
+\item
+  If d≥5 and last L is A, the new first core block is hard against L:
+  its old successor was non-L, so its new H exponent is either ≥3 or is
+  2 with even V exponent. The new odd core begins hard and ends non-R,
+  giving flag 1, and its retained even f gives the desired odd g=1
+  witness.
+\item
+  If d≥6 and last L is left-only, the core now has ≥7 blocks, so even f
+  suffices.
+\item
+  If d=5 and last L is left-only, the new core has six blocks, beginning
+  (1,even b) followed by the old first core block (non-L). An even k=5
+  option from a block-reducing move at its left cannot make an L end
+  grow: deleting H of this first thin block exposes the original non-L
+  block, and a singleton H-deletion in the next block can only add an
+  even V exponent. An activation at the other end retains the first
+  block, which is neither L nor R, so its target is blocked. Therefore
+  any k=5 even N option has g≠1 by the small blocked seam, while every
+  even k=6 option is automatically not 1. Thus the odd core has g=1,
+  giving the same even-f witness.
+\end{itemize}
+
+It remains d≤4. Write ℓ=max(ℓ,ρ) after transposing if needed. If d is
+even and d+ℓ≥7, delete V in left block p=d+ℓ−6. This is a positive index
+strictly before the end of the L-prefix. The new f=p−1+ρ=s+d−7 is even.
+If that block is left-only, its V decrement adds a blocker and yields a
+7-block core, already good. If it is A, the new core has six blocks and
+begins (2,odd b); it still ends non-R. A block-losing left move cannot
+make an L-prefix (any H deletion leaves H≥1 but preserves block count;
+deleting a singleton V merges more H into it; adding e.g.~next V does
+not change its H). A block-losing right activation keeps this first
+block, neither L nor R, so its even k=5 target is blocked. The core flag
+is therefore 1 by the blocked k=5 seam, and even f suffices. If d is odd
+and d+ℓ≥8, instead use p=d+ℓ−7, giving even f=s+d−8 and a core of ≥7
+blocks.
+
+The only residual blocked cases are hence d=1,2,3,4 with ℓ≥ρ, odd ℓ+ρ,
+and ℓ≤7−d for odd d, ≤6−d for even d.~They are a finite set of
+\textbf{type vectors}, not actual exponent bounds. Each L/R endpoint has
+three possibilities (short A, long exponent 3, odd exponent ≥5), and
+each core exponent has the six exact-move types. The checker enumerates
+all such type vectors with even perimeter and k≥7, insists on the
+designated endpoints being maximal, and finds an odd g=1 option using
+the peel grid.
+
+\subsection{Full even sources}\label{full-even-sources}
+
+A full even N word has odd k. All blocks are L or R and no right-only
+block precedes a left-only block. Let m\_L be the last index of a
+left-only block, m\_R the analogous distance from the right to its first
+right-only block (zero if absent).
+
+If m\_L≥7, delete H in block p=m\_L−5. It merges two L blocks, yielding
+an odd core of size six with first block (1,even b), all other core
+blocks L, and its last left-only. The new f=k−7 is even. At the
+six-block core any even k=5 non-P option from a left strip or merge is
+all-L and ends left-only. Right block-losing moves cannot produce an R
+tail: the final left-only block has singleton H and V-length at least 3,
+so deletion of its H or merging from the preceding block leaves a non-R
+tail. Other block-losing moves leave both ends ineligible. Thus no even
+k=5 option has g=1 by the all-L seam; no even k=6 option has g=1 by the
+base. This gives core flag 1 and hence even-f flag 1. Reflect for
+m\_R≥7.
+
+Otherwise only the first six positions can contain left-only blocks and
+only the last six can contain right-only blocks. For odd k≥25, positions
+7 through k−6 are A. Delete H at p=(k+3)/2, merging two central A
+blocks. The new single odd core is (1,2), with i=p−2\textgreater j=k−p,
+and the nearest five blocks on each side are A. Consequently the
+diagonal i'+j'=5 of its peel grid is exactly the near-staircase seam
+(0,0,0,1,1,1), in increasing i'. The checker also verifies this seam by
+its small table. Above this diagonal there are no even g=1 options; the
+NOR recursion gives flag 1 for odd i+j with i\textgreater j, even i+j
+with i\textless j, and 0 on i=j (verify by the induction on the next
+diagonal). Thus there is a g=1 witness.
+
+The only residual full cases have k=7,9,..,23, m\_L,m\_R≤6. The checker
+enumerates the three eligible leading/trailing types, allowing overlap
+if k\textless12 but correctly disallowing an R-only before an L-only,
+and finds an odd g=1 witness by the same peel-grid rule.
+
+This proves the theorem by strong induction on perimeter. The checker is
+a finite certificate for only the residual type contexts derived above;
+one legal move's type is determined in each context, so it applies to
+all exponent magnitudes. Compile with
+\texttt{g++\ -O3\ -std=c++20\ even\_one\_exclusion.cpp\ -o\ even\_one\_exclusion}
+and run the executable; it verifies the small seam and all residual
+cases, printing \texttt{ALL\ VERIFIED}.
+
+For odd S\_n, n≥7, the near responses (1,2) with A padding have the
+verified seam at i+j=5; above it the theorem makes all H flags zero and
+the same NOR gives g=1 iff i\textgreater j at odd i+j. The other even
+response g=0 is known. Hence g(S\_n)≥2 for every such n.~The exact
+equality requires the additional odd g=2 obstruction.
+
+\subsection{Appendix: The guarded-cell
+construction}\label{appendix-the-guarded-cell-construction}
+
+These are exact low-nimber classifications in several cells of exponent
+space, plus counterexample tests for the broader fixed-block base
+assertions. None proves Conjecture 4.
+
+Use boundary blocks (a\_i,b\_i), L if a\_i=1 and b\_i odd, R if b\_i=1
+and a\_i odd, A=(1,1), and f=min(k,ℓ+ρ) with the eligible endpoint run
+counts. The normal value is 0 iff the perimeter and f are both even. A
+move crossing perimeter parity deletes one letter with any
+normalization; it drops at most one block. An odd position with no
+parity-preserving options has g=1 exactly when no even option has g=1,
+since it has a g=0 option by the normal outcome theorem.
+
+\subsection{Hard endpoint barriers}\label{hard-endpoint-barriers}
+
+Call a last block (a,b) \textbf{hard against R} when b≥3 or when b=2 and
+a is even. In a word of at least two blocks, every single move leaves a
+non-R last block, unless the entire word is exhausted (which cannot
+happen here). If decreasing b from 2 to 1, a remains even; decreasing a
+when b≥2 gives no R block. If a singleton H of the last block is
+deleted, its V-run merges into the previous V-run, increasing b rather
+than producing an R block. A whole last block with b≥2 cannot be peeled
+by deleting one V. Other moves either leave it alone or merge into it
+(which cannot reduce b), or strip the opposite end. Reflect for a hard
+left barrier against L: a≥3 or a=2 and b even.
+
+\textbf{Lemma.} An even word with k≥3, a hard last block and odd f has
+g≠1.
+
+It has f=ℓ odd and starts L. Induct on the odd exponent b of its first
+block (1,b), for the entire family. If b=1, delete its V, merging the
+first H with the H-run of the next block, so the odd result starts with
+a≥2 and has no eligible endpoints. In one more move the only way to
+create a leading L is if this new exponent was exactly 2 with odd b\_2,
+and the move decrements it. That recovers the original word with its
+first block peeled, of even f.~All other options have no eligible
+endpoints, since the last remains non-R; hence every option has normal
+value 0 and this odd word has value 1. This includes k=3, where a
+further merge of the two remaining blocks preserves first a≥2 and last
+b≥2.
+
+If b≥3, remove a V in the first block, leaving (1,b−1 even) and again
+yielding an odd word with no eligible endpoints. Still no option can
+enable the hard right endpoint. If an option deletes the entire first
+block, it gives the original word with its first L peeled (even f). If
+it deletes the unique H in the second block and makes the leading V
+exponent odd, the original second block must have been L, and the merged
+first block replaces two initial Ls by one (even f). If such a merge
+leaves even b, or the move is elsewhere, the result has f=0. The only
+other way to create a first L is to decrement its V exponent again,
+giving an even word in the lemma's own family with first exponent b−2,
+smaller, and thus value different from 1 by induction. The odd child has
+g=0 among its options and no g=1 options, proving g=1. Consequently the
+even parent cannot itself have g=1.
+
+\subsection{Guarded words}\label{guarded-words}
+
+Say a word with k≥4 is \textbf{guarded} if a\_2≥2 and b\_\{k−1\}≥2. This
+places no restriction on all other interior coordinates. Its eligible
+end counts are each at most one. If both endpoints of an odd guarded
+word are ineligible, then an even non-P option must be obtained by an
+in-place decrement in an endpoint block. Indeed a left strip exposes
+a\_2≥2, a merge of the first block into the second increases a\_2, and a
+merge of the second H into the first would require a\_2=1. Thus no
+block-decreasing move creates a new L at the left; dually no such move
+creates a new R at the right. Other interior moves preserve the endpoint
+eligibility. An in-place endpoint decrement leaves the guards unaltered
+and can enable at most one end.
+
+\textbf{Theorem.} No even guarded word has g=1. An odd guarded word with
+both ends ineligible has exactly g=1.
+
+For the even statement it suffices to examine f=1, so by transpose the
+first block is L and the last is not R. Induct on perimeter over all
+guarded words. If the first block is not A, decrement its long V
+exponent, giving an odd guarded child with both ends ineligible.
+Consider any even nonzero option of that child. By the previous
+observation it stays guarded, of smaller perimeter, and hence has value
+different from 1 by induction. Thus the odd child has value 1. If the
+first block is A, delete its V, merging H into the guarded next block
+with a\_2≥2. The odd result begins with a≥3 (hard against L) and still
+has both ends ineligible. Any potential even non-P option has an R
+suffix and retains a hard left barrier: enabling the opposite end cannot
+modify the left block, and deleting the last block exposes the original
+penultimate b≥2 rather than an R. The only possible relevant R
+activation is in place at the right endpoint. Thus the even option has
+at least k−1≥3 blocks and the preceding hard-end lemma says its value is
+not 1. The odd child is again g=1, excluding the even parent. Finally an
+odd guarded word with both ends ineligible has among its only possible
+nonzero options smaller even guarded words, already proved not g=1. This
+proves its exact value 1 as asserted.
+
+In particular all odd words with all exponents ≥2 and k≥4 have g=1 (both
+endpoint guards are present and both ends ineligible), and all
+corresponding even words are P, irrespective parity/sizes of the
+individual exponents. This covers an entire unrestricted-thickness cell
+at the odd k=7,8 base.
+
+\subsection{A complete two-block even value-1
+classifier}\label{a-complete-two-block-even-value-1-classifier}
+
+An even word of k=2 has g=1 if and only if, up to transpose, its blocks
+are (1,b odd),(a even,2). To see this, any even non-P word with two
+blocks has just one eligible endpoint, say on the left, and the second
+block (a,c) is both non-L and non-R. Its length is even, so a,c are
+either both even ≥2 or both odd ≥3.
+
+Recall single rectangles: when one dimension is 1, the value is 1 or 2
+as the other dimension is odd or even; when both ≥2, even perimeter
+means 0, while odd perimeter gives 2 precisely if one dimension is 2,
+otherwise 1. These facts follow by the two decrement moves and the
+perimeter-zero rule.
+
+Suppose c≥3. For b=1 delete the first V, giving the one-block (a+1,c)
+odd thick enough to have value 1. For b≥3 delete the first V, giving
+(1,b−1 even),(a,c). Its only possible even non-P option is decrementing
+the first V-exponent again, giving the same two-block family with b−2;
+by induction it is not 1. (The last block remains ineligible under a
+single decrement: if c≥3 lowering it cannot give c=1, and a decrement
+alone does not change c.) The odd result is therefore g=1. In either
+case the even original is not 1.
+
+Now c=2, so a≥2 is even. Induct on a+b. Deleting first H strips the
+first block, leaving an even rectangle g=0. Deleting first V with b=1
+gives the odd rectangle (a+1,2) with g=2; when b≥3 it permits the reply
+decrementing b again, a smaller even two-block word of this family of
+value 1, so that odd option is not 1. Deleting H in the last block
+permits decrementing a again if a≥4, another smaller value-1 word of the
+family. If a=2, the reply instead deletes the new singleton H and merges
+its two V steps into the first block, making the rectangle (1,b+2 odd)
+of value 1. Finally, deleting one V of the last block leaves
+(1,b),(a,1), from which deleting its final V leaves (1,b), also value 1.
+No option of the even word is 1 and one has value 0, completing the
+classification.
+
+\subsection{Exact targeted search against the stronger
+bases}\label{exact-targeted-search-against-the-stronger-bases}
+
+\texttt{base\_scan.cpp} uses the exact 0/1/2/≥3 mex recursion on
+boundary words and uses the proved even zero criterion to skip f-even
+even positions. Compile with C++20 and run \texttt{./base\_scan\ 9\ 1}.
+This enumerates every positive exponent vector at each of k=6,7,8 with
+excess e=perimeter−2k≤9, and k=9,10,11 with e≤6. Total input words:
+3,895,661. No even g=1 candidate or odd k=7,8 g=2 candidate was found.
+
+The inverse option search additionally started from every exceptional
+even f-odd k=7 input with g≥3 in the indicated range (114 labeled
+words), reversed every possible internal merge, and tested both inverse
+endpoint strips of even added-run length 2,4,\ldots,12. It tested 931
+distinct transposition classes of odd k=8 candidate predecessors. None
+had g=2. This deliberately targets odd states that could avoid g=2 among
+their even k=7 exits. It is not proof that no other inverse strips or
+base states fail.
+
+Any fixed-dimensional symbolic proof must still control the cells with
+vulnerable guards or arbitrarily comparable exponents. Even normal value
+1 does have exceptional seam behavior at k=2 as exactly classified
+above. A naïve decrement-and-bound mixed-coordinate argument is not
+automatic: the one-coordinate transfer theorem has a threshold depending
+on the full other coordinate sum, and many coordinates can grow together
+with none above that threshold. Neither the subfamily proofs nor the
+finite scan resolve the all-exponent arbitrary-block base.
+
+\subsection{Conditional simultaneous period lifting via safe marked
+runs}\label{conditional-simultaneous-period-lifting-via-safe-marked-runs}
+
+Here is a strategy-based sufficient certificate that can handle several
+comparable growing exponents, unlike the one-coordinate mex theorem. In
+a reference game w+*h, mark selected maximal runs. A mark follows its
+entire run through any merges, with marks combined on coalescence, or
+vanishes when the whole run is trimmed. Suppose the second player has a
+winning strategy in the reference game such that no response deletes the
+last letter of any live marked run. For several runs require this for
+every legal adversary move (or, more flexibly, have such a strategy for
+each active subset of live marks after some extra reserves are
+exhausted).
+
+Then adding any even number of letters to each marked run leaves a
+second-player win in the extended game. Keep a coupling to a reference
+position. The extension has a nonnegative even reserve on each run. If
+the opponent deletes in a positive-reserve run, delete another letter in
+that same run: since reference multiplicity at least one and reserve at
+least two, both moves preserve that run, and the pair of moves spends
+two reserve letters without changing the reference position. For any
+other opponent move, simulate it in the reference and follow the winning
+strategy. When the reference reply decrements a marked run, the run
+survives by safety, so the extended version can make exactly the same
+move. When a move merges runs, reserves add; when a move strips an
+entire run, both versions strip it. Heap moves are simulated unchanged.
+The actual play terminates since every move reduces the diagram or heap.
+The comparison reference always remains a second-player winning state
+immediately after replies, so if a reference diagram or heap is
+exhausted the coupled reserve cannot leave a discrepancy on a vanished
+run. This proves the certificate.
+
+For one marked run it is sufficient to require safety only against
+adversary moves outside the marked run: marked adversary moves spend a
+reserve pair, and after the reserve is exhausted no further simulation
+constraint is needed. If the reference position is instead winning for
+the first player and has an allowed first move to a safe P-position, the
+same coupling lifts that win. Thus finding such certificates for each
+heap h∈\{0,1,2\}, whether the reference is P or N, establishes equality
+of all low-nimber flags under simultaneous period extension.
+
+The condition is genuinely restrictive. It cannot hold for every
+position with marked multiplicity ≥3, because the already verified pair
+((1,1),(1,2),(1,3)) and ((1,1),(1,2),(1,5)) differs in its g=1 flag. For
+these words a strategy in the relevant reference game has a last-letter
+interaction in the marked run. This criterion may be usable for finite
+symbolic verification if one can prove a uniform safe-seam covering
+condition, but no such condition has been established. Small sample
+checks of the reference safety condition at multiplicities 4--6 are not
+a proof of independence of the A-run lengths or remaining coordinates.
+
+\paragraph{Provenance.}
+This AI-assisted manuscript was adapted from the supplied \emph{Math Research -- New Results} proof archive. The archive does not identify the originating model.
+\end{document}

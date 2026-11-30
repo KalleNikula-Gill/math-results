@@ -1,0 +1,10 @@
+EXACT COUNTEREXAMPLE 71 complete eligible primes and orders [(2, 35), (5, 5), (17, 10), (37, 7)]
+Representations: {2: [(1, 1)], 5: [(1, 2)], 17: [(1, 4), (2, 1)], 37: [(1, 6)]}
+17 is a quadratic nonresidue, so the weaker clause is unaffected.
+EXACT COUNTEREXAMPLE 89 complete eligible primes and orders [(2, 11), (5, 44), (17, 44), (37, 8)]
+Representations: {2: [(1, 1)], 5: [(1, 2)], 17: [(1, 4), (2, 1)], 37: [(1, 6)]}
+EXACT COUNTEREXAMPLE 151 complete eligible primes and orders [(2, 15), (5, 75), (17, 75), (37, 75), (97, 75), (101, 50)]
+Representations: {2: [(1, 1)], 5: [(1, 2)], 17: [(1, 4), (2, 1)], 37: [(1, 6)], 101: [(1, 10)], 97: [(3, 4)]}
+EXACT COUNTEREXAMPLE 229 complete eligible primes and orders [(2, 76), (5, 114), (17, 19), (37, 57), (97, 114), (101, 76), (181, 114)]
+Representations: {2: [(1, 1)], 5: [(1, 2)], 17: [(1, 4), (2, 1)], 37: [(1, 6)], 101: [(1, 10)], 97: [(3, 4)], 181: [(3, 10)]}
+71 is the first counterexample to the quartic–quadratic primitive-root clause.

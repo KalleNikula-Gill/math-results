@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{A primitive adjacent-difference circle for every prime above thirteen}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every prime greater than 13, the nonzero quadratic residues admit a cyclic ordering whose consecutive differences, in the specified orientation, are all primitive roots. The proof combines a character estimate, cycle insertion, and exact finite tests.
+\end{abstract}
+\textbf{Theorem.} For every prime \(p>13\), the nonzero quadratic residues modulo \(p\) can be ordered cyclically \(a_1,\ldots,a_n\) so that \(a_i-a_{i+1}\) is a primitive root for every \(i\), including the wraparound \(a_{n+1}=a_1\).
+
+This proves the second clause of Conjecture 3.6 in Zhi-Wei Sun, \emph{Some new problems in additive combinatorics} (\href{https://arxiv.org/pdf/1309.1679\#page=11}{arXiv:1309.1679, p. 11}). The first clause is proved in \texttt{the sums proof}. Both proofs combine an analytic large-prime range with an exact finite calculation and replay.
+
+Retain the notation \(M=p-1\), \(n=M/2\), \(Q\) for the set of nonzero squares, \(P\) for the primitive roots, \(d=\varphi(M)/M\), \(k=\omega(M)\), \(L=2^k\), and \(q=\lceil\sqrt p\rceil\). In the directed graph \(G\) on \(Q\), put an arc \(a\to b\) exactly when \(a-b\in P\).
+
+\section{The undirected case}
+If \(p\equiv1\pmod4\), the primitive root set is invariant under negation. In the exponent of a primitive generator, negation adds \(M/2\), which is even and divisible by every odd prime dividing \(M\); it therefore preserves the exact primitive condition. The graph is undirected. The Fourier mixing bound (2) of \texttt{the sums proof} applies to differences as well as sums, since subtraction only changes a Fourier sign. Also \(-a,a\) are nonprimitive for \(a\in Q\), so excluding the zero vertex in the degree calculation costs nothing. The principal and quadratic Jacobi terms cancel (since \(\eta(-1)=1\)), and the degree lower bound (3) of that proof still holds. Thus its same exact certificate (4) applies to this case.
+
+All primes \(p\le500\) satisfying the present hypothesis have explicit difference cycles in cycles\_500.log, including \(p=17\). All larger certificate exceptions with \(p\equiv1\pmod4\) have verified exact cycles in the four diff1\_cert logs.
+
+\section{A directed cycle-insertion lemma}
+Suppose a digraph on \(n\) vertices has the following property at an integer threshold \(s\):
+
+
+\begin{quote}
+Every pair of vertex sets, each of size greater than \(s\), has at least one arc from the first set to the second.
+
+
+\end{quote}
+Assume \(n\ge4s+2\). There is a directed cycle of length at least \(n-4s\). To see this, run directed depth-first search, with an unused set, a stack forming a directed path, and a finished set. No arc leads from the finished set to the unused set: a vertex is popped only when it has no remaining unused out-neighbor. Just before the number of unused vertices first falls from \(s+1\) to \(s\), the finished set has at most \(s\) vertices, by the displayed property. Pushing the next vertex therefore gives a path of length at least \(n-2s\) vertices. The last \(s+1\) and first \(s+1\) vertices of this path are disjoint; an arc from the former to the latter closes a directed cycle with at most another \(2s\) vertices lost.
+
+Let \(C\) be a directed cycle and \(b\) an omitted vertex having at least \(U=4(s+1)\) in-neighbors and at least \(U\) out-neighbors on \(C\). Then \(C\) can be extended to include \(b\) without losing any vertex. Write \(w(a)\) for the successor of \(a\) on \(C\), and form
+
+\[
+ B^- = \{a\in C:a\to b\},\qquad
+ B^+ = \{a\in C:b\to w(a)\}.
+\]
+
+Both have size at least \(4(s+1)\). Partition the circle \(C\) into four consecutive intervals each containing at least \(s+1\) members of \(B^-\). One interval \(I_2\) contains at least \(s+1\) members of \(B^+\); let \(I_1\) be the interval immediately preceding it, and let \(I_3\) be the remaining two intervals, in their cyclic order. Put \(A_1=B^-\cap I_1\) and \(A_2=B^+\cap I_2\). At most \(s\) vertices \(a_3\in I_3\) fail to have an arc from some \(a_2\in A_2\) to \(w(a_3)\), since the successor map on the cycle is injective and the edge property applies. Likewise at most \(s\) fail to have an arc from \(a_3\) to \(w(a_1)\) for some \(a_1\in A_1\). Because \(|I_3|\ge2(s+1)\), choose \(a_3\) satisfying both, and corresponding \(a_1,a_2\). The three cuts are in that cyclic order. Remove their old outgoing arcs and insert
+
+\[
+ a_1\to b\to w(a_2),\qquad
+ a_2\to w(a_3),\qquad a_3\to w(a_1).
+\]
+
+The result is one directed cycle: from \(a_1\), after \(b\) follow the old arc segment from \(w(a_2)\) to \(a_3\), then from \(w(a_1)\) to \(a_2\), then from \(w(a_3)\) to \(a_1\). It visits every old vertex and adds \(b\).
+
+Here is a useful refined sufficient condition for iterating the insertion. Suppose additionally that there is a lower mixing bound on arcs
+
+\[
+ e(A,B)\ge \delta |A||B|-\lambda\sqrt{|A||B|}
+ \qquad(\delta>0).
+\]
+
+Set \(c_0=n-4s\) and \(u=U-1\). If \(\delta c_0>u\), the number of vertices outside any cycle of size \(c\ge c_0\) with fewer than \(U\) outgoing neighbors on the cycle is at most
+
+\[
+ B_0=\left\lfloor\frac{\lambda^2c_0}
+                    {(\delta c_0-u)^2}\right\rfloor.                    \tag{6}
+\]
+
+Indeed apply the mixing bound from that bad-vertex set to the cycle and compare to the upper count \(u\) arcs per bad vertex. The function \(c/(\delta c-u)^2\) is decreasing for \(c>u/\delta\). The same bound holds for incoming neighbors by reversing the role of the two sets. Therefore if more than \(2B_0\) exterior vertices remain, at least one can be inserted. Once at most \(2B_0\) remain, all can be inserted provided the minimum of all in- and out-degrees is at least \(U+2B_0\). We can always replace the loss \(2B_0\) in this condition by \(\min(4s,2B_0)\), since the initial cycle omits at most \(4s\) vertices. If there is no valid bound (6), the plain condition minimum semidegree at least \(U+4s\) suffices.
+
+\section{Efficient lower mixing bounds for primitive arcs}
+Now assume \(p\equiv3\pmod4\). List the distinct prime divisors of \(M\) in increasing order; the first is 2. For \(1\le m\le k\), keep the first \(m\) prime restrictions exactly and let \(r=k-m\) be the number of tail primes. Define
+
+\[
+ d_m=\prod_{\ell\text{ kept}}(1-1/\ell),\qquad
+ b=1-\sum_{\ell\text{ tail}}1/\ell .
+\]
+
+Discard a choice with \(b\le0\). For \(x=g^j\ne0\), use the signed minorant
+
+\[
+ \rho(x)=
+ \mathbf1_{j\text{ divisible by no kept prime}}\,
+ \left(1-\sum_{\ell\text{ tail}}\mathbf1_{\ell\mid j}\right),
+ \qquad \rho(0)=0.
+\]
+
+Pointwise \(\rho\le\mathbf1_P\). Expand in multiplicative characters as in (1) of \texttt{the sums proof}. Its principal coefficient and the sum of the absolute values of all its coefficients are, respectively,
+
+\[
+ \mu=d_m b,\qquad W=d_m2^m(r-1+2b).
+\]
+
+Indeed the exact first factor has principal coefficient \(d_m\) and coefficient total variation \(d_m2^m\). The tail factor has principal coefficient \(b\) and a coefficient of \(-1/\ell\) for each nonidentity character of order \(\ell\) in the tail. Its total variation is \(b+\sum_{\ell\text{ tail}}(1-1/\ell)=r-1+2b\). The kept and tail characters have coprime orders, so their coefficient expansions multiply without overlaps. The quadratic coefficient in the product is \(-\mu\) since 2 is kept.
+
+Use \(f_\rho=M\mu\), \(v_\rho=MW\); both are integers since the relevant squarefree products divide \(M\). The character estimates and Fourier calculation of the sum proof, here applied to differences, yield a lower bound on actual primitive arc counts with
+
+\[
+ \delta_\rho=f_\rho/p,\qquad
+ \lambda_\rho=\frac{f_\rho+(v_\rho-f_\rho)q}{M}.
+\]
+
+The nonprimitive entries can be negative, but this causes no problem because actual arc counts dominate the sum of the minorant. In particular take
+
+\[
+ s_\rho=\left\lceil\frac{\lambda_\rho}{\delta_\rho}\right\rceil,
+ \qquad s=\min_\rho s_\rho .
+\]
+
+The edge property of section 2 holds for this \(s\).
+
+For completeness, a common lower bound on both the in- and out-degrees obtained from this minorant is
+
+\[
+ D_\rho=\frac{f_\rho M-M-(v_\rho-2f_\rho)q}{2M}
+       =\frac{f_\rho}{2}-\frac12-\frac{(W-2\mu)q}2.                  \tag{7}
+\]
+
+For the outgoing sum, write \(x=a-b\) and test \(a-x\in Q\). The omitted zero argument \(x=a\) has \(\rho(a)=0\); the two principal/quadratic Jacobi terms contribute \(-\mu\) after the factor \(1/2\), as \(\eta(-1)=-1\). For the incoming sum, write \(x=b-a\) and test \(a+x\in Q\). The principal/quadratic terms cancel, but the zero argument \(x=-a\) costs at most \(\rho(-a)/2\le1/2\). In both cases the remaining Jacobi sums cost at most \((W-2\mu)\sqrt p/2\), so (7) follows because \(\mu\le1/2\) and \(q\ge\sqrt p\). Set \(D=\max_\rho D_\rho\). In particular the full choice \(m=k\) gives
+
+\[
+                    D\ge\tfrac d2(M-(L-2)q)-\tfrac12 .               \tag{8}
+\]
+
+The exact finite screen uses \(c_0=n-4s\), \(U=4(s+1)\). For any \(\rho\) with \(f_\rho c_0>(U-1)p\), the following is a larger (conservative) bound than the bound (6):
+
+\[
+ B_\rho=
+ \left\lfloor\frac{s_\rho^2 c_0 f_\rho^2}
+     {(f_\rho c_0-(U-1)p)^2}\right\rfloor ,
+\]
+
+since \(\lambda_\rho/\delta_\rho\le s_\rho\). It suffices to check
+
+\[
+ n\ge4s+2,qquad D\ge U+\min(4s,2\min_\rho B_\rho),                    \tag{9}
+\]
+
+where if there is no eligible \(B_\rho\) the loss is \(4s\). That follows exactly from section 2.
+
+\section{Finite cutoff for the directed case}
+Write \(R=\sqrt p\). The case \(k=1\) cannot occur for \(p>13\), \(p\equiv3\pmod4\), since \(p-1\equiv2\pmod4\). For the following table the decimal numbers are fixed rational bounds. Each row uses the indicated minorant to bound \(s\) and the loss, with (8) for the degree. The column for \(u/(\delta_\rho R^2)\) uses \(u=4(s+1)-1\).
+
+
+\begin{center}\small
+\begin{tabular}{lllllllll}\toprule
+Case & Lower \(R\) & Choice of \(m\) & \(s_\rho\) upper & \(\delta_\rho\) lower & \(D/R^2\) lower & \(c_0/R^2\) lower & \(u/(\delta_\rho R^2)\) upper & \(B_\rho\) upper\\
+\midrule
+\(2\le k\le8\), \(p\ge50,000,000\) & 7000 & 2 & \(64R\) & .12 & .080 & .460 & .310 & 100,000\\
+\(k=9\) & 14900 & 2 & \(84R\) & .10 & .075 & .470 & .230 & 100,000\\
+\(k=10\) & 80000 & 10 & \(LR\) & .157 & .077 & .448 & .327 & \(35L^2\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are explicit checks of these conservative constants. For \(k\le8\) use the first two primes and at most six tail primes. The tail reciprocal sum is at most the sum over \(5,7,11,13,17,19\), so \(b>37/100\); also \(d_2\ge1/3\). Thus \(\delta_\rho\ge .12\). The ratio \(v_\rho/f_\rho=4((r-1)/b+2)\) is less than 63. Using \(q\le R+1\), \(p/M=1+1/(R^2-1)\) in the rounded formula for \(s_\rho\) gives \(s_\rho\le64R\). For \(k=9\), add the prime 23 to the worst tail list, so \(b>32/100\), \(\delta_\rho\ge .10\), \(v_\rho/f_\rho\le83\), and \(s_\rho\le84R\). The lower radius follows from the ninth primorial \(P_9=223,092,870\) noted in the sum proof. For \(k=10\), the tenth primorial is \(6,469,693,230\), its totient is \(1,021,870,080\), so \(R\ge80000\), \(L/R\le.0128\), and \(\delta_\rho\ge.157\) when taking the full choice. The rounded bound \(s_\rho\le LR\) is the same estimate used in section 3 of the sum proof and follows from \(R\ge80000, L=1024\). The lower degree column follows by (8) using the first eight, nine, or ten primes for the lower bound on \(d\), respectively.
+
+For the last three columns use \(c_0=(R^2-1)/2-4s\), \(u\le4s_\rho+3\), and the table's radius lower bounds. In the first two rows the difference \(c_0-u/\delta_\rho\) is at least \(.15R^2\) and \(.24R^2\), respectively. Thus \(B_\rho\le s_\rho^2(R^2/2)/(c_0-u/\delta_\rho)^2<100000\). The difference is greater than \(.12R^2\) in the third row, yielding \(B_\rho<35L^2\). To conclude (9), respectively compare \(.080R^2\) with \(256R+200004\), \(.075R^2\) with \(336R+200004\), and \(.077R^2\) with \(4LR+4+70L^2\), using the displayed radius bounds and \(L/R\le.0128\) in the third row. The degree is larger in every case.
+
+For \(k\ge11\), use the full minorant and the simpler condition \(D\ge8s+4\). It holds whenever \(R\ge18L/d\): then \(s\le LR\) by the rounded estimate used in the sum proof, and (8) gives \(D\ge(9-1/4)LR-1/2>8LR+4\). At \(k=11\), the primorial is \(200,560,490,130\), its totient is \(30,656,102,400\), and the required squared threshold using the lower bound on \(d\) is \(7538185229134729/129600<200560490130\). Increasing \(k\) by adjoining the next prime multiplies the squared threshold by \(4(\ell/(\ell-1))^2\), less than the factor \(\ell\) gained in the primorial. Thus no directed exceptions need be checked beyond \(p=50,000,000\).
+
+\section{Exact finite checks and replay}
+For primes \(p\equiv3\pmod4\), \(13<p\le50,000,000\), two independent exact sieves compute the exceptions to (9). Their lists of \(p\) agree. There are 8,003 such exceptions, the largest being \(14,804,791\). Cases \(p\le500\) have explicit cycles; every larger exception has an exact cycle produced and checked by verify\_directed\_cycles\_fast.cpp. This program accelerates the search with wordwise unions of possible insertion vertices. Its final check independently requires each vertex in the cycle to be quadratic, every edge to have primitive difference, no premature return to the initial vertex, and closure after exactly \((p-1)/2\) vertices. A cycle digest is a replay identifier, not a replacement for the order and primality checks. All candidate primes are independently trial-division checked. The proof of the primitive table is as in the sum proof.
+
+To replay from this directory:
+
+
+\begin{verbatim}
+g++ -O3 exact_screen.cpp -o /tmp/sun_screen
+/tmp/sun_screen 50000000 > undirected_hard_50m.tsv
+g++ -O3 directed_screen.cpp -o /tmp/sun_dscreen
+/tmp/sun_dscreen 50000000 > directed_hard_50m_v2.tsv
+g++ -O3 directed_screen_independent.cpp -o /tmp/sun_dscreen_independent
+/tmp/sun_dscreen_independent 50000000 > directed_hard_independent_primes.txt
+cut -d' ' -f1 directed_hard_50m_v2.tsv > directed_hard_primes.txt
+cmp directed_hard_independent_primes.txt directed_hard_primes.txt
+
+g++ -O3 verify_undirected_cycles.cpp -o /tmp/sun_cycle
+for k in 0 1 2 3; do
+  /tmp/sun_cycle undirected_hard_50m.tsv diff1 "\(k" 4 501 > "diff1_cert_\){k}_of_4.log" &
+done
+wait
+g++ -O3 verify_directed_cycles_fast.cpp -o /tmp/sun_fast_directed
+for k in 0 1 2 3 4 5 6 7; do
+  /tmp/sun_fast_directed directed_hard_50m_v2.tsv "\(k" 8 501 > "diff3_cert_\){k}_of_8.log" &
+done
+wait
+python audit_diff_certificates.py
+\end{verbatim}
+
+The finite direct certificates, the undirected argument, and the all-large-primes directed bound together prove the theorem.
+
+
+\end{document}

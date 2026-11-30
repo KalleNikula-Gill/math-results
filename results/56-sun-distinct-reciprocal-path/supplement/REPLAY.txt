@@ -1,0 +1,6 @@
+Verified sparse seed and all permanent products for D = 3
+Verified sparse seed and all permanent products for D = 6
+Verified sparse seed and all permanent products for D = 12
+Verified all 194 small witnesses n=6..199.
+N=10^100: D=3, 7 disjoint ladders, N vertices, prefix 2,1,3,N-1,N-4,N-7.
+Exact reciprocal sum 1; all adjacent products distinct.

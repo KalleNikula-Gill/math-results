@@ -1,0 +1,70 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\DeclareUnicodeCharacter{010D}{\v{c}}
+\DeclareUnicodeCharacter{00E1}{\'{a}}
+\DeclareUnicodeCharacter{0151}{\H{o}}
+\title{Counterexamples to the cubic primitive-root conjecture}
+\author{Kalle Nikula-Gill}
+\date{}
+\hypersetup{pdfauthor={Kalle Nikula-Gill}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The primes \(71\) and \(5101\) refute the primitive-root clause of Sun\'s cubic conjecture. We give a finite enumeration at each modulus and identify the weaker nonresidue condition that these examples do not refute.
+\end{abstract}
+For the primitive-root clause of \href{https://oeis.org/A344173}{A344173}, the requirement is a prime \(q<p\) of the form \(x^3+2y^3\), with \(x\) a nonnegative integer and \(y+1\) prime, whose order modulo \(p\) is \(p-1\). The prime \textbf{71} refutes this statement as well as the separate quartic--quadratic statement in A344174.
+
+Since \(2y^3<71\), we need \(y=1,2,3\); only 1 and 2 have \(y+1\) prime. The complete sums less than 71 are
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{llllll}\toprule
+\(y\) & \(x=0\) & \(x=1\) & \(x=2\) & \(x=3\) & \(x=4\)\\
+\midrule
+1 & 2 & 3 & 10 & 29 & 66\\
+2 & 16 & 17 & 24 & 43 & too large\\
+\bottomrule\end{tabular}}
+\end{center}
+
+Larger \(x\) or \(y\) are impossible by monotonicity of the cubes. The admissible primes are therefore exactly \(2,3,17,29,43\). Their orders modulo 71 are respectively \(35,35,10,35,35\).
+
+These orders follow by elementary modular arithmetic: \(2^5=32,\ 2^7\equiv57,\ 2^{35}\equiv1\); \(3^5\equiv30\) and \(3^7\equiv57\); \(29^5\equiv30,\ 29^7\equiv25\); and \(43^5\equiv32,\ 43^7\equiv25\). Both \(57^5\) and \(25^5\) are 1 modulo 71, the latter because \(5^5=3125\equiv1\). And \(17^2\equiv5,\ 17^5\equiv-1,\ 17^{10}\equiv1\). Thus none of the eligible primes is of order 70. The included verify\_cubic.py checks the full enumeration and each exact order.
+
+Again, the weaker nonresidue condition is unaffected: 17 is the sole nonresidue in this eligible list at 71, because \(17^{35}\equiv-1\).
+
+\section{A second certificate at \(p=5101\)}
+
+This larger prime provides a separate, short obstruction. For a candidate \(q<5101\), the bounds \(2y^3\le5100\) and \(x^3\le5098\) give \(y\le13\) and \(x\le17\); the prime condition on \(y+1\) leaves \(y=1,2,4,6,10,12\). Trial division of the possible sums gives the following complete list, by \(y\).
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{ll}\toprule
+\(y\) & Primes \(x^3+2y^3<5101\)\\
+\midrule
+1 & 2, 3, 29, 127\\
+2 & 17, 43, 359, 2213, 3391\\
+4 & 857, 1459\\
+6 & 433, 557\\
+10 & 2027, 2729, 3331\\
+12 & 3457, 3581, 4787\\
+\bottomrule\end{tabular}}
+\end{center}
+
+The prime \(5101\) has \(p-1=5100=2^2\cdot3\cdot5^2\cdot17\). The following table groups the 19 candidate primes by a proper exponent \(e\) with \(q^e\equiv1\bmod5101\); since \(e<5100\), every group is ruled out.
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{ll}\toprule
+\(e\) & All \(q\) certified by this exponent\\
+\midrule
+2550 & 3, 17, 127, 359, 433, 557, 857, 1459, 2027, 2729, 3457, 3581, 4787\\
+1700 & 2, 29, 2213, 3331\\
+300 & 43, 3391\\
+\bottomrule\end{tabular}}
+\end{center}
+
+The modular powers and complete enumeration both replay exactly using verify\_cubic.py, which needs only Python 3's standard library.
+\end{document}

@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\title{Runs of consecutive exceptional divisor counts}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any infinite increasing list of allowed prime bases and each $h\ge1$, infinitely many intervals of $h$ consecutive divisor counts contain only exceptional counts. A lower-bound sieve limits the number of larger prime factors in a set of linear forms, leaving room for a strict exchange of two equal exponent labels.
+\end{abstract}
+\textbf{Theorem.} For each \(h\ge1\), infinitely many intervals of \(h\) consecutive positive integers consist entirely of exceptional divisor counts.
+
+Fix any increasing infinite sequence of allowed prime bases \(B_1,B_2,\ldots\). For a divisor count \(N\), write its prime factors, with repetition, as \(d_1\ge\cdots\ge d_r\). The canonical product is \(G(N)=\prod_j B_j^{d_j-1}\), which has \(N\) divisors. Define \(N\) to be exceptional relative to these bases if a smaller allowed product also has \(N\) divisors. Taking all primes gives the conjecture in \href{https://oeis.org/A331625}{OEIS A331625}.
+
+\section{A strict exchange}\label{a-strict-exchange}
+
+Suppose two of the labels \(d_j\) are both \(p\) and are assigned to bases \(U<V\). If \(V>U^p\), replace \(U^{p-1}V^{p-1}\) by \(U^{p^2-1}\), leaving everything else unchanged. The divisor count of these terms is \(p^2\) both before and after, but the ratio of the new integer to the old is \((U^p/V)^{p-1}<1\). Thus \(N\) is exceptional.
+
+\section{A bounded-almost-prime sieve input}\label{a-bounded-almost-prime-sieve-input}
+
+Let \(h\) be fixed. Consider \(h\) fixed positive linear forms \(L_i(t)\) with integer coefficients and positive slopes. Suppose the number \(\rho(\ell)\) of roots of their product modulo each prime \(\ell\) is less than \(\ell\), is \(h\) apart from finitely many primes where it is zero, and \(0\le\rho(\ell)\le h\) everywhere. Then there is an integer \(R(h)\), depending on \(h\) only, such that infinitely many \(t\) have \(\Omega(L_i(t))\le R(h)\) simultaneously for all \(i\). Here \(\Omega\) counts prime factors with multiplicity.
+
+We record the standard lower-bound beta-sieve argument to make the uniformity clear. On \(1\le t\le T\), the count of roots for squarefree \(d\) is \(T\rho(d)/d+O(\rho(d))\), by the Chinese remainder theorem. The root count is multiplicative, and the dimension condition follows from \(\rho(\ell)\le h\) and Mertens' theorem: \[
+\prod_{w\le\ell<z}\left(1-\frac{\rho(\ell)}{\ell}\right)^{-1}
+ \ll_h\left(\frac{\log z}{\log w}\right)^h.
+\] Primes \(\ell\le 2h\) can be absorbed into a constant depending only on \(h\), since \(\rho(\ell)\le\ell-1\) there. At the remaining primes use the comparison with \((1-1/\ell)^{-h}\), with a factor \(1+O_h(1/\ell^2)\). Also \(\rho(d)\le h^{\omega(d)}=\tau_h(d)\) for squarefree \(d\), and \(\sum_{d\le D}\tau_h(d)\le D(1+\log D)^{h-1}\), by summing over the first \(h-1\) ordered factors.
+
+Take \(D=T^{1/2}\), choose a sieve parameter \(s=s(h)\) sufficiently large for a positive lower-sieve factor, and take \(z=D^{1/s}\). The dimension-\(h\) lower-bound beta-sieve gives a positive constant times \(T\prod_{\ell<z}(1-\rho(\ell)/\ell)\), minus an error \(O_h(D(1+\log D)^{h-1})\), for the count of \(t\) at which all values are free of primes below \(z\). The product is at least a positive constant times \((\log z)^{-h}\), so this count tends to infinity. This is the standard admissible-linear-forms almost-prime theorem of Halberstam and Richert (Sieve Methods, Theorem 10.11); see also the discussion in \href{https://arxiv.org/abs/1205.5021}{Maynard's paper on almost-prime triples}.
+
+For any fixed coefficients, each \(L_i(t)\le T^2\) for sufficiently large \(T\). Thus \(\Omega(L_i(t))\le\lceil4s(h)\rceil\) on those \(t\). The start of validity in \(T\) can depend on all coefficients; the multiplicity bound \(R(h)=\lceil4s(h)\rceil\) does not.
+
+\section{Constructing the runs}\label{constructing-the-runs}
+
+Choose distinct primes \(p_1,\ldots,p_h>h\). For each \(i\), choose \(E_i\ge2\) so large that \(B_{E_i}>B_{R(h)+1}^{p_i}\). For each prime \(q\le h\), choose \(a_q\) with \(q^{a_q}>h\). By the Chinese remainder theorem, there is an arithmetic progression \(K=K_0+Mt\), where \(M\) is the product of the moduli below, satisfying \[
+K\equiv0\pmod{q^{a_q}}\quad(q\le h,\ q\text{ prime}),
+\qquad K+i\equiv p_i^{E_i}\pmod{p_i^{E_i+1}}\quad(1\le i\le h).
+\] Here \(M\) is the product of the indicated prime-power moduli.
+
+Divide \(K+i\) by \(d_i=i\,p_i^{E_i}\), and take the resulting integer linear form \(L_i(t)=(K_0+Mt+i)/d_i\). If \(q\le h\), then \(v_q(K+i)=v_q(i)<a_q\), so all factors \(q\) have been divided out. Exactly \(E_i\) copies of \(p_i\) have also been divided out, and \(p_j\) with \(j\ne i\) never divides \(K+i\), since \(0<|i-j|<p_j\). Thus no prime dividing \(M\) divides any \(L_i(t)\). For \(\ell\nmid M\) we have \(\ell>h\), and each equation \(L_i(t)=0\) modulo \(\ell\) reduces to \(K_0+Mt+i=0\), giving exactly \(h\) distinct root classes in total. These are precisely the conditions of the sieve input.
+
+Choose any of the infinitely many \(t\) provided by that input. In \(K+i=d_iL_i(t)\), at most \(R(h)\) prime factors are greater than \(p_i\), as they all come from \(L_i(t)\). Meanwhile at least \(E_i\) factors equal \(p_i\). Thus the first \(p_i\) in the decreasing list is assigned to some \(U\le B_{R(h)+1}\), and the last to some \(V\ge B_{E_i}\). Our choice of \(E_i\) gives \(V>U^{p_i}\). The strict exchange applies to each \(K+i\) separately, so all \(K+1,\ldots,K+h\) are exceptional. Since \(t\) is unbounded, this proves the whole conjecture.
+
+\section{An exact three-term run}\label{an-exact-three-term-run}
+
+The integer \[
+K=1719005326639155839529848890379071235656738281248
+\] starts a run of three exceptions. The exact verifier (\texttt{verify\_run.py} in the supplement) certifies complete factorizations of \(K,K+1,K+2\) by recursive Pocklington checks, then verifies the canonical-product improvement for each via exact integer ratios. The replay (\texttt{REPLAY.txt} in the supplement) shows all three factorizations. The proof of arbitrary run lengths above is independent of this example.
+
+\end{document}

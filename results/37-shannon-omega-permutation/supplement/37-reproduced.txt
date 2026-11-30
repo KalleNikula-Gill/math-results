@@ -1,0 +1,13 @@
+fixed 15
+fixed 18
+fixed 125
+fixed 137
+fixed 2737
+fixed 120051
+step 10000000 gives 9133798
+step 20000000 gives 20803555
+step 30000000 gives 31067472
+step 40000000 gives 37572944
+step 50000000 gives 51492252
+step 60000000 gives 61669063
+exact range through 60000000

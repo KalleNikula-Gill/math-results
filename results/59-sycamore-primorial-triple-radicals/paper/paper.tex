@@ -1,0 +1,42 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\DeclareUnicodeCharacter{010D}{\v{c}}
+\DeclareUnicodeCharacter{00E1}{\'{a}}
+\DeclareUnicodeCharacter{0151}{\H{o}}
+\title{Primorial coverage in the Sycamore--De Vlieger sequence}
+\author{Kalle Nikula-Gill}
+\date{}
+\hypersetup{pdfauthor={Kalle Nikula-Gill}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The radicals of consecutive triples in the Sycamore--De Vlieger greedy sequence include every primorial from six onward. The proof uses the least-unused rule to rule out skipped prime levels and gives an upper bound for the first occurrence of each level.
+\end{abstract}
+This proves the primorial-coverage conjecture in \href{https://oeis.org/A374916}{Sycamore and De Vlieger's A374916}. Start with \(1,2,3\), then choose the least unused positive integer making the last three values pairwise coprime and the radical of their product a primorial. Here \(P_j=\prod_{i=1}^j p_i\); the radical is the product of distinct prime factors. We prove that the radicals contain \textbf{every \(P_j\) for \(j\ge2\)}. The lower endpoint 6 is necessary because every pairwise coprime triple comprises three distinct positive numbers. Their joint support cannot contain only the prime 2: at most one of the values could be a power of 2 and at most one could be 1.
+
+\section{The rule is defined forever}
+
+Write \(x,y\) for the previous two values. They are coprime. Take the squarefree product of the primes through some \(p_m\) that do not divide \(xy\), where \(m\) is large enough that every prime factor of \(xy\) is included in \(P_m\) and the complement is nonempty. That product is coprime to both values and completes the triple to the primorial \(P_m\). Raising the exponent of any one of its prime divisors gives infinitely many valid candidates with the same support, hence some unused one.
+
+\section{Records cannot skip a prime}
+
+At any stage let \(r\) be the greatest level \(j\) attained by any triple radical thus far. All used values belong to some already-completed triple, so none is divisible by \(p_{r+1}\). If the next triple were to have level \(s>r+1\), its newest value would have to contain every prime through \(p_s\) not dividing \(xy\). But the squarefree complement through \(p_{r+1}\),
+\[
+c=\frac{P_{r+1}}{\operatorname{rad}(xy)},
+\]
+is an eligible candidate, and it is unused because it is divisible by the as-yet unseen \(p_{r+1}\). It strictly divides the proposed newest value, because the latter also contains \(p_{r+2}\). This contradicts the least-unused rule. Thus a new record is exactly one level above the previous record.
+
+\section{Records are unbounded, with an explicit first-hit bound}
+
+Fix \(j\ge3\). As long as level \(j\) has not yet occurred, no higher level can have occurred, by the no-skipping result. Thus none of the already-used values contains \(p_j\). At every such step, including the step that first reaches the desired level, the squarefree complement \(P_j/\operatorname{rad}(xy)\) is an unused eligible candidate. Therefore the chosen term is at most \(P_j\). Distinct choices from \(\{1,\ldots,P_j\}\) cannot continue forever, so level \(j\) does occur. Moreover every term through that first hit, including the initial \(1,2,3\), is at most \(P_j\), so the first hit occurs by index \(P_j\).
+
+Level 2 occurs in the first triple. All levels from 2 onward now follow unconditionally. This does not use, or settle, the separate conjecture that every integer divisible by exactly one of 2, 3, and 5 appears as a vertex.
+
+The included replay independently checks levels 2 through 11 against the greedy rule and prints the 513-digit primorial of the 200th prime as a larger guaranteed example (the theorem, not an enumerated trajectory, proves its occurrence).
+\end{document}

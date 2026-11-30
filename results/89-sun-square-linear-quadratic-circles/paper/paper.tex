@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2223}{\ensuremath{\mid}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\square}}
+\title{Quadratic-residue circles on a half interval}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For an odd prime $p$ and either sign, the first $(p-1)/2$ positive integers admit a cyclic ordering with all square-plus-or-minus-successor values nonzero squares modulo $p$ exactly when $p>11$. An elementary directed path rotation and a character-sum estimate give the large-prime argument; explicit cycles give the finite part.
+\end{abstract}
+\textbf{Theorem.} Let \(p=2n+1\) be an odd prime, and fix either sign
+\(\varepsilon\in\{1,-1\}\). There is a cyclic permutation of
+\(1,\ldots,n\) such that \(x^2+\varepsilon y\) is a nonzero quadratic
+residue modulo \(p\) for every consecutive pair \(x,y\) if and only if
+\(p>11\).
+
+This settles the main conjecture and comment (1) in
+\href{https://oeis.org/A229141}{OEIS A229141}. Both signs have the same
+analytic proof for \(p\ge676\). An exact certificate verifies the 117
+remaining primes in the claimed range.
+
+\subsection{1. An elementary directed rotation
+lemma}\label{an-elementary-directed-rotation-lemma}
+
+Suppose a directed graph has minimum outdegree and indegree at least
+\(4t\) for an integer \(t\ge1\), and there is an arc from every
+\(t\)-element vertex set to every other \(t\)-element vertex set,
+including possibly overlapping sets. Loops may count toward degrees.
+Then the graph has a Hamilton cycle.
+
+To prove this, take a longest directed path \(v_1,\ldots,v_m\). If the
+arc \(v_m\to v_1\) exists, it closes to a cycle. Otherwise maximality of
+the path forces all out-neighbors of \(v_m\) and in-neighbors of \(v_1\)
+to be on the path. After discarding possible loops, the index sets \[
+A=\{i:1\le i\le m-2,\ v_m\to v_{i+1}\},\qquad
+B=\{j:2\le j\le m-1,\ v_j\to v_1\}
+\] each contain at least \(4t-1\) elements. Let \(a\) be the \(t\)-th
+smallest index in \(A\). If at least \(t\) indices of \(B\) exceed
+\(a\), we can choose an arc \(v_i\to v_{j+1}\) where \(i\in A\),
+\(i\le a<j\) and \(j\in B\). The path then closes in the order \[
+v_1,\ldots,v_i,\quad v_{j+1},\ldots,v_m,\quad v_{i+1},\ldots,v_j,\quad v_1.
+\]
+
+In the other case, split the path at \(v_a\to v_{a+1}\). At least
+\(3t-1\) arcs from \(v_m\) go to the interior of the suffix, from the
+indices \(i\in A\) with \(i>a\). At least \(3t-1\) arcs to \(v_1\) come
+from the interior of the prefix, from the indices \(j\in B\) with
+\(j<a\).
+
+For any path \(w_1,\ldots,w_s\) admitting \(h\ge3t-1\) arcs from \(w_s\)
+to its interior, we claim that reordering can give at least \(t\)
+distinct possible ends while keeping \(w_1\) fixed. Take the \(t\)
+earliest indices \(i\) with \(w_s\to w_{i+1}\), \(1\le i\le s-2\). Use
+the corresponding \(w_i\) as a source set. At most \(t-1\) of the
+remaining \(h-t\) indices \(j\) have no arc from this set to
+\(w_{j+1}\). For each other \(j\), some \(i<j\) gives the reordered path
+\[
+w_1,\ldots,w_i,\quad w_{j+1},\ldots,w_s,\quad w_{i+1},\ldots,w_j.
+\] It ends at \(w_j\), and \(h-2t+1\ge t\), proving the claim.
+
+Apply this to the suffix, and to the reversed prefix with arrows
+reversed. The resulting sets of possible new ends and starts each have
+at least \(t\) vertices. The two reorderings use disjoint segments and
+preserve the original bridge \(v_a\to v_{a+1}\), so an arc from a
+possible end to a possible start closes a cycle on the original path
+vertices.
+
+In either case that cycle must span. Its size is at least \(4t\) by the
+minimum degree and maximality of the path. If at least \(t\) vertices
+are outside the cycle, the arc hypothesis gives an arc from the cycle to
+the outside. If fewer than \(t\) but at least one are outside, the
+indegree of an outside vertex also gives such an arc. Breaking the cycle
+at the tail of that arc would create a longer path. This proves the
+lemma.
+
+\subsection{2. Additive mixing and degrees for the two
+signs}\label{additive-mixing-and-degrees-for-the-two-signs}
+
+Fix \(\varepsilon\), and put an arc \(x\to y\) when
+\(x^2+\varepsilon y\) is a nonzero square in \(\mathbb F_p\). Let
+\(I=\{1,\ldots,n\}\). The maps \(x\mapsto x^2\) and
+\(y\mapsto\varepsilon y\) are injective on \(I\): for the first, a
+collision would require equal labels or a pair of negative residues, and
+\(I\) contains one representative of each pair \(\{a,-a\}\ne\{0\}\).
+
+Let \(\chi\) be the quadratic character, extended by \(0\) at zero, and
+let \(\chi_0\) be the indicator of the nonzero elements. The square
+indicator is \(R=(\chi_0+\chi)/2\). Its additive average is
+\(\delta=(p-1)/(2p)\) and its nonzero additive Fourier coefficients have
+absolute value at most \((1+\sqrt p)/2\). Indeed the \(\chi_0\)
+coefficient is \(-1\) at nonzero frequencies. For \(\chi\), the Gauss
+sum has squared magnitude \(p\): expand the square and write the ratio
+of its two nonzero arguments as \(u\). The inner exponential sum over a
+nonzero argument is \(p-1\) for \(u=1\) and \(-1\) otherwise, and
+\(\sum_{u\ne0}\chi(u)=0\).
+
+By Fourier inversion, Parseval and Cauchy--Schwarz on the two injective
+images, the number of arcs between any sets \(X,Y\subset I\) satisfies
+\[
+e(X,Y)\ge\delta |X||Y|-\frac{1+\sqrt p}{2}\sqrt{|X||Y|}.
+\] Indeed the zero frequency gives the stated main term, and Parseval
+bounds the product of the two nonzero-frequency indicator norms by
+\(p\sqrt{|X||Y|}\), canceling the \(1/p\) of inversion. Thus the arc
+hypothesis of the lemma holds at \[
+t=\lceil\sqrt p\rceil+2.
+\] For \(p\ge5\) this choice is strictly larger than
+\(p(1+\sqrt p)/(p-1)\), because \((1+\sqrt p)/(p-1)<1\).
+
+For outdegrees, the target set of possible inputs to \(R\) is a
+translate of \(I\) or \(-I\). The \(\chi_0/2\) term gives at least
+\((p-3)/4\), since at most one target input is zero. To bound the
+\(\chi\) term, complete it by additive Fourier inversion. Each nonzero
+Fourier coefficient of \(\chi\) has magnitude \(\sqrt p\), and the
+coefficient at zero is zero. For frequencies \(r\) and \(p-r\),
+\(1\le r\le(p-1)/2\), the interval has equal absolute coefficients. That
+coefficient is \(1/(2\sin(\pi r/(2p)))\) for odd \(r\), and
+\(1/(2\cos(\pi r/(2p)))\) for even \(r\). Concavity of sine on
+\([0,\pi/4]\) bounds the former by \(p/(2\sqrt2\,r)\); the latter is at
+most \(1/\sqrt2\). The sum of reciprocal odd indices is at most
+\(1+(\log p)/2\) by comparison with the integral of \(1/(2u+1)\).
+Consequently the absolute Fourier sum of the interval, omitting zero
+frequency and divided by \(p\), is at most \((3+\log p)/(2\sqrt2)\). The
+resulting lower bound on every outdegree is \[
+d^+(x)\ge \frac{p-3}{4}-\frac{\sqrt p(3+\log p)}{4\sqrt2}.
+\]
+
+For indegrees, fix \(w=\varepsilon y\ne0\) and count solutions to
+\(z^2-x^2=w\) in \(\mathbb F_p\). From \((z-x)(z+x)=w\) there are
+precisely \(p-1\) solutions, because each nonzero value of \(z-x\)
+determines \(z+x\) uniquely and \(p\) is odd. At most two have \(x=0\)
+and at most two have \(z=0\). In the remaining solutions sign changes of
+\(x\) and \(z\) give orbits of size four, each corresponding to one
+valid source label \(x\in I\). Thus \[
+d^-(y)\ge\frac{p-5}{4}.
+\]
+
+\subsection{3. The uniform analytic
+cutoff}\label{the-uniform-analytic-cutoff}
+
+Write \(u=\sqrt p\). For \(u\ge26\), both degree lower bounds exceed
+\(4(u+3)\), and therefore are at least \(4t\). For clarity, divide by
+\(u\). The outdegree expression becomes \[
+\frac u4-\frac3{4u}-\frac{\log u+3/2}{2\sqrt2}.
+\] This is increasing for \(u\ge26\), by differentiation, whereas the
+desired right-hand side \(4+12/u\) decreases. At \(u=26\), use
+\(\log26<4\) and \(\sqrt2>7/5\): the undivided lower bound is greater
+than \[
+\frac{26^2-3}{4}-\frac{55\cdot26}{28}=\frac{3281}{28}>116=4(26+3).
+\] For indegrees, \((u^2-5)/(4u)\) is increasing and the undivided
+starting bound is \(671/4>116\). The rotation lemma now gives the result
+for all \(p\ge26^2=676\) in either sign.
+
+\subsection{4. Exact finite certificates and
+sharpness}\label{exact-finite-certificates-and-sharpness}
+
+For every prime \(13\le p<676\), the supplied JSON file gives a cycle
+for each sign. The independent standard-library verifier enumerates the
+primes by trial division, checks that exactly those keys occur, and
+checks every permutation and every cyclic arc by modular squaring. The
+replay confirms 117 prime inputs and 234 cycles, with no heuristic
+search needed to check them.
+
+For \(p=3\) the single possible loop gives respectively \(2\) and \(0\),
+neither a nonzero square. For \(p=5\) and \(7\), each sign has a vertex
+without a distinct successor. At \(p=11\) the plus sign has no distinct
+successor of 4; in the minus sign the only possible distinct predecessor
+of either 4 or 5 is 3, which cannot precede both. These small
+impossibilities can also be checked by exhaustively testing the cyclic
+orders beginning at 1, as the verifier does. This proves the stated
+sharp thresholds.
+
+\end{document}

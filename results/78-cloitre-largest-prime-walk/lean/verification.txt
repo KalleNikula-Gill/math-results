@@ -1,0 +1,5 @@
+'newSum' does not depend on any axioms
+'residueMonotone' does not depend on any axioms
+'equalityForcesNext' does not depend on any axioms
+'exactHitConditions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'firstSeedTwoSwitch' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]

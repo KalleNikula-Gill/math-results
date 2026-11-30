@@ -1,0 +1,2 @@
+Verified all eight small explicit witnesses and the exponent-one sizes.
+4096-digit certified witness (k*2^567+1)^12, prefix 4096, signature [12].

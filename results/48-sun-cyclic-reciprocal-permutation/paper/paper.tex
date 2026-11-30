@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\title{Cyclic reciprocal sums of permutations modulo a prime square}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every prime $p>3$ there is a permutation of the nonzero representatives modulo $p$ ending in $p-2,p-1$ whose cyclic adjacent reciprocal-product sum is zero modulo $p^2$. Families of switches control the two base-$p$ digits independently; the finite range is certified.
+\end{abstract}
+\textbf{Theorem.} For each prime \(p>3\) there is a permutation \(f(1),\ldots,f(p-1)\) of \(1,\ldots,p-1\) satisfying \(f(p-2)=p-2\), \(f(p-1)=p-1\) and \[
+ \sum_{i=1}^{p-1}\frac{1}{f(i)f(i+1)}\equiv0\pmod{p^2},
+ \qquad f(p)=f(1).
+\] Here each inverse is taken in \(\mathbb Z/p^2\mathbb Z\). This proves the conjecture stated in \href{https://oeis.org/A346387}{OEIS A346387}.
+
+\section{A restricted subset-sum lemma}\label{a-restricted-subset-sum-lemma}
+
+Let \(A\subset\mathbb F_p\) have size \(s<p\), and let \(1\le k\le s\) with \(k(s-k)\ge p-1\). Every \(t\in\mathbb F_p\) is the sum of \(k\) distinct elements of \(A\).
+
+Here is a proof of the required saturation result. Suppose \(t\) were not such a sum. The polynomial \[
+ P(X_1,\ldots,X_k)=
+ \prod_{c\in\mathbb F_p\setminus\{t\}}(X_1+\cdots+X_k-c)
+ \prod_{1\le i<j\le k}(X_j-X_i)
+\] then vanishes on \(A^k\): equal entries kill a difference factor, and distinct entries have sum other than \(t\). Its degree is \(D=p-1+k(k-1)/2\). Choose \(k\) distinct integers \(0\le d_1<\cdots<d_k\le s-1\) with \(\sum_i d_i=D\). For example write \(p-1=kq+r\) with \(0\le r<k\), start with \(d_i=i-1+q\), and increase the last \(r\) by one. The upper bound follows from \(k(s-k)\ge p-1\).
+
+The degree-\(D\) coefficient of \(\prod_i X_i^{d_i}\) is \[
+ \frac{(p-1)!}{\prod_j d_j!}\prod_{i<j}(d_j-d_i)\ne0
+ \quad\text{in }\mathbb F_p.
+\] Indeed, expand the Vandermonde as \(\det(X_j^{i-1})_{i,j}\) and use the multinomial theorem on \((\sum X_i)^{p-1}\). After factoring out \((p-1)!/\prod_j d_j!\), the resulting determinant has entries \(d_j(d_j-1)\cdots(d_j-i+2)\), the monic falling factorials of degrees \(i-1\). Hence its determinant is the displayed Vandermonde in the \(d_j\). Factorials and differences are nonzero in the field since \(d_j<p\).
+
+Finally, this coefficient would have to vanish if \(P\) vanished on \(A^k\). To see this, choose \(A_i\subset A\) of size \(d_i+1\). For any polynomial of degree at most \(\sum_i d_i\), its coefficient at \(\prod X_i^{d_i}\) equals \[
+ \sum_{x_i\in A_i}
+ \frac{P(x_1,\ldots,x_k)}
+ {\displaystyle\prod_i\ \prod_{y\in A_i\setminus\{x_i\}}(x_i-y)}.
+\] This identity follows by linearity: the one-variable weighted sum for \(X_i^e\) is zero if \(e<d_i\), and is one if \(e=d_i\), by Lagrange interpolation. A monomial of total degree at most \(\sum_i d_i\) other than \(\prod X_i^{d_i}\) must have some exponent below its prescribed \(d_i\). This proves the lemma.
+
+\section{\texorpdfstring{Switches for the two \(p\)-adic digits}{Switches for the two p-adic digits}}\label{switches-for-the-two-p-adic-digits}
+
+Write \(X(r)\) for the inverse modulo \(p^2\) of the unique \(j\in\{1,\ldots,p-1\}\) whose inverse modulo \(p\) is \(r\). Here \(r\) ranges over \(\mathbb F_p^\times\), and \(X(r)\equiv r\pmod p\). A cycle through all \(X(r)\) has weight equal to the sum of the products at successive vertices, including the closing edge. It gives the required reciprocal sum when mapped back to the original entries.
+
+Consider a path segment \((A,B,C,D)\) of lifted inverses, with distinct labels \(a,b,c,d\) in \(\mathbb F_p^\times\). Changing it to \((A,C,B,D)\) leaves both endpoints and all external edges unchanged, while changing the cycle weight by \[
+ \Delta=(A-D)(C-B).
+\] In particular its change modulo \(p\) is \((a-d)(c-b)\).
+
+Let \(\overline{X(r)}=X(-r)\). This corresponds to replacing the original entry \(j\) by \(p-j\). The inverse relation is \[
+ \overline{X(r)}\equiv-X(r)-pX(r)^2\pmod{p^2},
+\] as follows by multiplying the right side by \(p-j\). If \(a,b,c,d\) are all from different sign pairs \(\{r,-r\}\), the two segments \((A,B,C,D)\) and \((\overline A,\overline C,\overline B,\overline D)\) use eight distinct vertices. Switch both at once, so the first goes forward and the second runs the opposite switch. The net change is \[
+ \begin{aligned}
+ \Delta-\overline\Delta
+ &= (A-D)(C-B)
+       -(\overline A-\overline D)(\overline C-\overline B)\\
+ &\equiv -p(a-d)(c-b)(a+b+c+d)\pmod{p^2}.
+ \end{aligned}
+\] Indeed, \(\overline A-\overline D\equiv
+ -(A-D)(1+p(A+D))\), and the analogous identity holds for \(C,B\). Thus this combined switch changes only the coefficient of \(p\), and the change divided by \(p\) is a polynomial in the four labels over \(\mathbb F_p\).
+
+\section{Sufficiently many independent switches}\label{sufficiently-many-independent-switches}
+
+Now suppose \(p\ge729\), and put \[
+ s=\lceil2\sqrt{p-1}\rceil,\qquad k=\lfloor s/2\rfloor.
+\] Then \(k(s-k)=\lfloor s^2/4\rfloor\ge p-1\), and \(p>13s+3\): indeed \(s\le2\sqrt p+1\), and \(p-26\sqrt p=\sqrt p(\sqrt p-26)\ge27>16\) for \(p\ge729\).
+
+Reserve both signs of the residue labels belonging to the original entries \(p-2,p-1\). This reserves four distinct elements of \(\mathbb F_p^\times\), because \(p>3\).
+
+First build \(s\) disjoint eight-vertex combined switches, each giving a distinct divided-by-\(p\) change modulo \(p\). After building \(j\) of them, \(4+8j\) labels are reserved or used, in whole sign pairs. Choose \(a,b,c\) from three different remaining sign pairs. The allowed choices of \(d\) then number \(p-11-8j\). The divided change \[
+ -(a-d)(c-b)(a+b+c+d)
+\] is a degree-two polynomial in \(d\) with nonzero leading coefficient \(c-b\). At most \(2j\) choices repeat any of the \(j\) previous changes. Since \(p>13s+3\) ensures \(p-11-8j>2j\) for \(0\le j<s\), a fresh value is always available. There are enough unused sign pairs for \(a,b,c\) by the same inequality.
+
+Next build \(s\) disjoint ordinary switches from unused labels, with their changes modulo \(p\) also pairwise distinct. After \(j\) have been built, \(4+8s+4j\) labels are reserved or used. Choose any three different remaining \(a,b,c\), leaving \(p-8s-4j-8\) possibilities for \(d\). The change \((a-d)(c-b)\) is linear in \(d\) and thus at most \(j\) choices repeat an earlier change. The inequality \(p>13s+3\) gives \(p-8s-4j-8>j\) for all \(0\le j<s\). Both greedy constructions succeed.
+
+\section{Combining the switches}\label{combining-the-switches}
+
+Concatenate all path segments of the two families in their described initial orientations, followed by any unused single vertices, putting the original entries \(p-2,p-1\) last in that order. This lists all \(p-1\) vertices exactly once. Close the cycle, and let its weight be \(W\). All switches can be applied independently because their vertices are disjoint and their path endpoints stay fixed; they do not move the two final vertices.
+
+Apply the lemma of Section 1 to the set of the \(s\) distinct ordinary changes modulo \(p\). Switch the \(k\) corresponding segments whose changes sum to \(-W\) modulo \(p\). The resulting weight \(W'\) is divisible by \(p\). Now apply the same lemma to the \(s\) distinct combined changes divided by \(p\), choosing \(k\) whose sum is \(-W'/p\) modulo \(p\). The quotient is well-defined modulo \(p\) since \(W'\) was a residue modulo \(p^2\) divisible by \(p\). Switch those paired segments. The final cycle weight is zero modulo \(p^2\), and the required final entries are unchanged.
+
+\section{Small primes}\label{small-primes}
+
+For each of the 127 primes \(3<p<729\), the file small\_witnesses.txt (\texttt{small\_witnesses.txt} in the supplement) gives one complete permutation (a line begins with \(p\), then its \(p-1\) entries). The independent standard-library program verify\_small.py (\texttt{verify\_small.py} in the supplement) enumerates these primes by trial division, checks each permutation and its last two entries, and computes the cyclic reciprocal sum using exact modular inverses of the integer products. All certificates pass. The witness-search program is not needed for verification.
+
+Combining the construction with the finite certificates proves the theorem.
+
+\section{Constructive examples}\label{constructive-examples}
+
+The constructive replay (\texttt{construct\_large.py} in the supplement) builds the two switch families with denominator labels, then chooses the required number of switches by ordinary exact dynamic programming on residues. It checks each final permutation independently by taking the modular inverse of every adjacent product. Sample output (\texttt{LARGE-WITNESSES.txt} in the supplement) contains complete examples for primes 733 and 2027; this is independent of the small-prime witness search.
+
+\end{document}

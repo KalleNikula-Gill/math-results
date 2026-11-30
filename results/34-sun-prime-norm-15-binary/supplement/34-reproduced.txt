@@ -1,0 +1,5 @@
+Verified prime 16513710168167993383 and all 60 shift obstructions.
+Lucas base 3; P−1 = 2 * 3 * 7 * 17 * 719 * 97571 * 329683187.
+Verified prime: 16513710168167993383
+Verified all 60 exponents 0..59 using exact odd valuations.
+First excluded by size: 17293822569102704640

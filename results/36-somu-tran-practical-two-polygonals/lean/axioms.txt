@@ -1,0 +1,1 @@
+'SomuTran.digit_table' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]

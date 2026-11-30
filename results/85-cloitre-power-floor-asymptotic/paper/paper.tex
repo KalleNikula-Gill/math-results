@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2223}{\ensuremath{\mid}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\square}}
+\title{A half-logarithmic correction for a ratio of two floors}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the first index at which the ratio of consecutive floored powers of $1+1/n$ equals $1+1/n$, the conjectured $o(\log n)$ error from $n\log n$ is false. The normalized error has lower limit $1/2$ and tends to $1/2$ in density. The first possible index works outside a set of $O(X^{2/3})$ exceptions up to $X$.
+\end{abstract}
+\textbf{Conjecture.} For \(n\ge2\), put \(r=(n+1)/n\) and let \(a(n)\)
+be the least positive integer \(k\) such that \[
+       \frac{\lfloor r^{k+1}\rfloor}{\lfloor r^k\rfloor}=r.
+\] One conjecture stated in \href{https://oeis.org/A065560}{OEIS
+A065560} is \(a(n)=n\log n+o(\log n)\). This asymptotic conjecture is
+distinct from the comparison \(a(n)+n>p_n\), which was already refuted
+there by Paolo Xausa on November 11, 2025.
+
+\textbf{Disproof and exact replacement.} Along all defined terms, \[
+ \liminf_{n\to\infty}\frac{a(n)-n\log n}{\log n}=\frac12.
+\] The normalized quantity also converges to \(1/2\) in density. More
+precisely, \(a(n)\) is defined and \(a(n)=n\log n+\tfrac12\log n+O(1)\)
+for all but \(O(X^{2/3})\) of the integers \(2\le n\le X\).
+
+\subsection{The obstruction is already in the lower
+floor}\label{the-obstruction-is-already-in-the-lower-floor}
+
+The fraction \((n+1)/n\) is in lowest terms, so a ratio equal to it
+requires the positive lower floor to be a multiple of \(n\). In
+particular \(r^k\ge n\), and every defined \(a(n)\) satisfies \[
+ a(n)\ge L(n):=\frac{\log n}{\log(1+1/n)}.
+\] The series \(t/\log(1+t)=1+t/2+O(t^2)\) at zero yields \[
+ L(n)=n\log n+\frac12\log n+
+                   O\!\left(\frac{\log n}{n}\right).
+\] Thus the normalized error has lower limit at least \(1/2\), which
+alone disproves the conjectured little-oh error. To prove sharpness, the
+next section shows how to certify \(a(n)=\lceil L(n)\rceil<L(n)+1\). The
+elementary counting argument below shows that this equality holds for
+all but \(O(X^{2/3})\) indices up to \(X\), and that it holds somewhere
+in every four sufficiently large consecutive integers. This proves the
+asserted exact liminf and density convergence. No existence assumption
+is required at indices outside the certified density-one set.
+
+\subsection{First-crossing criterion}\label{first-crossing-criterion}
+
+Write \(L=\log n/\log r\) and \(k_0=\lceil L\rceil\). The number \(L\)
+is not an integer: if \(r^j=n\) for an integer \(j\ge1\), then
+\((n+1)^j=n^{j+1}\), contradicting \(\gcd(n,n+1)=1\). We have \[
+ n<r^{k_0}<n+1,\qquad r^{k_0+1}>n+1.
+\] Therefore the lower floor is \(n\) at \(k_0\), and the upper floor is
+\(n+1\) if and only if \(r^{k_0+1}<n+2\). Equivalently, with \(\{L\}\)
+the fractional part, \[
+  a(n)=k_0
+     \quad\Longleftrightarrow\quad
+  \{L\}>
+  \tau(n):=\frac{\log(1+1/[n(n+2)])}{\log(1+1/n)}.
+\] Indeed this is the \textbf{first possible} index: because \((n+1)/n\)
+is in lowest terms, the floor ratio cannot hold unless the positive
+lower floor is a multiple of \(n\); for \(k<k_0\) it is less than \(n\).
+To obtain the displayed threshold, divide \(r^{k_0+1}<n+2\) by \(n+1\),
+take logarithms, and use \(k_0-L=1-\{L\}\). In particular, \[
+ 0<\tau(n)<
+ \frac{n+1}{n(n+2)}<\frac1n,
+\] using \(\log(1+u)<u\) and \(\log(1+1/n)>1/(n+1)\). Thus the simple
+condition \(\{L\}>1/n\) certifies \(a(n)=k_0\).
+
+\subsection{Density-one first
+crossings}\label{density-one-first-crossings}
+
+Let \(L(x)=\log x/\log(1+1/x)\) for \(x>1\), and call \(n\) bad if the
+first possible index \(k_0=\lceil L(n)\rceil\) does not work. The
+preceding exact criterion implies \[
+ 0<\{L(n)\}\le\tau(n)
+ =\frac{\log(1+1/[n(n+2)])}{\log(1+1/n)}<1/n.
+\] We prove that the number of bad \(n\le X\) is \(O(X^{2/3})\). This is
+an elementary spacing argument, not a heuristic about fractional parts.
+
+The function \(H(t)=t/\log(1+t)\) is analytic near zero after filling in
+\(H(0)=1\). Its expansion \(H(t)=1+t/2+O(t^2)\) yields \[
+ L(x)=(x+\tfrac12)\log x+
+      x^{-1}\log x\, G(1/x),
+\] where \(G\) is analytic near zero. Differentiating gives \[
+ L''(x)=\frac1x-\frac1{2x^2}
+             +O\!\left(\frac{\log x}{x^3}\right).
+\]
+
+Fix a large \(N\). For \(1\le h\le N\) and \(x\in[N,2N-h]\), define
+\(D_h(x)=L(x+h)-L(x)\). Its derivative is \(\int_x^{x+h}L''(u)\,du\),
+bounded above and below by positive constant multiples of \(h/N\). Thus
+\(D_h\) is increasing and its range has length \(O(h)\). If \(n,n+h\)
+are both bad in this interval, \(D_h(n)\) is within \(2/N\) of an
+integer. There are only \(O(h+1)\) relevant integers, and for each the
+inverse image of its radius-\(2/N\) interval has length \(O(1/h)\),
+containing \(O(1)\) integer points. Hence there are \(O(h+1)\) such
+pairs with a given separation \(h\), uniformly in \(N\) and \(h\).
+
+Order the bad integers in \([N,2N]\) and look at the differences between
+consecutive ones. For an integer \(H_0\ge1\), at most \(N/H_0\)
+differences exceed \(H_0\). The bound just proved shows that the number
+of remaining differences is \(O(\sum_{h\le H_0}(h+1))=O(H_0^2)\). Taking
+\(H_0=\lfloor N^{1/3}\rfloor\) gives \(O(N^{2/3})\) bad integers on this
+interval. Summing dyadic scales yields \(O(X^{2/3})\) up to \(X\).
+
+It follows that \(a(n)=\lceil L(n)\rceil\) on a density-one set with
+\(O(X^{2/3})\) exceptions up to \(X\). Since
+\(L(n)=n\log n+\tfrac12\log n+O(\log n/n)\), this yields convergence of
+the normalized error to \(1/2\) in density. Along any defined \(a(n)\)
+the error is asymptotically bounded below by \(1/2-o(1)\), so the
+ordinary liminf over defined terms is exactly \(1/2\). On the same
+density-one set, for large \(n\) Dusart's explicit bound strictly
+reverses the separate prime comparison \(a(n)+n>p_n\) already refuted by
+Xausa. The counting bound is valid even if some bad indices attain the
+ratio at a later crossing.
+
+\subsection{At least one first crossing in every four sufficiently large
+integers}\label{at-least-one-first-crossing-in-every-four-sufficiently-large-integers}
+
+A small additional argument rules out even very short runs of bad
+indices. The expansions above and of the threshold give \[
+ \tau(n)=\frac1n-\frac3{2n^2}+O(n^{-3}),\qquad
+ \tau(n)+\tau(n+3)=\frac2n-\frac6{n^2}+O(n^{-3}).
+\] Meanwhile \[
+\begin{aligned}
+ E&=L(n)+L(n+3)-L(n+1)-L(n+2)\\
+  &=\int_0^1\int_0^2 L''(n+u+v)\,dv\,du
+   =\frac2n-\frac4{n^2}+O(\log n/n^3).
+\end{aligned}
+\] If all four indices were bad, splitting the four values into integer
+and fractional parts makes \(E\) an integer plus an error of order
+\(1/n\). Since \(E=O(1/n)\), that integer is zero for large \(n\). The
+positive part of the remaining expression is at most
+\(\tau(n)+\tau(n+3)\); but the expansions give \(E>\tau(n)+\tau(n+3)\)
+for large \(n\). This contradiction shows that at least one of every
+four consecutive sufficiently large integers has the exact
+first-crossing value. In particular one such index in every four
+strictly reverses the previously refuted prime comparison.
+
+\subsection{A prime comparison}\label{a-prime-comparison}
+
+Pierre Dusart,
+\href{https://doi.org/10.1090/S0025-5718-99-01037-6}{\emph{The \(k\)-th
+prime is greater than \(k(\log k+\log\log k-1)\) for \(k\ge2\)}},
+Mathematics of Computation \textbf{68} (1999), 411--415, Theorem 3,
+gives \(p_n\ge n(\log n+\log\log n-1)\). At a first-crossing success,
+the same elementary log bound gives \[
+ a(n)+n<(n+1)\log n+1+n<n(\log n+2)
+\] because \(\log n+1<n\). Whenever \(\log\log n>3\), Dusart's bound
+proves the strict reverse of the conjectured inequality. All the giant
+examples below satisfy this condition. The density estimate therefore
+shows the already-refuted prime comparison is strictly reversed at a
+density-one set of indices, with at most \(O(X^{2/3})\) exceptions up to
+\(X\).
+
+\subsection{Exact giant and least
+counterexamples}\label{exact-giant-and-least-counterexamples}
+
+For instance, at \(n=10^{100}\), the exact value is the integer \[
+ a(n)=\begin{array}{@{}l@{}}2302585092994045684017991454684364207601101488628772\\976033327900967572609677352480235997205089598298458\end{array}.
+\] The fractional part of \(L\) lies between \(0.097038691988\) and
+\(0.097038691989\), well above \(1/n\).
+
+At \(n=10^{100000}\), the fractional part lies between
+\(0.686903928710\) and \(0.686903928711\), and \(a(n)=k_0\) has 100,006
+decimal digits. It starts \textbf{230258509299404568401799} and ends
+\textbf{713446458057204866791572}. Its exact decimal SHA-256 (without a
+newline) is
+\textbf{2c2475ede8e71a22b7b6d53fc8ce4c5ef72fb0b3f1ba939252ff2a88252d5da4}.
+In this case the gap in the reverse inequality exceeds \(8n\):
+\(\log n>200000>3^{11}>e^{11}\), so \(\log\log n>11\); combine this with
+the displayed upper bound on \(a(n)+n\).
+
+The verification does not exponentiate numbers to an enormous \(k\). It
+uses the positive series \[
+ \log\frac{m+1}{m-1}
+   =2\sum_{j\ge0}\frac{1}{(2j+1)m^{2j+1}}.
+\] For an integer scale \(S>0\), add the floored scaled terms until the
+first exact term smaller than 1. If \(A\) is the integer sum and \(J\)
+is the number of included terms, the true scaled logarithm lies strictly
+between \(A\) and \(A+J+2\). Each floor loses less than 1 and the
+remaining tail is bounded by a geometric sum of ratio \(m^{-2}\), hence
+less than 2. Use \(m=3,9\) in \(\log10=3\log2+\log(5/4)\) and \(m=2n+1\)
+for \(\log r\). The resulting exact rational lower and upper bounds
+prove that \(L\) lies strictly in a single unit interval and has
+fractional part \(>1/n\).
+
+Xausa's previously recorded counterexample to the separate prime
+comparison is \[
+  n=709,\quad a(709)=4658,\quad 4658+709=5367<5381=p_{709}.
+\] At \(k=4658\) the two floors are 709 and 710. The ancillary exact
+check first sieves the prime sequence. For each earlier \(n\) it uses
+exact integer powers to rule out every index \(k\le p_n-n\),
+independently confirming that this was the first violation. This
+supplemental replay does not claim priority for discovery of the
+counterexample, and does not depend on floating point or on the
+large-\(n\) estimates.
+
+McEachen recorded the half-logarithmic correction in the OEIS entry on
+October 16, 2026. The density-one conclusion above does not assert it at
+every defined index.
+
+\end{document}

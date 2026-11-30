@@ -1,0 +1,5 @@
+16 exceptional fields checked; 561 prime fields and 29 proper extension orders enumerated.
+F_13: 6 all-nonsquare directed cycles out of 120; none have distinct differences.
+P = 421269570248121817767657764000529045780053
+Cycle length = 210634785124060908883828882000264522890026
+All adjacent sums and all directed differences each exhaust the nonsquare coset.

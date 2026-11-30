@@ -1,0 +1,1 @@
+PASS: all 64 covering equations, a literal Z^3 7-cycle, and 14 connected residue starts.

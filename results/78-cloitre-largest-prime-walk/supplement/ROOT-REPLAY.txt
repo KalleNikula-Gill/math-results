@@ -1,0 +1,7 @@
+Seed 12000: five listed switches; consecutive-product regime begins at sum index 98 with C=-232.
+Exact consecutive primes: 10^100+371467 and 10^100+373353.
+Every integer between them certified composite: 1731 proper factors, 154 strong witnesses.
+At n=2*10^100+744818: a_2(n)=10^100+371467, discrepancy -942 < -4*log(n).
+CRT fixture: 336 factors cover 9200 integers; n has 953 decimal digits.
+n prefix/suffix 67340156352952616282 ... 65759736082583503496; SHA-256 ca01a41dac3c2793bda3aee347aa25a034637140d37e6d85239e275b8744ad19.
+At this n, |a_2(n)-n/2| >= 4599 > 2*log(n).

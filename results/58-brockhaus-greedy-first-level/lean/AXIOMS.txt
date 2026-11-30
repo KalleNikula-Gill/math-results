@@ -1,0 +1,3 @@
+'FirstOccurrence.iterate_last' depends on axioms: [propext, Quot.sound]
+'FirstOccurrence.first_index_in_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FirstOccurrence.block_weight' depends on axioms: [propext, Classical.choice, Quot.sound]

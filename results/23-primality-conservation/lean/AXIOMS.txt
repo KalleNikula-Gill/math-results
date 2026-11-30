@@ -1,0 +1,2 @@
+'Conservation.allFourChains' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Conservation.squareFourthPowerConstruction' depends on axioms: [propext, Classical.choice, Quot.sound]

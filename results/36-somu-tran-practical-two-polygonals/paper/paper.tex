@@ -1,0 +1,96 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{230A}{\ensuremath{\lfloor}}
+\DeclareUnicodeCharacter{230B}{\ensuremath{\rfloor}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\newtheorem{theorem}{Theorem}
+\title{Every positive integer is a practical number plus two polygonal numbers of six specified orders}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each $s\in\{4,5,6,7,8,10\}$, every positive integer is a sum of a positive practical number and two $s$-gonal numbers. We obtain uniform intervals of representability by digit lifting modulo powers of 17 and complete the proof by a finite exact computation.
+\end{abstract}
+We prove that for every positive integer \(n\) and every \(s\in\{4,5,6,7,8,10\}\), one can write \(n\) as a practical number plus two \(s\)-gonal numbers. The original statement is \href{https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf\#page=11}{Conjecture 14 in Somu and Tran's 2024 paper, Section 5}. Their Theorem 2 gave an eventual answer, but the bound in that proof does not bridge to their reported computation. The argument below closes the entire range, with two replayable checks of the finite portion, neither relying on that original computation.
+
+Write \(D=s-2\) and \[
+P_s(x)=D x(x-1)/2+x .
+\] All polygonal indices are nonnegative, so \(P_s(0)=0\) is allowed, as in the original paper. We use their cited Stewart--Sierpiński criterion: an integer is practical if its prime powers in increasing prime order can be adjoined with each new prime at most one plus the divisor sum of the previously adjoined prime powers. The integer 1 is practical. In particular, if \(m\) is practical and \(1\le t\le\sigma(m)+1\), then \(mt\) is practical. Indeed, a new prime \(q\) below some old prime is smaller than the next greater old prime, which had already passed the criterion on the same old prefix. A new prime larger than all old primes is at most \(t\), and old conditions can only improve. Here \(\sigma\) is the sum of positive divisors.
+
+\subsection{A small digit table modulo 17}\label{a-small-digit-table-modulo-17}
+
+For each residue \(T\) modulo 17 we can choose nonzero residues \(a,b\) with \(a^2+b^2=T\) and nonnegative digit bounds \(U,V\) such that the forms \(ai+bj\) cover every residue as \(0\le i\le U, 0\le j\le V\). The exact finite assertions needed are: * without a parity restriction, we can require \(U^2+V^2\le29\); * with the additional restriction \(i+j\) even, we can require \(U^2+V^2\le72\).
+
+Both assertions follow by enumerating \(T=0,\ldots,16\), \(a,b=1,\ldots,16\), and \(U,V=0,\ldots,8\). The accompanying code prints choices for all 34 tests and checks the residue sets themselves. The bounds imply \((U+1)^2+(V+1)^2\le45\) in the first case, since \(U+V\le7\); and \((U+2)^2+(V+2)^2\le128\) in the second, since \(U+V\le12\).
+
+\subsection{Positive small representatives for all target residues}\label{positive-small-representatives-for-all-target-residues}
+
+The base lists we will use are: * \(s=4\): 30, 78, 150, 390; * \(s=8\): 18, 30, 54, 78, 90, 150, 162, 234, 270; * \(s=5,6,7,10\): 12, 16, 20, 24, 30, 32, 40, 48, 60, 64, 80, 96, 120, 128, 160, 192.
+
+Let \(M\) be any base from the appropriate list. We first solve \(P_s(x)+P_s(y)\equiv n\pmod M\). At an odd prime of exponent one, a quadratic polynomial has at least \((p+1)/2\) values (or is affine and surjective here), so its two-fold sum represents every residue. At 5 or 13 with higher exponent, complete the square; if \(p\mid D\), the linear derivative is a unit and the polynomial is a permutation modulo \(p^e\); otherwise a sum of two squares over \(\mathbb Z/p^e\mathbb Z\) represents everything because \(-1\) has a square root and the two linear factors can be prescribed to be 1 and the target. The only higher powers of 3 occur in the \(s=8\) list; \(P_8(x)=3x^2-2x\) is a permutation modulo \(3^e\) by its unit derivative and the base case modulo 3.
+
+For the 2-part, \(s=4,8\) only need residues modulo 2, which occur from indices 0 and 1. For \(s=6,10\), the polynomial is a permutation modulo \(2^e\): it is bijective modulo 2 and its derivative is odd. For odd \(s\), \(P_s(2u)=2D u^2+(2-D)u\) is such a permutation, so one may initially use even indices. An index congruence modulo \(M\) preserves its polygonal value modulo \(M\) for even \(s\). For odd \(s\) use the index period \(2M\) instead.
+
+Use the identity \[
+8D P_s(x)=(2Dx-(s-4))^2-(s-4)^2 .
+\] For the target \(n\), apply the digit table to \(T=8Dn+2(s-4)^2\pmod{17}\). The resulting \(a,b\) prescribe \(x,y\) modulo 17 because \(2D\) is a unit. By CRT combine this with the solution modulo \(M\) just constructed (index period \(M\) or \(2M\)). At \(m_0=17M\) this gives a solution with indices less than \(m_0\) for even \(s\), or less than \(2m_0\) for odd \(s\).
+
+Now lift from modulus \(m'=M17^h\), \(h\ge1\), by adding \(m'i\) and \(m'j\) to \(x,y\) respectively. For even \(s\) each change preserves the congruence modulo \(m'\). For odd \(s\), \(m'\) is even and the change in the sum modulo \(m'\) is \((i+j)m'/2\), so we use the parity-restricted table. The new congruence modulo \(17^{h+1}\), after dividing out \(17^h\), is one linear congruence in \(i,j\); its coefficients are a common nonzero multiple of \(a,b\). The quadratic terms disappear modulo \(17^{h+1}\). The digit table guarantees the required choices in both cases, and the derivative residues do not change between lifts.
+
+Put \(m=M17^k\) with \(k\ge2\), and \(\eta=1\) or 2 for even or odd \(s\), respectively. Summing the geometric series of added digits gives \[
+\frac{x}{m}<\frac U{16} + (\eta-U/16)17^{1-k}
+ \le \frac{U+\eta}{17},
+\] and the same bound with \(V\) for \(y\). Since \(P_s(x)\le Dx^2/2\) for \(x\ge0\), the constructed polygonal sum is strictly less than \[
+\frac{D}{2}\frac{m^2}{289}\begin{cases}
+45,&s\text{ even},\\
+128,&s\text{ odd}.
+\end{cases}
+\]
+
+\subsection{Overlapping scales, and a finite exact bridge}\label{overlapping-scales-and-a-finite-exact-bridge}
+
+All listed \(M\) are practical, have only prime factors below 17, and \(\sigma(M)\ge16\), so \(m=M17^k\) is practical. Also \(\sigma(m)/m\ge (18/17)\sigma(M)/M\ge2\); these inequalities are verified for the finite lists. Choose \(\alpha_4=1/6,\alpha_8=1/2\), and \(\alpha_s=10/9\) for the other four values. These are strictly larger than the respective polygonal sum constants above. If \(\alpha_s m^2\le n\le2m^2\), the constructed difference \(n-P_s(x)-P_s(y)\) is a positive multiple \(mt\) with \(t\le2m\le\sigma(m)\). It is therefore practical.
+
+The relative increase between consecutive bases, including the transition from the last base to 17 times the first base, is at most \(13/5\) for \(s=4\), \(9/5\) for \(s=8\), and \(4/3\) otherwise. In each case \(\alpha_s\) times the square of this ratio is less than 2, so the intervals cover continuously from these first integer targets:
+
+\begin{longtable}[]{@{}rr@{}}
+\toprule\noalign{}
+\(s\) & First target \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+4 & 12,528,150 \\
+5, 6, 7, 10 & 13,363,360 \\
+8 & 13,530,402 \\
+\end{longtable}
+
+The included independent C++ replay checks \textbf{every smaller positive \(n\)} for each \(s\). It sieves smallest prime factors, computes the practical indicator by the above criterion, and tests polygonal pairs until it finds a positive practical remainder. If its initial short list fails it tries the whole finite range, so every successful claim is certified by an actual pair. A separate standard-library-only Python replay first constructs extra finite modular intervals (using \(k=0,1\)) and then verifies the remaining at most 738 targets per \(s\) individually. Both checks pass the entire finite gap. Together with the infinite ladder this proves the full conjecture.
+
+\subsection{Acknowledgments}\label{acknowledgments}
+
+This work was developed with AI research and writing assistance. The accompanying notes distinguish the scope of the mathematical argument and the separate computational checks.
+
+\end{document}

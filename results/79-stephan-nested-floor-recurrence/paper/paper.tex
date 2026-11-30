@@ -1,0 +1,141 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2223}{\ensuremath{\mid}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\square}}
+\title{A nested-floor recurrence of exact order fourteen}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The nested-floor recurrence conjecture in OEIS A081097 fails at parameter 13. We reduce the floor equation to two negative-norm equations and enumerate their seven positive Pell streams. A nonzero Hankel minor proves that the minimum affine constant-coefficient order is 14, even if the recurrence is required only eventually. The minimum homogeneous order is 15.
+\end{abstract}
+\textbf{Result.} Let \((n_j)\) list, in increasing order, the positive
+integers \(n\) satisfying \[
+ m n^2=n+\left\lfloor \sqrt m\,n\,\left\lfloor \sqrt m\,n\right\rfloor\right\rfloor .
+\] For \(m=13\) its exact minimal affine constant-coefficient recurrence
+order is \textbf{14}, even if the recurrence only needs to hold
+eventually and coefficients may be real. Hence the generalized
+order-\(m\) conjecture listed in \href{https://oeis.org/A081097}{OEIS
+A081097} is false, whether ``order \(m\)'' means exactly \(m\) or at
+most \(m\). If no additive constant is permitted, the exact minimal
+order for \(m=13\) is 15.
+
+\subsection{Two exact negative-norm
+equations}\label{two-exact-negative-norm-equations}
+
+For nonsquare \(m>1\), put \(\alpha=\sqrt m\),
+\(y=\lfloor\alpha n\rfloor\), and \(\delta=\alpha n-y\). Then \[
+ \left\lfloor\alpha n y\right\rfloor
+ =mn^2-\left\lceil\alpha n\delta\right\rceil .
+\] Thus the condition is \(n-1<\alpha n\delta\le n\). The upper equality
+is impossible: it would give \(\alpha y=mn-1\), but \(y\ge1\) and
+\(\alpha\) is irrational. Rearrange to \[
+ mn-1<\alpha y<mn-1+1/n.
+\] Writing \(x=mn-1>0\), squaring yields \[
+ 0<my^2-x^2<2m-2/n+1/n^2,\qquad my^2-x^2\equiv-1\pmod m.
+\] The only possibilities are \(m-1\) and \(2m-1\); the latter is
+allowed by the strict upper bound precisely when \(n>1\). Conversely,
+either of those integer values, with that sole restriction, implies the
+two strict inequalities for \(\alpha y\). Those imply
+\(\alpha n-1<y<\alpha n\), so \(y=\lfloor\alpha n\rfloor\). We have
+proved the exact equivalence to \[
+ x^2-my^2=1-tm,\qquad x,y>0,\qquad x\equiv-1\pmod m,\qquad t\in\{1,2\},
+\] with \(x=m-1\) excluded if \(t=2\).
+
+\subsection{\texorpdfstring{Seven complete Pell streams at
+\(m=13\)}{Seven complete Pell streams at m=13}}\label{seven-complete-pell-streams-at-m13}
+
+Use the norm-one element \[
+ \lambda=U+V\sqrt{13},\qquad U=842401,\quad V=233640.
+\] The identities \(U^2-13V^2=1\) and \(U\equiv1\pmod{13}\) ensure that
+multiplying by either \(\lambda\) or its inverse preserves both integer
+coordinates and the congruence \(x\equiv-1\pmod{13}\). We do not need
+\(\lambda\) to be a least unit.
+
+For either choice \(D=13t-1\) (namely 12 or 25), put \(z=x+y\sqrt{13}\).
+Its other conjugate is \(-D/z\), so \(x=(z-D/z)/2\). In the positive
+real embedding, \(x,y>0\) is equivalent to \(z>\sqrt D\). Hence every
+solution lies uniquely at a nonnegative power of \(\lambda\) times a
+reduced solution \[
+ \sqrt D<z\le\lambda\sqrt D.
+\] Since \(x=(z-D/z)/2\) is increasing in \(z>0\), this interval is
+exactly equivalent to \(0<x\le V\sqrt{13D}\). Listing
+\(x=12,25,38,\ldots\) up to \(\lfloor V\sqrt{13D}\rfloor\) and testing
+whether \((x^2+D)/13\) is a square gives precisely these seven reduced
+triples, shown in order: \[
+\begin{gathered}
+ (25,7,1),\ (90,25,2),\ (155,43,1),\ (2989,829,1),\\
+ (18446,5116,1),\ (355666,98644,1),\ (2194919,608761,1).
+\end{gathered}
+\] The exact integer-square-root replay is included in the verifier. At
+\(t=2\), no triple has excluded \(x=12\).
+
+Both coordinates increase strictly along this list. Multiplying the
+first pair by \(\lambda\) gives \((42321265,11737807)\), which also
+exceeds the last pair coordinatewise. The multiplication matrix \[
+ \begin{pmatrix} U&13V\\ V&U\end{pmatrix}
+\] has positive entries, so all these strict orderings persist after
+each multiplication. Thus the complete, correctly ordered infinite list
+is obtained by reading the seven triples once at each power
+\(0,1,2,\ldots\) of \(\lambda\). For each entry read off \(n=(x+1)/13\).
+
+\subsection{Exact minimality}\label{exact-minimality}
+
+Since \(\lambda+\lambda^{-1}=2U\), the sequence within each stream has
+\(x_{j+14}=2U x_{j+7}-x_j\), where \(j\) indexes the full list starting
+at zero. In terms of \(n_j\) this is \[
+ n_{j+14}=1684802\,n_{j+7}-n_j-129600.
+\] It proves that affine order 14 is sufficient.
+
+Set \(d_j=n_{j+1}-n_j\). A putative affine recurrence of order
+\(r\le13\) for \(n_j\) gives a homogeneous recurrence of order \(r\) for
+\(d_j\) by taking differences. The matrix
+\(\bigl(d_{i+j}\bigr)_{0\le i,j<14}\) would then be singular: column
+\(r\) is a linear combination of the first \(r\) columns. But the exact
+determinant from the seven streams is \[
+ \begin{array}{@{}l@{}}2119512121295939224226575774791076485869828864343113\\275960612708417536000000000000000000\end{array},
+\] which is 9 modulo 101. This certificate uses only the first 28 terms,
+beginning with 2, 7, 12, 230, 1419, 27359, and 168840, and ending at
+\(807461369044980923417760\).
+They are generated in certified order in
+the verifier.
+
+Even an eventual recurrence of lower order is impossible. Indeed
+\(d_{j+14}=2U d_{j+7}-d_j\) holds at every index. For any polynomial
+\(R\) in the forward shift, the sequence \(R(E)d\) obeys the same
+recurrence by linearity. If an eventual lower-order relation made
+\(R(E)d\) zero in the tail, the recurrence would force it zero backwards
+all the way to index zero, contradicting the determinant.
+
+Finally write \(Q(X)=X^{14}-2UX^7+1\). Since \(Q(E)n\) is the nonzero
+constant \(-129600\), \((E-1)Q(E)\) gives a homogeneous order-15
+recurrence. Any homogeneous order-14 recurrence for \(n\) would also
+annihilate \(d\); its normalized polynomial would then have to equal
+\(Q\), since their difference has degree at most 13 and no such nonzero
+polynomial annihilates \(d\). But \(Q(E)n\ne0\). The same reasoning
+applies eventually. This proves the two exact minimal orders.
+
+\subsection{A larger Hankel minor}\label{a-larger-hankel-minor}
+
+Taking rows and columns spaced 71 positions apart instead gives the
+integer \[
+ D=\det\bigl(d_{71(i+j)}\bigr)_{0\le i,j<14}.
+\] A homogeneous recurrence of order at most 13 would make the entire
+infinite Hankel matrix have rank at most 13, and hence make this minor
+zero as well. The actual \(D\) is \textbf{6,190 decimal digits} and is
+\textbf{58 modulo 101}. Its full exact decimal, starting
+\texttt{22086550982960280258}\allowbreak \texttt{61096869573395312177}\allowbreak \texttt{14366162774615762391}\allowbreak \texttt{49},
+is in the companion giant determinant file. Running the verifier with
+the --giant flag recomputes and checks all its digits. The ordinary
+determinant already suffices for the disproof.
+
+\end{document}

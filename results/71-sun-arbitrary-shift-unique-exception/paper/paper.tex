@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Primitive shifted circles over finite fields}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite field of order $q>7$ and a shift $a$, the nonzero elements have a cyclic ordering whose shifted adjacent products are all primitive, except for $(q,a)=(11,2)$. The negative case was known; this note proves there are no other exceptions.
+\end{abstract}
+\textbf{Theorem.} Let \(\mathbb F_q\) be any finite field with \(q>7\), and fix \(a_0\in\mathbb F_q\). There is a cyclic permutation \(a_1,\ldots,a_{q-1}\) of \(\mathbb F_q^\times\) such that every \(a_0+a_i a_{i+1}\) is primitive, with subscripts taken cyclically, \textbf{if and only if \((q,a_0)\ne(11,2)\)}.
+
+This gives the exact corrected classification for Conjecture 3.8 in Zhi-Wei Sun, \href{https://arxiv.org/pdf/1309.1679\#page=11}{Some new problems in additive combinatorics}, in the 2013 arXiv numbering. The negative case \(q=11,a_0=2\) was \href{https://the-omega-institute.github.io/trureturing-mdbook/Problems/sun-2013-circular-primitive-permutation-refutation.html}{known before this work}; \texttt{the known \(q=11\) obstruction} reproduces it by four forced edges. The new conclusion here is that there are \textbf{no other exceptions}. The zero-shift case and an all-large-field range were proved previously by other authors; the argument below gives independent proofs for these ranges so the classification can be replayed without depending on their cutoff.
+
+The proof uses character estimates and graph connectivity for all large fields, and an exact finite calculation for the remaining fields. The verified finite witnesses are mostly two or three exponents specifying a complete circle, rather than long cycle lists.
+
+\section{Zero shift (previously known)}
+Fix a primitive generator \(g\) and write \(M=q-1\). When \(a_0=0\), the allowable neighboring index sums are exactly the units modulo \(M\).
+
+If \(q\) is odd, choose the two odd allowable sums \(1,-1\). The reflections \(j\mapsto1-j\) and \(j\mapsto-1-j\) on \(\mathbb Z/M\mathbb Z\) have no fixed points and form a two-regular graph. Their composition is translation by 2 up to sign, which is transitive on each parity class; each reflection exchanges the classes. Therefore their union is a single spanning circle.
+
+If \(q=2^e\), \(e\ge3\), write \(c=1/2\pmod M\). In the order \(x_j=(-1)^j(j+c)\), \(0\le j<M\), every consecutive sum is \(1\) or \(-1\). These exponents are distinct: two different equal-parity values could agree modulo \(M\) only if their indices differ by \(0\bmod M\); opposite-parity agreement would require the positive even number \(j+j'+1\) to be a multiple of the odd number \(M\), but it is strictly less than \(2M\) and cannot equal \(M\). The endpoints are \(c\) and \(-c\). If there is an even integer \(r\) with \(2\le r\le M-3\) and \(\gcd(r(r+1),M)=1\), cut \(x_r-x_{r+1}\) and join the endpoints by the two edges \(x_{M-1}-x_r\) and \(x_0-x_{r+1}\). Their sums are \(r\) and \(-(r+1)\), so this makes one allowable spanning circle.
+
+Such an \(r\) is available except at the one small size handled below. When \(e\) is not a power of two, put \(i=v_2(e)\) and \(r=2^{2^i}\). Then \(2^i\le e/3\) and \(2\le r\le M-3\). Every prime dividing \(r+1\) has multiplicative order of 2 equal to \(2^{i+1}\), which does not divide \(e\); hence \(\gcd(r+1,2^e-1)=1\), and \(r\) itself is coprime to the odd \(M\). When \(e\) is a power of two at least 8, take \(r=22\): the orders of 2 modulo 11 and 23 are respectively 10 and 11, neither dividing \(e\). For \(e=4\), an explicit cycle of exponents modulo 15 is
+
+\[
+1,13,0,7,4,10,12,2,9,14,3,8,5,11,6.
+\]
+
+Every consecutive sum, including the wraparound, is a unit modulo 15. This completes the already known zero-shift range.
+
+\section{Primitive shift graph, uniform degree, and mixing}
+Now suppose \(a_0\ne0\). On the \(M\) vertices \(\mathbb F_q^\times\), join distinct \(x,y\) if \(a_0+xy\) is primitive. This is an undirected graph. In the indices of powers of \(g\) the edge condition depends only on the sum of indices. Put \(f=\varphi(M)\) and \(d=f/M\). For every fixed \(x\ne0\), the products \(xy\), \(y\ne0\), run exactly once through the nonzero field elements. The exact degree is thus at least \(f-2\), allowing one lost product if \(a_0\) is primitive and one lost loop.
+
+List the distinct prime divisors of \(M\) increasingly; let \(k=\omega(M)\) and \(L=2^k\). Choose \(m\) with \(1\le m\le k\) and keep the first \(m\) prime divisibility restrictions on a primitive exponent exactly. Let \(j_0=k-m\) be the number of remaining prime factors and put
+
+\[
+ d_m=\prod_{\ell\text{ kept}}\left(1-\frac1\ell\right),\qquad
+ b=1-\sum_{\ell\text{ remaining}}\frac1\ell .
+\]
+
+Choices with \(b\le0\) are ignored. A signed lower bound for the primitive indicator at \(g^u\) is
+
+\[
+ \rho(g^u)=
+ \mathbf1_{u\text{ divisible by no kept prime}}\,
+ \left(1-\sum_{\ell\text{ remaining}}\mathbf1_{\ell\mid u}\right),
+ \qquad \rho(0)=0.                                                    \tag{1}
+\]
+
+It is at most the actual primitive indicator pointwise.
+
+The principal multiplicative character coefficient of (1) is \(\mu=d_m b\), and the total variation of all character coefficients is \(W=d_m 2^m(j_0-1+2b)\). To check this, the condition \(\ell\mid u\) is \(\ell^{-1}\sum_{\chi^\ell=1}\chi(g^u)\) over characters of the cyclic multiplicative group. Each exact complement has coefficient variation \(2(1-1/\ell)\). The remaining tail has principal coefficient \(b\) and nonprincipal variation \(\sum_{\ell\text{ remaining}}(1-1/\ell)\); their sum is \(j_0-1+2b\). The character orders in the exact and tail factors are coprime, so multiplication creates no additional identifications. All characters take value zero at zero in this calculation. Put
+
+\[
+ f_\rho=M\mu,\qquad v_\rho=MW.
+\]
+
+These are integers because the product of the distinct prime divisors divides \(M\).
+
+As a function on \(\mathbb F_q^\times\), \(u\mapsto\rho(a_0+u)\) has sum \(f_\rho-\rho(a_0)\ge f_\rho-1\). Its transform against any nonprincipal multiplicative character \(\chi(u)\) has absolute value at most \(\mu+(W-\mu)\sqrt q\). In fact the term of the transform from a character \(\psi\) of \(\rho\) is, after \(u=-a_0 t\), a unit-modulus scalar times \(J(\chi,\psi)=\sum_t\chi(t)\psi(1-t)\). For principal \(\psi\) this has absolute value 1, and if \(\psi=\overline\chi\) it also has absolute value 1, by the substitution \(t/(1-t)\). Otherwise its absolute value is \(\sqrt q\) by the Jacobi--Gauss identity, which follows by grouping two Gauss sums by the sum of their variables. The norm of a nonprincipal Gauss sum is \(\sqrt q\), by expanding its squared modulus and using the ratio of the two nonzero variables. These arguments apply to any finite field: use any nontrivial additive character (obtained, for example, from a nonzero linear functional to the prime field).
+
+Fourier inversion on the multiplicative group (equivalently, the cyclic exponent group) and Cauchy--Schwarz therefore give
+
+\[
+ \sum_{x\in A,y\in B}\mathbf1_{\mathrm{prim}}(a_0+xy)
+ \ \ge\ \delta_\rho|A||B|-\lambda_\rho\sqrt{|A||B|},
+ \quad
+ \delta_\rho=\frac{f_\rho-1}{M},\
+ \lambda_\rho=\frac{f_\rho+(v_\rho-f_\rho)\lceil\sqrt q\rceil}{M}        \tag{2}
+\]
+
+for all vertex subsets \(A,B\), where we use \(f_\rho>1\). The formula counts possible diagonal entries; those cause no problem below. Actual counts dominate the signed lower bound because of the pointwise inequality in (1).
+
+\section{An exact Hamiltonicity screen}
+Use one minorant in (2) and define
+
+\[
+ s=\left\lceil\frac{\lambda_\rho}{\delta_\rho}\right\rceil,\qquad
+ t=s+\left\lceil\frac1{\delta_\rho}\right\rceil .
+\]
+
+The graph is Hamiltonian if
+
+\[
+ M>t,\qquad f-2\ge t+\frac{2s^2}{M-t}.                                \tag{3}
+\]
+
+Indeed if \(A\) is independent, the sum in (2) with \(A=B\) can contribute at most \(|A|\) from the diagonal. Hence the independence number \(\alpha\) is at most \(t\). Deleting fewer than \(\alpha\) vertices cannot separate two nonempty parts \(A,B\), \(|A|\le|B|\): by (2), \(|A||B|\le s^2\), so \(|A|\le 2s^2/(M-t)\) since \(|B|\ge(M-t)/2\). A vertex in \(A\) would then have degree at most \(|A|-1+t-1\), contrary to \(f-2\) and (3). Thus the vertex connectivity is at least \(\alpha\).
+
+Here is the short Chvátal--Erdős argument that this implies Hamiltonicity, to make the screen self-contained. A complete graph is immediate; otherwise \(\alpha\ge2\) so there is a cycle. If a longest cycle omits a connected component \(H\) of its complement, its neighbor set \(S\) on the cycle has no consecutive vertices: a path through \(H\) would extend across that edge. Consequently deleting \(S\) separates \(H\) from the nonempty rest of the cycle, and \(|S|\ge\alpha\). The successors of \(S\) in a fixed direction around the cycle are pairwise nonadjacent: an edge joining two successors would make a longer cycle by joining their predecessors through \(H\) and reversing one of the two cycle segments. No successor is adjacent to \(H\). They and any one vertex of \(H\) would form \(\alpha+1\) independent vertices, a contradiction.
+
+\section{The analytic finite cutoff}
+Let \(R=\sqrt q\). For the full minorant \(m=k\) one has \(f_\rho=f\) and \(v_\rho=Lf\). For \(L\ge4\), condition (3) is implied by
+
+\[
+                               R\ge 3L/d.                            \tag{4}
+\]
+
+Here \(R\ge3L\); \(f\ge3LR-d\) and \(1+(L-1)\lceil R\rceil\le(L-1)R+L\le LR\). The factor \(f/(f-1)\) adds at most 1 before rounding, so \(s\le(L-1)R+L+2\). Also \(\lceil M/(f-1)\rceil\le 2/d+1\). It follows that \(t\le LR\), since \(R\ge3L/d\ge L+3+2/d\) for \(L\ge4\) and \(d\le1\). Thus \(M-t\ge R^2/2\), and the right side of (3) is at most \(LR+4L^2\le (7/3)LR\), while \(f-2\ge3LR-3\) is greater.
+
+For \(k\ge9\), (4) always holds. If \(P_k\) is the product of the first \(k\) primes and \(d_k=\varphi(P_k)/P_k\), then \(M\ge P_k\) and \(d\ge d_k\). At \(k=9\) the exact values \(P_9=223092870\), \(\varphi(P_9)=36495360\) satisfy \(P_9>(3\cdot2^9/d_9)^2\). For every further prime \(\ell\ge29\), the squared threshold grows by \(4(\ell/(\ell-1))^2<\ell\), less than the primorial factor.
+
+For \(k\le8\) the following lower radii and rational bounds are sufficient. The variable \(h\) in the table means an upper bound on \(v_\rho/f_\rho\). The bound in the last column follows by putting its row's bound on \(M-t\) below \(2s^2\) and using \(s\le t\).
+
+
+\begin{center}\small
+\begin{tabular}{lllllllll}\toprule
+Case & Lower \(R\) & \(m\) & Lower \(\mu\) & Upper \(h\) & Upper \(t/R\) & Lower \((f-2)/R^2\) & Lower \((M-t)/R^2\) & Upper \(2s^2/(M-t)\)\\
+\midrule
+\(k=1,\ q\ge100000\) & 316 & 1 & .5 & 2 & 4 & .49 & .98 & 33\\
+\(2\le k\le6,\ q\ge100000\) & 316 & 2 & .16 & 33 & 34 & .189 & .89 & 2600\\
+\(k=7\) & 714 & 2 & .14 & \(968/21\) & 48 & .179 & .93 & 5000\\
+\(k=8\) & 3114 & 2 & \(37/300\) & \(2296/37\) & 64 & .170 & .97 & 8500\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For \(m=2\), the first two primes give \(d_m\ge1/3\). The tail reciprocal sum is maximized by the smallest possible tail primes beginning at 5; for the last three rows this gives \(b\ge .48,.42,.37\), respectively. Thus \(h\le4((k-3)/b+2)\) and the bounds on \(\mu=d_m b\) follow. The last two lower radii follow from their primorials. The lower degree column follows from \(f-2=d(R^2-1)-2\) and \(d\ge d_k\) (use \(d_6\) in the second row). To check the rounded \(t\) column, use \(s\le
+(f_\rho/(f_\rho-1))(1+(h-1)(R+1))+1\) and \(\lceil M/(f_\rho-1)\rceil\le M/(f_\rho-1)+1\). Divide by \(R\); the resulting upper bound, with the listed lower bound on \(\mu\), decreases with \(R\), and gives the stated value at the row's lower radius. The absolute lower degree bound in each row exceeds its linear upper \(t\) plus the final constant throughout the range. The attached verifier can check these inequalities using fractions. Thus (3) holds for every \(q\ge100000\) and nonzero \(a_0\).
+
+\section{Compact witnesses and shift reductions}
+Only 233 prime-power field sizes \(8\le q\le100000\) are not certified by (3). The check of (3) is uniform in \(a_0\ne0\); the arithmetic sieve tries all admissible minorants (1) for each \(q\). An independent implementation checks the full finite list by exact rational arithmetic.
+
+Put \(J=\operatorname{rad}(M)\), the product of the distinct prime divisors of \(M\). Multiplying by \(g^{Jt}\) preserves primitive status. Each such factor is a square: if \(q\) is odd then \(J\) is even, and if \(q\) is even every nonzero element is a square. So if \(a'_0=g^{Jt}a_0\), choose \(\beta\) with \(\beta^2=g^{Jt}\) and multiply every vertex in a cycle by \(\beta\). Each edge test for the new shift equals \(g^{Jt}\) times its old value. Thus it suffices to certify the \(J\) nonzero representatives \(a_0=g^u,\ 0\le u<J\), for each unresolved field. Finite fields of the same order are isomorphic and isomorphisms preserve all the tests.
+
+If \(q\) is odd, a \textbf{PAIR} certificate consists of two odd allowed product exponents \(s,t\), with \(\gcd((s-t)/2,M/2)=1\). The edges \(j\mapsto s-j,\ j\mapsto t-j\) are fixed-point-free involutions. Their composition is translation by \(s-t\), transitive on each parity class; the involutions exchange classes. The union is therefore a spanning cycle, as in the zero case.
+
+If \(q\) is even, a \textbf{TRIPLE} certificate consists of allowed product exponents \(s=c-t,c,t'=c+t\), where the step \(t\) is a unit modulo the odd integer \(M\). The two outer reflections \(j\mapsto s-j\) and \(j\mapsto t'-j\) have distinct fixed points \(s/2,t'/2\). After omitting their loops, their union is a spanning path, since their composition is unit translation by \(2t\) and all degrees are 2 except those endpoints. The endpoints sum to \(c\), so the allowed middle edge closes the path. A \textbf{CYCLE} certificate is simply a literal exponent circle, checked edge by edge.
+
+\section{Exact finite replay and the single obstruction}
+For a prime field, the certificate specifies a primitive generator; the verifier checks its powers exhaust all nonzero elements. For an extension field it specifies the \(e\) low coefficients, over \(\mathbb F_p\), of a monic degree-\(e\) polynomial. The class of \(X\) is the generator. The verifier starts at 1 in the quotient ring and checks that its first \(q-1\) powers are distinct nonzero elements and that the next value is 1. This itself proves the ring is a field: every nonzero element is a power of \(X\) and hence a unit. The exact field addition is coefficientwise. Thus all primality, field, and primitive-root checks are integer arithmetic.
+
+The finite screen evaluates 9,695 field sizes. The 233 exceptions have 315,812 nonzero shift representatives. The independent verifier checks 315,500 \textbf{PAIR} records, 298 \textbf{TRIPLE} records, and 13 literal \textbf{CYCLE} records. The only remaining record is \(\mathbb F_{11},a_0=2\), where \texttt{the known \(q=11\) obstruction} proves the forced proper four-cycle. For \(q=11\), \(J=10\), so every actual nonzero shift is checked separately; the nine good ones are \(1,3,4,5,6,7,8,9,10\). The zero shift was handled in section 1. The largest exception to the analytic screen among field sizes is \(q=18,481\); in particular no giant-field obstruction remains hidden by a cutoff.
+
+Source, exact witness file, and replay commands: python exact\_screen.py 100000 > hard\_field\_sizes.tsv python verify\_q11.py python verify\_certificates.py
+
+The bundled exact\_field\_cycles.log has all witnesses. To reproduce their search as well, run: python compact\_cycles.py hard\_field\_sizes.tsv > exact\_field\_cycles.log
+
+The search heuristics are not part of the validation: verify\_certificates.py checks the cutoff constants, independently redoes the exact arithmetic screen, certifies each field, and validates each PAIR, TRIPLE, or CYCLE record. It checks the one negative case by its explicit forced edges, not by trusting the cycle search. Only standard Python modules are needed.
+
+
+\end{document}

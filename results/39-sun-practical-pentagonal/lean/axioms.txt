@@ -1,0 +1,2 @@
+'SunPentagonal.pentagonal_square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunPentagonal.lifts_at_next_scale' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,131 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{230A}{\ensuremath{\lfloor}}
+\DeclareUnicodeCharacter{230B}{\ensuremath{\rfloor}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\newtheorem{theorem}{Theorem}
+\title{Prime counterexamples to a binary-shifted norm conjecture of Sun}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+There are infinitely many primes $P\equiv7\pmod{12}$ not of the form $a^2+3b^2+15\cdot2^e$ with nonnegative integers $a,b,e$. The proof covers the binary shifts by inert primes and uses Linnik's theorem to obtain prime inputs. We give the explicit counterexample $P=16\,513\,710\,168\,167\,993\,383$ and certify it by exact arithmetic.
+\end{abstract}
+\href{https://oeis.org/A301534}{Sun's original conjecture, OEIS A301534}, asks whether every prime \(P>7\) congruent to \(7\pmod{12}\) can be written as \[
+ P=a^2+3b^2+15\cdot2^e,\qquad a,b,e\in\mathbb Z_{\ge0}.
+\] \textbf{It is false. There are infinitely many counterexample primes.} More quantitatively, fix any positive absolute constants \(C,A\) valid in Linnik's least-prime theorem \(P(M,r)\le CM^A\) for reduced residue classes. There are at least \(X^{1/A-o(1)}\) counterexample primes at most \(X\). Only unconditional finite-field identities, the fixed-field Chebotarev theorem, the prime number theorem, CRT, and Linnik's theorem are used. This is an independent complete proof for prime inputs, not an inference from the existence of composite exceptions.
+
+\subsection{An inert prime prevents the residual from being a norm}\label{an-inert-prime-prevents-the-residual-from-being-a-norm}
+
+For a prime \(q>5\) congruent to \(2\bmod3\), \(-3\) is a nonresidue modulo \(q\) by quadratic reciprocity. If \(q\mid a^2+3b^2\), then \(q\mid a,b\) (otherwise divide by \(b^2\), or if \(q\mid b\) solve for \(a\)). Thus \(q^2\mid a^2+3b^2\). To exclude a shift \(s=15\cdot2^e\), it suffices to impose \(P\equiv s\bmod q\) and \(P\not\equiv s\bmod q^2\). This also excludes \(P-s=0\). The resulting residue class is a unit modulo \(q^2\) since \(q\nmid30\); this is essential for Linnik's theorem.
+
+\subsection{Reciprocal multiplicative orders provide enough opportunities}\label{reciprocal-multiplicative-orders-provide-enough-opportunities}
+
+For such \(q\) write \(d_q=\operatorname{ord}_q(2)\), \(I_q=(q-1)/d_q\). Then \[
+ \frac{1}{\log\log z}\sum_{\substack{q\le z,\ q>5\\q\equiv2\pmod3}}\frac{I_q}{q}
+ \ \longrightarrow\ +\infty.
+\] To prove this, fix an odd positive integer \(k\) coprime to \(3\). The splitting field \(K_k=\mathbb Q(\zeta_k,2^{1/k})\) has degree at most \(k\varphi(k)\). Its extension over \(\mathbb Q(\zeta_k)\) has odd degree, since its automorphisms inject into the group of \(k\)-th roots of unity. Every quadratic subfield of \(K_k\) is therefore in \(\mathbb Q(\zeta_k)\), which is unramified at \(3\). Consequently \(E=\mathbb Q(\sqrt{-3})\), ramified at \(3\), intersects \(K_k\) trivially. In the Galois group of the compositum, the pair consisting of identity in \(K_k\) and the nontrivial element in \(E\) is a singleton conjugacy class. By Chebotarev, these primes have counting asymptotic \(\delta_k\operatorname{Li}(z)\), where \(\delta_k=1/(2[K_k:\mathbb Q])\ge1/(2k\varphi(k))\).
+
+Every such prime, omitting at most finitely many exceptions, belongs to \(q\equiv2\bmod3\), has \(k\mid q-1\), and has \(2\) a \(k\)-th power modulo \(q\). The last two statements imply \(k\mid I_q\) in the cyclic group \(\mathbb F_q^\times\). This Kummer criterion is also recorded as equation (9) in \href{https://papparnta.github.io/pappa/papers/math_comp_2015.pdf}{Pappalardi, \emph{Divisibility of reduction in groups of rational numbers}}. For any fixed finite cutoff \(K\) use \(I_q=\sum_{k\mid I_q}\varphi(k)\), retaining just the terms \(k\le K\) with \((k,6)=1\). Summing \(1/q\) over the Chebotarev primes by partial summation shows the liminf of the displayed ratio is at least \(\frac12\sum_{k\le K,\ (k,6)=1}1/k\). This diverges as \(K\to\infty\), proving the claim. No degree-uniform Chebotarev bound is used.
+
+\subsection{Cover all relevant exponents and force the target to be prime}\label{cover-all-relevant-exponents-and-force-the-target-to-be-prime}
+
+For sufficiently large \(X\), let \(z=\log X/(\log\log X)^2\), \(L=\lceil\log_2 X\rceil\). At every \(q\le z\) as above, independently choose a uniform exponent residue \(j\bmod d_q\). Prescribe a uniform lift of \(15\cdot2^j\bmod q\) modulo \(q^2\). A fixed exponent \(0\le e\le L\) is blocked at that prime with probability \(d_q^{-1}(1-1/q)=I_q/q\): the matching exponent class gives the correct residue modulo \(q\), and exactly one of the \(q\) lifts would leave the difference divisible by \(q^2\). The expected number not blocked is at most \[
+ (L+1)\exp\!\left(-\sum_{\substack{q\le z,\ q>5\\q\equiv2\pmod3}} I_q/q\right)
+   =o(z/\log z).
+\] Indeed the sum eventually exceeds \(6\log\log z\) and \(\log z\sim\log\log X\). Choose a realization with no more failures than this expectation. Each remaining exponent gets its own fresh prime \(z<q\le2z\) congruent to \(2\bmod3\), prescribing \(P\equiv 15\cdot2^e+q\bmod q^2\). The supply is asymptotic to \(z/(2\log z)\), by the prime number theorem in this fixed residue class (equivalently \(k=1\) above). Together with \(P\equiv7\bmod12\), CRT gives a single reduced residue class \(r_0\bmod M\), with \[
+ \log M \le \log12+2\sum_{q\le2z,\ q\text{ prime}}\log q = (4+o(1))z.
+\]
+
+To obtain many \textbf{distinct primes} in this class, take a prime \(r\) between \(Y/3\) and \(Y\), where \(Y=(X/C)^{1/A}/M\). Such a prime exists for all sufficiently large \(X\) by Bertrand's postulate (apply it to \(\lceil Y/3\rceil\)); it is larger than \(2z\), hence prime to \(M\). For each nonzero residue \(j\bmod r\), combine \(P\equiv r_0\bmod M\) and \(P\equiv j\bmod r\). The resulting class is reduced. \href{https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/150/1/83078/on-the-least-prime-in-an-arithmetic-progression-and-estimates-for-the-zeros-of-dirichlet-l-functions}{Linnik's theorem as stated in Xylouris, \emph{Acta Arithmetica} 150 (2011), pp.~65--91} supplies a prime \(P\le C(Mr)^A\le X\). Distinct \(j\) give distinct primes. Remove \(P=7\) if it occurs. Each of the remaining primes is congruent to \(7\bmod12\); every \(0\le e\le L\) is blocked, and for \(e>L\) the shift exceeds \(X\). The number obtained is at least \(r-2=X^{1/A-o(1)}\). This proves the full disproof.
+
+For checking a numerical certificate with q=2 allowed, every positive value of \(a^2+3b^2\) also has even 2-adic valuation. Divide both variables by two as long as both are even; once at least one is odd, the norm is odd if their parities differ and is \(4\bmod8\) if both are odd. For odd inert q, repeatedly dividing both variables by q proves the same even-valuation criterion. The verifier accepts any odd valuation of a certified inert blocker.
+
+\subsection{Explicit counterexample: 16,513,710,168,167,993,383}\label{explicit-counterexample-16513710168167993383}
+
+The search also found the exact counterexample prime \textbf{16,513,710,168,167,993,383}, congruent to 7 modulo 48. No claim of minimality is made. The exponent range is exactly 0 through 59, since \(15\cdot2^{59}<P<15\cdot2^{60}\). For each exponent below, the indicated prime is 2 modulo 3 and has odd valuation in \(P-15\cdot2^e\). For exponent zero the valuation of 2 is three; positivity of the residual is automatic for all 60 cases.
+
+\begin{longtable}[]{@{}rl@{}}
+\toprule\noalign{}
+Inert prime & Exponents it certifies \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & 0 \\
+11 & 4, 14, 24, 34, 44, 54 \\
+17 & 3, 11, 19, 35, 43, 51, 59 \\
+23 & 1, 12, 23, 45, 56 \\
+29 & 2, 30, 58 \\
+41 & 8, 28, 48 \\
+47 & 6, 29, 52 \\
+53 & 22 \\
+59 & 9 \\
+71 & 31 \\
+83 & 49 \\
+89 & 5, 16, 27, 38 \\
+101 & 15 \\
+131 & 32 \\
+173 & 40 \\
+251 & 39 \\
+257 & 25, 41, 57 \\
+383 & 10 \\
+593 & 26 \\
+2027 & 47 \\
+2339 & 33 \\
+9221 & 21 \\
+14741 & 42 \\
+19727 & 36 \\
+31769 & 37 \\
+51503 & 55 \\
+199751 & 18 \\
+283193 & 53 \\
+552833 & 46 \\
+587849 & 7 \\
+78239177 & 20 \\
+252381431 & 17 \\
+2566158887 & 50 \\
+2966871143 & 13 \\
+\end{longtable}
+
+The proof of primality uses the complete factorization of \(P-1\) and the Lucas witness base 3: that base raised to \(P-1\) is 1 modulo \(P\), and the gcd of \(g^{(P-1)/q}-1\) with \(P\) is 1 for every prime factor \(q\) of \(P-1\). Thus the order is \(P-1\), forcing \(\varphi(P)=P-1\) and primality. All factors are trial-division certified by the replay. The accompanying exact integer verifier checks primality and every shift using only the Python standard library. See \href{../supplement/WITNESS.json}{certificate data} and \href{../supplement/REPLAY.txt}{expected replay output}.
+
+\subsubsection{Compact two-integer check}\label{compact-two-integer-check}
+
+The same 59 odd residuals can be checked from just \(P\) and the following squarefree product of inert primes:
+
+\begin{quote}
+155186392775897906292399937289107310560510054855173774086083356048301826090216861645637148889008898997566870185517651
+\end{quote}
+
+Its prime factors are 11, 17, 23, 29, 41, 47, 53, 71, 89, 101, 131, 173, 251, 257, 383, 593, 2027, 2339, 9221, 14741, 19727, 31769, 51503, 199751, 283193, 552833, 587849, 78239177, 252381431, 2566158887, 2966871143. Put \(R_e=P-15\cdot2^e\). For each \(e=1,\ldots,59\), \[
+ \gcd(Q,R_e)^2 \ne \gcd(Q^2,R_e).
+\] Because \(Q\) is squarefree, inequality means that at least one of these inert primes divides \(R_e\) exactly once. The residual for \(e=0\) is \(8\bmod16\), separately impossible. The \href{../supplement/SECOND-CERTIFICATE.json}{second certificate} verifies each chosen divisor and gives a recursive prime certificate independently of the first verifier.
+
+\subsection{Acknowledgments}\label{acknowledgments}
+
+This work was developed with AI research and writing assistance. The accompanying notes distinguish the scope of the mathematical argument and the separate computational checks.
+
+\end{document}

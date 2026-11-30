@@ -1,0 +1,2 @@
+'MasonPerimeter.induced_adjacency' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'MasonPerimeter.exact_comparison' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]

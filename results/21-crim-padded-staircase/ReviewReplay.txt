@@ -1,0 +1,7 @@
+n=1: option values [0, 1]; mex 2
+n=2: option values [0, 1, 2]; mex 3
+n=3: option values [0, 1, 3]; mex 2
+n=4: option values [0, 1, 2, 4]; mex 3
+n=5: option values [0, 1, 2, 3, 4]; mex 5
+n=6: option values [0, 2, 4, 5]; mex 1
+n=7: option values [0, 1, 2, 4]; mex 3

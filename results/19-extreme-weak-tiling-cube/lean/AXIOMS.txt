@@ -1,0 +1,12 @@
+'UnitCube.covering64' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'UnitCube.oddCycle' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'UnitCube.connectedTree' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'UnitCube.everyHalfGridCell' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'UnitCube.nonperiodicRealRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCube.gridExampleIsWeakComplement' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'UnitCube.gridExampleIsFractional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UnitCube.gridExampleIsExtreme' depends on axioms: [propext, Classical.choice, Quot.sound]

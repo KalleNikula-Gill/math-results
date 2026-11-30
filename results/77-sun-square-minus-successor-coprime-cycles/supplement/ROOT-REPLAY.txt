@@ -1,0 +1,3 @@
+10000000 [45281, 192] 0 []
+158 explicit paths verified; n=1 direct.
+n=4 impossible: all three interior candidates fail as final predecessor.

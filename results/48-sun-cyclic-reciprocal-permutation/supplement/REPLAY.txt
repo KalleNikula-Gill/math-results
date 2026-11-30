@@ -1,0 +1,1 @@
+Checked all 127 primes 3<p<729, largest 727.

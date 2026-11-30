@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2223}{\ensuremath{\mid}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\square}}
+\title{A sharp bound for prime-preserving rotate-and-add}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A decimal prime cannot remain prime after five successive rotate-and-add operations. We derive the obstruction from the doubling rule for the middle digit and exhibit a certified chain of four prime outputs. We also give bounds in other radices.
+\end{abstract}
+\textbf{Seggelin's second conjecture in
+\href{https://oeis.org/A086004}{OEIS A086004} is true.} If \(n\) is
+prime, at least one of its first five successive rotate-and-add outputs
+is composite. The operation is the exchange of the two outer blocks of
+equal length, retaining the middle digit when the decimal length is odd,
+then adding the resulting integer to the input. A rotated leading zero
+has no effect on the integer being added.
+
+Write \(T(n)=n+\operatorname{rot}(n)\). A one-digit prime is unchanged
+by rotation, so \(T(n)=2n\) is composite. At even decimal length \(2h\),
+put \(B=10^h\) and write \(n=AB+C\) in its two \(h\)-digit blocks. Then
+\[
+T(n)=(A+C)(B+1).
+\] Here \(A>0\) and \(C\ge0\). The only possible case \(A+C=1\) is
+\(A=1,C=0\), when \(n=B\) is composite. Thus any even-length prime has
+composite first output.
+
+At odd length \(2h+1\), \(h\ge1\), write the two outer blocks as \(A,C\)
+and the middle digit as \(m\): \[
+n=10BA+mB+C,\qquad B=10^h,\qquad t=A+C.
+\] The output is exactly \[
+T(n)=(10t+2m)B+t.
+\] If \(T(n)\) still has \(2h+1\) digits, necessarily \(t<B\), since
+otherwise this expression is at least \(10B^2\). Its outer blocks and
+middle digit are then \[
+A'=t+\left\lfloor\frac{2m}{10}\right\rfloor,\quad
+C'=t,\quad m'=2m\bmod 10.
+\] In particular, the parity of the \emph{next} output is the parity of
+the sum of these new outer blocks, by the displayed formula for \(T\)
+and the fact that \(B\) is even. The sum is \[
+A'+C'=2t+\left\lfloor\frac{2m}{10}\right\rfloor.
+\] If that next output is prime, it is greater than \(2\), so its parity
+forces \(m\ge5\).
+
+Now suppose the starting prime \(n_0\) and all five outputs
+\(n_i=T(n_{i-1})\), \(1\le i\le5\), are prime. None of
+\(n_0,\ldots,n_4\) can have even length, by the even-length rule. Digit
+length cannot decrease, since \(T(n)\ge n\), and an output increases the
+length by at most one, since a rotation of a \(d\)-digit number is less
+than \(10^d\). It follows that \(n_0,\ldots,n_4\) all have the same odd
+length \(2h+1\), \(h\ge1\). (No assumption is needed on the parity of
+the length of \(n_5\).)
+
+Let \(m_i\) be the middle digit of \(n_i\) for \(0\le i\le4\). Applying
+the parity observation to \(n_i,n_{i+1},n_{i+2}\) for \(i=0,1,2,3\)
+forces \(m_0,m_1,m_2,m_3\ge5\), with \(m_{i+1}=2m_i\bmod10\). But a run
+of four such digits is impossible. From \(5,6,7\) the next digit is
+respectively \(0,2,4\); from \(8\) the path is \(8,6,2\); from \(9\) it
+is \(9,8,6,2\). This contradiction proves the conjecture.
+
+\subsection{Four-step constraints and exact
+replay}\label{four-step-constraints-and-exact-replay}
+
+A four-output prime chain must begin with middle digit \(9\), because it
+still requires three consecutive middle digits at least \(5\). Its first
+four input middle digits must be \(9,8,6,2\). If \(B=10^h\), \(t=A+C\),
+and \(D=10B+1\), the four outputs are consequently \[
+Dt+18B,\quad D(2t+1)+16B,\quad
+D(4t+3)+12B,\quad D(8t+7)+4B.
+\] Equivalently the successive outputs satisfy \(P_{j+1}=2P_j-(10B-1)\).
+All four are at least \(100\), so none may be divisible by \(2\) or
+\(5\). Reducing the displayed forms modulo \(5\) excludes
+\(t=0,2,3,1\pmod 5\), respectively, leaving \(t\equiv4\pmod5\); parity
+requires \(t\equiv9\pmod{10}\). The four-output chain need not retain
+its digit length at its last output.
+
+If the fourth output has the same odd width, its two outer blocks
+coincide: the incoming middle digit is \(2\), so its carry
+\(\lfloor4/10\rfloor\) is zero. In this case the fifth output is exactly
+double the fourth. Four outputs are possible, as previously recorded by
+Chai Wah Wu in OEIS A261458. The ancillary primality certificates give a
+chain of 101-digit primes.
+
+\subsection{Extension to other
+radices}\label{extension-to-other-radices}
+
+In an odd radix \(b\ge3\), the parity of a number is the parity of the
+sum of its digits, so rotation preserves parity. The sum of a prime and
+its rotation is therefore even and greater than \(2\). There are no
+prime-preserving steps.
+
+In every even radix \(b\ge2\), at most \(1+\lfloor\log_2 b\rfloor\)
+successive outputs can be prime. The even-width formula is again
+\((A+C)(B+1)\), now for \(B=b^h\). Its only prime-input exception is
+\(n=2\) in radix \(2\), giving \(2\to3\to6\) and at most one prime
+output. An unchanged odd width gives the same argument as above with
+middle-digit rule \(m'=2m\bmod b\). Two successive prime outputs force
+\(m\ge b/2\). During a run of such middle digits, the positive defects
+\(b-m\) double at each update. Thus \(r\) such digits require
+\(2^{r-1}\le b/2\), equivalently \(2^r\le b\). A chain of \(L\) prime
+outputs needs \(L-1\) high middle digits, so
+\(L\le1+\lfloor\log_2 b\rfloor\), as claimed.
+
+The accompanying exact certificates give starting primes of 41 and 101
+digits, each producing four additional primes and then an even
+composite.
+
+\end{document}

@@ -1,0 +1,3 @@
+'Pisot.minorIdentity' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Pisot.inductionData' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Pisot.firstThousandUpdates' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]

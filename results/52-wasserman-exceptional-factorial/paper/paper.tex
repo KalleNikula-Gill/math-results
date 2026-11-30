@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\title{Wasserman's exceptional factorial conjecture}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among factorials, only $4!$ is an exceptional divisor count: for every other $n$, the prime-factor assignment minimizes the positive integer with exactly $n!$ divisors. We use a local exchange, explicit bounds on the prime-counting function, and finite verification below the analytic cutoff.
+\end{abstract}
+\textbf{Theorem.} Let \(Q_1\ge\cdots\ge Q_R\) be the prime factors of \(n!\), counted with multiplicity, and let \(P_j\) be the \(j\)-th prime. Then \[
+ G(n!)=\prod_{i=1}^{R}P_i^{Q_i-1}
+\] is the least positive integer with exactly \(n!\) divisors for every \(n\ne4\). For \(n=4\) the least integer is \(360\), whereas this construction gives \(420\). This proves the conjecture stated in \href{https://oeis.org/A061300}{OEIS A061300}.
+
+\section{A necessary condition for merging factors}\label{a-necessary-condition-for-merging-factors}
+
+If a smallest integer with \(n!\) divisors uses \(s\) distinct prime bases, those bases must be the first \(s\) primes. Otherwise replacing a used prime by a smaller unused one decreases the integer and preserves the number of divisors. Write the exponents as \(a_i-1\), so the integers \(a_i\ge2\) satisfy \(\prod_i a_i=n!\). They can be and are listed in decreasing order: if a larger prime base carries a strictly larger exponent, swapping the two exponents decreases the integer.
+
+If some \(a_i\) is composite, write \(a_i=uv\), with \(v\) its least prime factor and \(u=a_i/v\ge v\). The partition has \(s<R\). Keeping all other terms, replace \(P_i^{uv-1}\) by \(P_i^{u-1}P_{s+1}^{v-1}\); the divisor count is unchanged, and the ratio of the new integer to the old is \[
+ \left(\frac{P_{s+1}}{P_i^u}\right)^{v-1}.
+\] Minimality therefore implies \[
+ P_i^u\le P_{s+1}\le P_R. \tag{1}
+\] The first equality cannot occur, since \(P_{s+1}\) is prime and \(u\ge2\). In particular \(u\le L:=\lfloor\log_2 P_R\rfloor\) and \(a_i=uv\le L^2\).
+
+If \(A\) is the largest composite in a minimizing partition, every prime factor of \(n!\) greater than \(A\) is necessarily a singleton in the partition and precedes the first occurrence of \(A\). Set \[
+ T_n(A)=\sum_{\substack{q>A\\q\ {\rm prime}}}\nu_q(n!).
+\] Thus (1) also gives \[
+ P_{1+T_n(A)}^{A/\operatorname{lpf}(A)}\le P_R. \tag{2}
+\] If no composite occurs, the exponent-factor partition is precisely the canonical one.
+
+\section{\texorpdfstring{No merges for \(n\ge10000\)}{No merges for n\textbackslash ge10000}}\label{no-merges-for-nge10000}
+
+Use the explicit \href{https://doi.org/10.1215/ijm/1255631807}{Rosser--Schoenfeld estimates, Corollary 1} \(\pi(x)>x/\log x\) for \(x\ge17\), and \(\pi(x)<1.25506\,x/\log x<1.3\,x/\log x\) for \(x>1\). All logarithms in this section are natural. By Legendre's formula for factorial valuations and the harmonic-sum bound, \[
+ R=\sum_{q\le n}\nu_q(n!)
+   \le n\sum_{q\le n}\frac{1}{q-1}
+   \le n(1+\log n).
+\] Put \(X=4n(\log n)^2\). For \(n\ge10000\), \(\log X<2\log n\): on writing \(t=\log n>9\), the difference \(t-2\log t-\log4\) is positive at \(t=9\) and increasing. Consequently \[
+ \pi(X)>\frac X{\log X}>2n\log n>R,\qquad P_R<X.
+\] It follows from \(\log2>2/3\) and (1) that \(A\le L^2<9(\log n)^2<n/10\). The final inequality holds because \(n/(\log n)^2\) is increasing for \(n>e^2\) and is greater than 100 at 10000.
+
+At least \(\pi(n)-\pi(n/10)\) singleton prime factors lie above \(A\). As \(\log(n/10)\) and \(\log(n/3)\) are at least \(\tfrac34\log n\), the two prime estimates give \[
+ \pi(n)-\pi(n/10)>\frac{62}{75}\frac n{\log n}
+ \quad\hbox{and}\quad
+ \pi(n/3)<\frac{26}{45}\frac n{\log n}.
+\] Hence \(T_n(A)>\pi(n/3)\) and \(P_{1+T_n(A)}>n/3\). Since \(u\ge2\), the left side of (2) is greater than \((n/3)^2\), which exceeds \(X\) because \(n/(\log n)^2>100\). This contradicts (2). So no minimizing partition can contain a composite in this range.
+
+\section{\texorpdfstring{The finite bridge for \(53\le n<10000\)}{The finite bridge for 53\textbackslash le n\textless10000}}\label{the-finite-bridge-for-53le-n10000}
+
+Both \(P_{\Omega(n!)}\) and \(T_n(A)\) are nondecreasing in \(n\). Therefore throughout any interval \(a\le n\le b\), use the upper bound \(U=P_{\Omega(b!)}\) in (1) and the lower bound \(T_a(A)\) in (2). The following table shows that the smallest possible left hand side of (2) at those bounds still exceeds \(U\). The minima are taken only over composite \(A\mid b!\) with \(A/\operatorname{lpf}(A)\le\lfloor\log_2 U\rfloor\), which are the only possibilities by (1).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1579}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2105}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Interval \([a,b]\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(\Omega(b!)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(U\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Number of possible \(A\) checked
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Minimum \(P_{1+T_a(A)}^{A/\operatorname{lpf}(A)}\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\([53,127]\) & 308 & 2029 & 16 & 2187 \\
+\([128,381]\) & 1028 & 8191 & 22 & 177147 \\
+\([382,9999]\) & 31977 & 375799 & 40 & 11042329 \\
+\end{longtable}
+}
+
+These entries use only a prime sieve, Legendre's formula, and small exact powers; they can be reproduced with intervals.py. The main verifier also checks (2) independently for each \(n\) in the bridge range rather than relying on the interval table.
+
+\section{The remaining small cases}\label{the-remaining-small-cases}
+
+For \(n\le52\), the program verify.py lists every partition that could be minimizing, using only integer arithmetic. Here is why the branching is complete.
+
+Keep the unassigned prime factors as a multiset. If the next chosen term is a singleton, it must be the largest unused prime: otherwise the latter could not occur later at all in the decreasing list, either alone or as part of a composite. If the next term is a composite, it must be at least as large as the largest unused prime, must use only available prime factors, and must satisfy (1) at its current prime base, with the safe upper bound \(P_R\). The first composite must moreover pass (2). At any stage when the next prime base \(P_i\) has \(P_i^2>P_R\), no remaining composite is possible and the rest of the partition is forced. Both types of choices are explored whenever available, and each terminal product is computed exactly. Thus every minimum is tested, though a few extra partitions may also pass these necessary constraints.
+
+There are 49 small values of \(n\) passing the initial largest-composite test, and altogether 177 terminal partitions to check for them. Every \(n\ne4\) gives the canonical product; \(n=4\) gives the partition \((4,3,2)\), hence the value \(2^3 3^2 5=360\). Its canonical prime-factor partition \((3,2,2,2)\) instead gives \(2^2 3\cdot5\cdot7=420\). When \(n=0\) or 1, the empty partition gives 1, the unique positive integer with one divisor.
+
+The verifier can be replayed with Python 3 and the standard library:
+
+\begin{verbatim}
+python verify.py
+python intervals.py
+\end{verbatim}
+
+Its expected output is in verify.log and intervals.log. The exchange inequality, the explicit large-\(n\) bound, and the finite checks give the asserted minimum.
+
+The independent finite range checker (\texttt{root\_range\_check.py} in the supplement) uses a separate prime and smallest-factor sieve, accumulates the factorial factorization incrementally, and verifies for every n from 53 through 9999 that no maximal composite merge is possible. Its replay (\texttt{ROOT-RANGE-REPLAY.txt} in the supplement) is included.
+
+\end{document}

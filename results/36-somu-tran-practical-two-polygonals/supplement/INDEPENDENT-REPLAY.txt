@@ -1,0 +1,7 @@
+practical through 13530402: 1100725
+s=4 verified n=1..12528149 fallback=283 fallback trials=81328 greatest early sum=2817
+s=5 verified n=1..13363359 fallback=0 fallback trials=0 greatest early sum=651
+s=6 verified n=1..13363359 fallback=0 fallback trials=0 greatest early sum=1557
+s=7 verified n=1..13363359 fallback=0 fallback trials=0 greatest early sum=1763
+s=8 verified n=1..13530401 fallback=0 fallback trials=0 greatest early sum=2949
+s=10 verified n=1..13363359 fallback=0 fallback trials=0 greatest early sum=3337

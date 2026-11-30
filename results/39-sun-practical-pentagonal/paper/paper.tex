@@ -1,0 +1,65 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{230A}{\ensuremath{\lfloor}}
+\DeclareUnicodeCharacter{230B}{\ensuremath{\rfloor}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\newtheorem{theorem}{Theorem}
+\title{A practical number plus a generalized pentagonal number}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every positive integer is a sum of a positive practical number and a generalized pentagonal number. We construct the pentagonal summand by lifting odd square roots modulo powers of two and use two adjacent scales to ensure a positive practical remainder.
+\end{abstract}
+This addresses \href{https://oeis.org/A336431}{Sun's A336431, Conjecture 2}: every positive integer is the sum of a positive practical number and a generalized pentagonal number \(P(x)=x(3x-1)/2\), where \(x\) is any integer. It does not address the separately stated heptagonal Conjecture 1.
+
+For an odd positive integer \(y\) not divisible by 3, one of \(y,-y\) is \(-1\) modulo 6, so \((y^2-1)/24=P(x)\) for some integer \(x\). Fix a positive integer \(n\) and put \(A=24n+1\). For any power of two \(m\), if such a \(y\) satisfies \(y^2\equiv A\pmod{8m}\), then \(P(x)\equiv n\pmod m\): the squares are also congruent modulo 3 and \(\gcd(3,8m)=1\). It will suffice to find one with \[
+0<A-y^2\le48m^2 .
+\] Indeed the difference \(n-P(x)\) is then \(mt\) with \(1\le t\le2m\). Powers of two are practical and \(\sigma(m)+1=2m\), so \(mt\) is practical by the Stewart--Sierpiński closure lemma: multiplying a practical integer \(m\) by any \(t\le\sigma(m)+1\) preserves practicality. For a source and the usual divisor-sum criterion see \href{https://cs.uwaterloo.ca/journals/JIS/VOL27/Somu/somu5.pdf\#page=3}{Somu and Tran, Lemma 4}.
+
+At modulus \(8m\), \(A\equiv1\pmod8\) has an odd square root: from any odd root modulo \(2^b\) with \(b\ge3\), one of that root and its translate by \(2^{b-1}\) lifts to \(2^{b+1}\), as their squares differ by \(2^b\) modulo \(2^{b+1}\). Taking signs and translations by \(4m\) gives a positive root \(z<2m\). Its companion \(4m-z\) is also a root and at least one of them is not divisible by 3. The same assertions with \(2m\) in place of \(m\) give roots \(z<4m\) and \(8m-z\) at modulus \(16m\).
+
+Pick the power of two \(m\) for which \[
+\frac23m^2\le n<\frac83m^2 .
+\] Such intervals are contiguous as \(m\) doubles, starting below 1.
+
+\begin{itemize}
+\item
+  If \(n\le2m^2\), choose the coprime-to-3 root from \(z,4m-z\) at modulus \(8m\). It is less than \(4m<\sqrt A\) and \(n\le2m^2\), so \(0<A-y^2\le48m^2\).
+\item
+  Suppose \(n>2m^2\) and try modulus \(16m\) first. Its smaller root \(z<4m\) is below \(\sqrt A\). If \(3\nmid z\), use it. Otherwise try the companion \(8m-z\) (which is not divisible by 3). If it is strictly below \(\sqrt A\), use it. In both cases \(n<8m^2\) gives the needed upper bound for the modulus corresponding to \(2m\).
+\item
+  The only remaining case is \(3\mid z\) and \(8m-z\ge\sqrt A\). At the original modulus \(8m\), take the root \(y=4m-z\). It is positive, odd, not divisible by 3, and below \(4m<\sqrt A\). Moreover \(y\ge\sqrt A-4m>0\) and \(\sqrt A\le8m-z<8m\). Thus \[
+  y^2\ge(\sqrt A-4m)^2=A+16m^2-8m\sqrt A>A-48m^2.
+  \] This gives the practical positive remainder at the smaller modulus, including when the rejected companion was exactly \(\sqrt A\).
+\end{itemize}
+
+Therefore every positive integer has the specified representation. The companion standalone program implements the construction and replays fixed cases and very large targets; the proof is independent of computation.
+
+\subsection{Acknowledgments}\label{acknowledgments}
+
+This work was developed with AI research and writing assistance. The accompanying notes distinguish the scope of the mathematical argument and the separate computational checks.
+
+\end{document}

@@ -46,3 +46,7 @@ These AI-assisted working proofs were reviewed mathematically. Lean status is li
 | [Bermond–Thomassen, four directed cycles](results/bermond-thomassen-four-cycles/) | A smallest counterexample at minimum outdegree seven, if one exists, has order 18–87. | [Feedback bounds and incidence calculations Lean checked](results/bermond-thomassen-four-cycles/lean/) |
 | [Hadamard maximal determinant, order 23](results/hadamard-maximal-determinant-23/) | The normalized maximum lies between 662,671,875 and 689,999,999. | [Explicit lower-bound witness Lean checked](results/hadamard-maximal-determinant-23/lean/) |
 | [Lih–Wang permanent inequality](results/lih-wang-order-four/) | Order four for the full stated mixing interval, plus a restricted larger-order family. | [Full order-four inequality Lean checked](results/lih-wang-order-four/lean/) |
+
+## November 2026 collection
+
+[Browse the additional manuscripts and Lean checks](results/november-2026-collection.md). The collection includes 72 results in 71 manuscripts. Each result page records exactly what was checked and what remains outside Lean.

@@ -1,0 +1,49 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\DeclareUnicodeCharacter{010D}{\v{c}}
+\DeclareUnicodeCharacter{00E1}{\'{a}}
+\DeclareUnicodeCharacter{0151}{\H{o}}
+\title{First occurrences in the Quet--Brockhaus greedy sequence}
+\author{Kalle Nikula-Gill}
+\date{}
+\hypersetup{pdfauthor={Kalle Nikula-Gill}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The first index at which the excess in the Quet--Brockhaus greedy sequence reaches \(k\ge2\) is \(3\cdot2^k-k-1\). A substitution on plateau lengths gives the formula and explains the indexing shift in the original conjecture.
+\end{abstract}
+Let \(b(1)=1\). For \(n\ge2\), take \(j_n\) to be the least integer at least \(n\) not among the earlier \(b\)'s, and put \(b(n)=n+j_n\) as in \href{https://oeis.org/A123249}{A123249}. Define \(d(n)=b(n)-2n=j_n-n\) for \(n\ge2\). The special displayed value of \(d(1)\) does not affect levels \(k\ge2\).
+
+\textbf{The first \(n\) with \(d(n)=k\), for each \(k\ge2\), is \(3\cdot2^k-k-1\).} In the one-based indexing of \href{https://oeis.org/A123720}{A123720} this is \(A123720(k+1)\), not \(A123720(k)\). The data in the \href{https://oeis.org/A123721}{original conjecture} already agree with the shifted indexing: first index 9 for level 2, 20 for level 3, and 43 for level 4. The genuine question is to prove the pattern uniformly.
+
+\section{A substitution on plateau lengths}
+
+The numbers \(j_n\) are nondecreasing: at each step the threshold increases and one occupied number is added. If \(j_n>n\), then \(j_n\ge n+1\), and \(b(n)=n+j_n>j_n\), so it is still the least available value at the next step. Thus every plateau of \(j_n\) at a value \(a_s\) ends exactly at index \(n=a_s\), and its indices run from \(a_{s-1}+1\) through \(a_s\) (put \(a_0=1\)). Every \(a_s\) is a permanent omission from \((b(n))\) because the sequence of \(j_n\)'s is nondecreasing and future \(b(n)>j_n\). Conversely, every permanent omission \(x\ge2\) is a plateau value: take the first \(n\ge2\) with \(j_n\ge x\). If \(n>2\), then \(n\le x\) since \(n-1\le j_{n-1}<x\); if \(n=2\), also \(n\le x\). Since \(x\) is available, \(j_n=x\).
+
+Let \(L_s=a_s-a_{s-1}\). The occupied values \(b(n)\) on plateau \(s\) form exactly the block
+\[
+[a_{s-1}+a_s+1,\,2a_s].
+\]
+Its length is \(L_s\). The open space between the end of occupied block \(s-1\) and the beginning of occupied block \(s\) has the same length \(L_s\). The first occupied block is \(\{4\}\), since \(a_1=2\). The preceding available numbers \(\ge2\) are 2,3, giving consecutive gaps 1 and then 2 (from 3 across block \(\{4\}\) to 5). For each subsequent available block of length \(L_s\), the consecutive gaps contributed by its numbers are \(L_s-1\) gaps of 1, followed by a gap \(L_s+1\) across the following occupied block. This proves the substitution identity
+\[
+T=(1,2)\,f(T),\qquad T=(L_2,L_3,\ldots),\qquad
+f(a)=(\underbrace{1,\ldots,1}_{a-1},\,a+1),
+\]
+where \(f\) is extended by concatenation. If \(B=(1,2)\), this forces \(T=B\,f(B)\,f^2(B)\cdots\): repeated substitution gives every finite prefix because every word \(f^i(B)\) is nonempty. The first plateau has length 1, outside \(T\).
+
+\section{First hits}
+
+For all \(r\ge0\), \(f^r(B)\) has its unique greatest letter \(r+2\) at the end. This follows by induction since \(f(a)\) has maximum \(a+1\), exactly once at its end. Also each substitution doubles the sum of letters, so the sum in \(f^r(B)\) is \(3\cdot2^r\).
+
+A plateau of length \(L\) displays \(d(n)=L-1,L-2,\ldots,0\). The first plateau that can display the level \(k\ge2\) is therefore the last letter of \(f^{k-1}(B)\), of length \(k+1\). It displays \(k\) immediately at its first index. Counting the initial index 1, the first plateau of length 1, and all the letters up to the end of that plateau, and subtracting its last \(k\) indices, gives
+\[
+n=2+\sum_{j=0}^{k-1}3\cdot2^j-k=3\cdot2^k-k-1.
+\]
+The formula provides the large exact example \(k=1000\): the first index is \(3\cdot2^{1000}-1001\), a 302-digit integer. See the attached integer-arithmetic replay for the decimal value and a finite check against the greedy definition.
+\end{document}

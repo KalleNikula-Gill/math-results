@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\DeclareUnicodeCharacter{010D}{\v{c}}
+\DeclareUnicodeCharacter{00E1}{\'{a}}
+\DeclareUnicodeCharacter{0151}{\H{o}}
+\title{Prime positions in Sloane's coprime greedy sequence}
+\author{Kalle Nikula-Gill}
+\date{}
+\hypersetup{pdfauthor={Kalle Nikula-Gill}}
+\begin{document}
+\maketitle
+\begin{abstract}
+In Sloane\'s coprime greedy sequence with the successor forbidden, the first multiple of each prime is the prime itself, and every prime \(p\ge5\) occurs before position \(p\). These are conjectures two and three of A093714.
+\end{abstract}
+Let \(a(1)=1\). For each subsequent position take the least unused
+positive integer \(b\) coprime to the preceding value \(a\) and
+different from \(a+1\). This is always possible, using a sufficiently
+large unused prime if necessary.
+
+\textbf{Theorem.} In this sequence:
+
+\begin{enumerate}
+\item For every prime \(p\), the first term divisible by \(p\) exists
+   and is \(p\) itself.
+\item If \(a(n)=p\) is prime and \(p\ge5\), then \(n<p\).
+\end{enumerate}
+
+These prove conjectures 2 and 3 in \href{https://oeis.org/A093714}{OEIS A093714}.
+They do not assert its separate conjecture 1.
+
+\section{The first multiple of each prime}
+
+Fix a prime \(p\). While no multiple of \(p\) has yet appeared,
+\(p\) is unused and coprime to every current value. It is eligible
+except immediately after the value \(p-1\), which occurs at most
+once. If no multiple of \(p\) ever appeared, at all but at most
+one step the greedy rule would then choose a distinct value at
+most \(p\), impossible. Thus the first \(p\)-multiple exists.
+
+If this first multiple were not \(p\), it would be at least
+\(2p\), and it would have to immediately follow \(p-1\): otherwise
+eligible \(p\) would be chosen instead. By Bertrand's postulate
+choose a prime \(q\) with \(p<q<2p\). It cannot have appeared
+earlier: before this unique occurrence of \(p-1\) the unused \(p\)
+was eligible at every earlier choice, and \(p<q\). Now \(q\)
+is eligible after \(p-1\), since it is coprime to the smaller
+positive integer \(p-1\) and is not its successor \(p\).
+The supposed choice of a multiple at least \(2p\) contradicts
+the eligible smaller value \(q\). This proves the first assertion.
+
+In particular the sequence is a permutation of the positive
+integers. If a positive integer \(b\) were never used, then
+after each of the infinitely many primes \(q>b\), the unused
+\(b\) would be eligible, requiring a distinct next term
+at most \(b\), which is impossible.
+
+\section{Parity counts at a prime position}
+
+Suppose \(a(n)=p\ge5\) is prime. By Section 1, there is no
+earlier multiple of \(p\). Hence until \(p\) is chosen,
+it is eligible whenever the previous term is not \(p-1\).
+There can therefore be at most one earlier value greater than
+\(p\), and such a value would occur immediately after \(p-1\).
+It is necessarily odd, since \(p-1\) is even and adjacent terms
+are coprime. Write \(\epsilon\in\{0,1\}\) for the number of
+these exceptional earlier values.
+
+Write \(H_E,H_O\) for the numbers of even and odd positive
+integers less than \(p\) not yet used when \(p\) is chosen.
+There are \((p-1)/2\) of each parity less than \(p\).
+The prefix through \(p\) consequently contains
+\[
+ E=(p-1)/2-H_E,\qquad
+ O=(p-1)/2-H_O+1+\epsilon
+\]
+even and odd terms. Let \(J\) be the number of odd-to-odd
+adjacent pairs in that prefix. The prefix starts and ends
+with an odd term, and has no even-to-even adjacency because
+adjacent terms are coprime. Every even term therefore lies
+strictly inside the prefix and accounts for two mixed-parity
+edges. Consequently
+\[
+ J=(n-1)-2E=O-E-1=\epsilon+H_E-H_O.
+\]
+Counting its terms also gives \(n=p+\epsilon-H_E-H_O\).
+Eliminating \(H_E\) gives the exact relation
+\[
+ n=p+2\epsilon-J-2H_O\le p+2-J.
+\]
+Thus every prime encountered after the third odd-to-odd
+edge has appeared satisfies \(n<p\).
+
+The exact first 18 terms, obtained by applying the greedy rule,
+are
+\[
+ 1,3,2,5,4,7,6,11,8,13,9,14,17,10,19,12,23,15.
+\]
+They already contain three odd-to-odd edges:
+\(1\to3\), \(13\to9\), and \(23\to15\). The earlier primes
+at least 5 appear at the following positions:
+\[
+ (n,p)=(4,5),(6,7),(8,11),(10,13),(13,17),(15,19),(17,23).
+\]
+All have \(n<p\). The short prefix and comparisons can be
+independently replayed with \texttt{verify\_prefix.py}.
+This completes the proof.
+\end{document}

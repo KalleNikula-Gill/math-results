@@ -1,0 +1,271 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2223}{\ensuremath{\mid}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\square}}
+\title{Primitive-root circles on a half interval}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For primes $p>13$, the first $(p-1)/2$ positive integers admit a cyclic ordering with every square-plus-successor value a primitive root modulo $p$. The square-minus-successor conclusion holds for $p>11$. A directed path rotation criterion and a character sieve handle the unbounded range; exact computation checks the remaining primes.
+\end{abstract}
+\textbf{Theorem.} Let \(p=2n+1\) be prime. There is a cyclic permutation
+of \(1,\ldots,n\) in which every successive pair \(x,y\) has \(x^2+y\) a
+primitive root modulo \(p\), whenever \(p>13\). There is a cyclic
+permutation in which every successive pair has \(x^2-y\) a primitive
+root modulo \(p\), whenever \(p>11\).
+
+These are the two primitive-root clauses of Sun's Conjecture 3.7, also
+stated in the comments to \href{https://oeis.org/A229141}{OEIS A229141}.
+The proof is computer-assisted. Both signs follow from one analytic
+criterion; the supplied exact replay settles every prime not covered by
+that criterion.
+
+\subsection{1. Directed path rotation}\label{directed-path-rotation}
+
+We first prove a graph lemma. Loops are permitted in the degree
+hypotheses, but the resulting Hamilton cycle will not use them.
+
+\textbf{Lemma.} Suppose a directed graph has minimum outdegree and
+indegree at least \(4t\), where \(t\ge1\) is an integer. Assume there is
+an arc from \(A\) to \(B\) for every two \(t\)-element vertex sets
+\(A,B\) (overlap is allowed). Then the graph has a Hamilton cycle.
+
+Take a longest directed path \(v_1,\ldots,v_m\). If \(v_m\to v_1\), it
+already closes. Otherwise every out-neighbor of \(v_m\) and in-neighbor
+of \(v_1\) lies on the path, by maximal length. Put \[
+A=\{i:1\le i\le m-2,\ v_m\to v_{i+1}\},\qquad
+B=\{j:2\le j\le m-1,\ v_j\to v_1\}.
+\] Both have at least \(4t-1\) elements; only loops might be lost. Let
+\(a\) be the \(t\)-th smallest index in \(A\). If there are at least
+\(t\) indices \(j\in B\) with \(j>a\), the hypothesis gives an arc
+\(v_i\to v_{j+1}\) for some \(i\in A\), \(i\le a<j\). Close the path in
+the new order \[
+v_1,\ldots,v_i,\quad v_{j+1},\ldots,v_m,\quad v_{i+1},\ldots,v_j,\quad v_1.
+\]
+
+In the other case split at \(v_a\to v_{a+1}\). The suffix
+\(v_{a+1},\ldots,v_m\) has at least \(3t-1\) outgoing arcs from its last
+vertex to its interior (the indices \(i\in A\) with \(i>a\)). The prefix
+\(v_1,\ldots,v_a\) has at least \(3t-1\) incoming arcs to its first
+vertex from its interior (the indices \(j\in B\) with \(j<a\)).
+
+For any path \(w_1,\ldots,w_s\) with \(h\ge3t-1\) outgoing arcs from
+\(w_s\) to the interior, one can reach at least \(t\) distinct endpoints
+by reordering the path while keeping \(w_1\) fixed. To see this,
+consider the \(h\) indices \(i\) for which \(w_s\to w_{i+1}\), with
+\(1\le i\le s-2\). Take the \(t\) earliest indices, and use their
+vertices \(w_i\) as a source set. Of the \(h-t\) remaining indices
+\(j\), at most \(t-1\) have no arc from that set to \(w_{j+1}\), by the
+hypothesis. For each other \(j\) there is a suitable \(i<j\), and \[
+w_1,\ldots,w_i,\quad w_{j+1},\ldots,w_s,\quad w_{i+1},\ldots,w_j
+\] is a path with endpoint \(w_j\). This proves the claim since
+\(h-2t+1\ge t\).
+
+Apply the claim to the suffix, and to the reversed prefix in the graph
+with arrows reversed. We obtain \(t\) possible new ends and \(t\)
+possible new starts. The two reorderings use disjoint vertices and
+preserve the original bridge \(v_a\to v_{a+1}\), so they can be chosen
+independently. The graph hypothesis supplies an end-to-start arc,
+closing the path. Finally a cycle on these \(m\) vertices must span. If
+its complement has size at least \(t\), there is an arc from the cycle
+to that complement, since \(m\ge4t\). If the complement is nonempty but
+smaller, the minimum indegree of an outside vertex also supplies such an
+arc. Breaking the cycle at the tail of this arc would give a longer
+path. This proves the lemma.
+
+\subsection{2. A lower sieve for primitive
+roots}\label{a-lower-sieve-for-primitive-roots}
+
+Let \(F\) be the set of distinct prime factors of \(p-1\), and let \(V\)
+be any nonempty prefix of \(F\) in increasing order. Put
+\(U=F\setminus V\), \(j=|V|\), \(u_0=|U|\), and define \[
+a=\prod_{\ell\in V}(1-1/\ell),\qquad h=\sum_{\ell\in U}1/\ell,\qquad
+\beta=a(1-h)>0.
+\] Use only prefixes with \(h<1\). For each \(\ell\in F\), let
+\(H_\ell\) be the subgroup of \(\ell\)-th powers in
+\(\mathbb F_p^\times\). Let \(G\) be the indicator of the nonzero
+elements belonging to none of the \(H_\ell\) with \(\ell\in V\). Define
+the signed lower weight \[
+L(x)=G(x)\left(1-\sum_{\ell\in U}\mathbf 1_{H_\ell}(x)\right).
+\] It is at most the primitive-root indicator at every \(x\): an element
+is primitive precisely when it is nonzero and belongs to no \(H_\ell\)
+for \(\ell\in F\).
+
+Extend every multiplicative character by zero at 0, including the
+principal character. The elementary identity for subgroup indicators is
+\[
+\mathbf 1_{H_\ell}(x)=\frac{1}{\ell}\sum_{\chi^\ell=1}\chi(x).
+\] Thus the multiplicative-character expansion of \(G\) has principal
+coefficient \(a\) and coefficient absolute sum \(a2^j\). Indeed the
+factor for \(\ell\) has coefficients \((1-1/\ell)\) at the principal
+character and \(-1/\ell\) at each of the other \(\ell-1\) characters of
+order dividing \(\ell\). Distinct prime factors give independent
+character coordinates.
+
+In the expansion of \(L\), the coefficients supported only on the \(V\)
+coordinates are multiplied by \(1-h\). For each \(\ell\in U\), the terms
+nontrivial on coordinate \(\ell\) are disjoint from those of all other
+tail coordinates and have absolute sum \(a2^j(1-1/\ell)\). Therefore the
+principal coefficient of \(L\) is \(\beta\), and its nonprincipal
+coefficient absolute sum is \[
+C=a2^j(1+u_0-2h)-\beta,\qquad z=C/\beta .
+\]
+
+\subsection{3. Mixing and degrees for both
+signs}\label{mixing-and-degrees-for-both-signs}
+
+Write \(I=\{1,\ldots,n\}\) and fix \(\varepsilon\in\{1,-1\}\). Put an
+arc \(x\to y\) if \(x^2+\varepsilon y\) is primitive. The source map
+\(x\mapsto x^2\) is injective on \(I\), and the target map
+\(y\mapsto\varepsilon y\) is also injective.
+
+For a nonzero additive frequency the Fourier coefficient of \(L\) has
+magnitude at most \(\beta+C\sqrt p\), by the Gauss sum bound \(\sqrt p\)
+for each nonprincipal character and magnitude 1 for the principal
+character. For the nonprincipal bound, squaring the Gauss sum and
+writing the ratio of its two nonzero arguments as \(u\) gives an inner
+exponential sum over nonzero arguments equal to \(p-1\) for \(u=1\) and
+\(-1\) otherwise, and the character sums to zero. The average of \(L\)
+is \(\delta=\beta(p-1)/p\). Additive Fourier inversion and
+Cauchy--Schwarz, applied to the two injective images of any sets
+\(X,Y\subset I\), therefore give \[
+e(X,Y)\ge \delta |X||Y|-(\beta+C\sqrt p)\sqrt{|X||Y|}.
+\] Here the left counts actual arcs, since \(L\) is a pointwise lower
+bound. It follows that the no-empty-pair hypothesis of the graph lemma
+holds when \[
+t>\frac{p(1+z\sqrt p)}{p-1}.
+\]
+
+For degrees, let \(D(p)\) be any upper bound for the absolute additive
+Fourier sum of the half interval, divided by \(p\) and with its zero
+frequency omitted. Completion of any translate of the interval against a
+nonprincipal multiplicative character bounds its sum by \(D(p)\sqrt p\).
+One may use \[
+D_0(p)=\frac{3+\log p}{2\sqrt2},\qquad
+D_1(p)=\frac{15}{14}+\frac{\operatorname{bits}(p)}4
+\] as upper bounds, where \(\operatorname{bits}(p)\) is the binary
+length. To see the first, pair frequencies \(r\) and \(p-r\) for
+\(1\le r\le(p-1)/2\). The absolute Fourier coefficient of the interval
+is \(1/(2\sin(\pi r/(2p)))\) for odd \(r\), and
+\(1/(2\cos(\pi r/(2p)))\) for even \(r\). Concavity of the sine on
+\([0,\pi/4]\) bounds the odd coefficient by \(p/(2\sqrt2\,r)\), while
+the even coefficient is at most \(1/\sqrt2\). Summing the odd reciprocal
+terms by the integral bound \(1+(\log p)/2\) gives \(D_0(p)\). The
+second bound follows from \(\log 2<7/10\) and \(1/(2\sqrt2)<5/14\).
+
+The principal character term of any row contributes at least
+\(\beta(n-1)\); at most one entry can be zero. Completion with
+\(D_0(p)\) or \(D_1(p)\) then gives a uniform lower outdegree bound
+\(\beta(n-1)-C D(p)\sqrt p\). For indegrees, the squares of \(I\) run
+over all nonzero quadratic residues. With \(\eta\) the quadratic
+character and \(w=\varepsilon y\ne0\), each nonprincipal \(\chi\)
+satisfies \[
+\sum_{a\text{ a nonzero square}}\chi(a+w)=
+\frac12\left(-\chi(w)+\sum_{a\in\mathbb F_p}\eta(a)\chi(a+w)\right).
+\] The latter sum is, up to a scalar of modulus 1, a Jacobi sum, of
+modulus at most \(\sqrt p\). Indeed, if \(\eta\chi\) is nonprincipal the
+product of the two Gauss sums equals the Jacobi sum times the Gauss sum
+for \(\eta\chi\), by collecting terms with equal sum of their two
+arguments. The magnitudes then give \(\sqrt p\). If \(\eta\chi\) is
+principal, substitute \(a/(1-a)\) in the normalized Jacobi sum: it
+becomes a nonprincipal character sum over all values except \(-1\), of
+modulus 1. Hence the absolute bound is \((1+\sqrt p)/2\), which is no
+larger than \(D_i(p)\sqrt p\) for \(i=0,1\). The same lower bound for
+indegrees follows.
+
+In particular, if an integer \(v\ge\sqrt p\) is used, an exact
+sufficient condition for both signs is \[
+t=\left\lfloor\frac{p(1+zv)}{p-1}\right\rfloor+1,\qquad
+\beta\left(\frac{p-3}{2}-z D_1(p)v\right)\ge4t . \tag{1}
+\] Degrees here include loops, as permitted by the lemma.
+
+\subsection{4. All primes above a fixed
+cutoff}\label{all-primes-above-a-fixed-cutoff}
+
+Put \(x=\sqrt p\). Since \(p\ge5\), using
+\(v=\lceil\sqrt p\rceil\le x+1\) bounds the integer \(t\) in (1) by
+\(z(x+2)+3\). Using \(D_0\) for degrees, a convenient sufficient
+inequality is therefore \[
+\frac12-\frac{3}{2x^2}
+\ \ge\
+z\,\frac{\log x+3/2}{\sqrt2}\left(\frac1x+\frac1{x^2}\right)
++\frac4\beta\left[z\left(\frac1x+\frac2{x^2}\right)+\frac3{x^2}\right].
+\tag{2}
+\] For fixed \(\beta,z>0\), the left side is increasing in \(x\), and
+each term on the right is decreasing for \(x\ge2\). Decreasing \(\beta\)
+or increasing \(z\) only makes the test harder.
+
+For a fixed number \(r=|F|\) and prefix length \(j\), worst-case values
+of \(\beta,z\) are attained at the first \(r\) primes, whenever the
+resulting \(h<1\). This is immediate for \(\beta\) and follows for
+\(z+1=2^j(1+r-j-2h)/(1-h)\) by its nonnegative derivative in \(h\) if
+the tail is nonempty. The empty tail has fixed \(h=0\). For
+\(1\le r\le10\), choose prefix lengths \[
+(1,1,1,1,1,2,2,2,2,2)
+\] in order of \(r\). At \(p_0=\max(2^{25},1+\prod_{i=1}^r q_i)\), where
+\(q_i\) is the \(i\)-th prime, the included script accepts (2) by exact
+rational computations. It uses \(D_1(p_0)\) and
+\(\lfloor\sqrt{p_0}\rfloor+1\) as upper bounds on the logarithmic factor
+and square root in the unnormalized equivalent of (2). Since \(p-1\) is
+divisible by its \(r\) distinct primes, \(p\ge p_0\) whenever
+\(p\ge 2^{25}\). The monotonicity just proved extends the check to the
+whole range.
+
+For \(r=11+s\ge11\), use the full prefix, so \(\beta\ge 1/(r+1)\) (the
+\(i\)-th prime is at least \(i+1\)) and \(z=2^r-1<2^r\). The product of
+the first eleven primes is \(200560490130>400000^2\) and every further
+prime exceeds 16. Thus \(x\ge x_0=400000\cdot 4^s\). At \(x_0\),
+\(\log x_0<13+2s\), and \(1+2/x_0<1001/1000\). The right side of (2) is
+at most \[
+\frac{2048}{400000}\cdot\frac{1001}{1000}\cdot
+2^{-s}(125/2+6s)
++\frac{12(s+12)}{400000^2\,16^s}
+<\frac13 .
+\] Both terms are largest at \(s=0\), as the ratio of consecutive terms
+is at most 1. The left side exceeds \(1/3\). This completes the proof
+for all primes at least \(2^{25}\).
+
+\subsection{5. Exact finite replay}\label{exact-finite-replay}
+
+The C++ replay sieves every prime \(13\le p<2^{25}\), factors \(p-1\),
+and tests (1) with \(v=\lceil\sqrt p\rceil\) for every prefix with
+\(h<1\). It uses only exact integer arithmetic for the inequalities. The
+program covers every prime accepted by (1) and explicitly checks all the
+other primes, testing the plus sign only for \(p>13\). Each required
+cycle is checked from its successor list: following it from 1 visits
+exactly \(n\) distinct vertices and returns to 1, and each edge is
+checked against the exact primitive-root mask.
+
+The mask is constructed using a generator \(g\) of
+\(\mathbb F_p^\times\), certified by the tests \(g^{(p-1)/\ell}\ne1\)
+for every prime \(\ell\mid p-1\). First mark all powers with odd
+exponent. Then for each odd \(\ell\mid p-1\) unmark the powers with odd
+exponent divisible by \(\ell\). The survivors are exactly the primitive
+roots.
+
+For small cases the program finds cycles by exact subset dynamic
+programming. For larger cases it uses a deterministic-seed generator to
+produce witnesses: build a path, close it by the three-segment rewrite
+of Section 1 when needed, and insert the remaining vertices one by one.
+These search choices need not be guaranteed mathematically: the replay
+verifies each produced cycle and fails if it ever cannot produce one.
+Together with the analytic screen and the ten rational checks, the
+successful replay settles both claimed ranges.
+
+The stated lower thresholds are sharp. At \(p=13\) the primitive roots
+are \(2,6,7,11\); in the plus graph the vertices \(2,4,5\) have only
+\(3\) as a possible \textbf{distinct} successor, so there is no Hamilton
+cycle. At \(p=11\) the primitive roots are \(2,6,7,8\); in the minus
+graph vertex 2 has no distinct successor.
+
+\end{document}

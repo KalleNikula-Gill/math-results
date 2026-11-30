@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{An even integer with no odd power in the divisor-sum range}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+An explicit even integer other than a power of two has no odd positive power in the range of the sum-of-divisors function. The proof uses a congruence cover and prime-power factorization.
+\end{abstract}
+This disproves the eventual-power conjecture in \href{https://oeis.org/A180460}{OEIS A180460}. In fact take the prime
+
+\[
+ q=5444724865071564684659,\qquad E=2q=10889449730143129369318.
+\]
+
+Whenever \(\sigma(m)\) has no prime factors outside \(\{2,q\}\), its exponent of \(q\) is even. Thus \(\sigma(m)=E^k\) is impossible for \textbf{every odd positive integer \(k\)}, an unbounded set. Here \(\sigma\) is the sum of positive divisors, and \(E\) is even but not a power of two.
+
+\section{The covering for prime exponents equal to one}
+The arithmetic of \(q\) is
+
+\[
+ q\equiv3\pmod8,\qquad
+ q\equiv-1\pmod{3,5,17,257,65537,641},\qquad
+ q\equiv1\pmod{6700417}.
+\]
+
+In the middle notation each listed modulus is imposed separately. The primes \(3,5,17,257,65537\) are \(2^{2^{s-1}}+1\) for \(s=1,2,3,4,5\); \(641\) and \(6700417\) are prime factors of \(2^{32}+1\). In that order the multiplicative orders of 2 are \(2,4,8,16,32,64,64\).
+
+Take integers \(u\ge1\) and odd \(v\ge1\). If \(32\nmid u\), there is a unique \(1\le s\le5\) with \(u\equiv2^{s-1}\pmod{2^s}\). At the corresponding prime \(\ell=2^{2^{s-1}}+1\),
+
+\[
+ 2^u q^v\equiv(-1)(-1)=1\pmod\ell.
+\]
+
+If \(u\equiv32\bmod64\), use \(\ell=641\) in exactly the same way. If \(u\equiv0\bmod64\), use \(\ell=6700417\), for which both factors are \(1\). Thus \(2^u q^v-1\) is always divisible by a covering prime at most \(6700417\) and is strictly larger than that prime. It cannot be prime. In particular if an odd prime \(p\) satisfies \(\sigma(p)=p+1=2^u q^v\), then \(v\) is even.
+
+\section{All other prime-power contributions}
+The factorization
+
+\[
+ q-1=2\cdot6700417\cdot406297463655737
+\]
+
+has two odd prime factors, both \(1\bmod4\). Also \(q\equiv3\bmod4\) and \(q\equiv2\bmod3\).
+
+Suppose \(\sigma(p^e)\) has no prime factors other than \(2\) and \(q\), for a prime \(p\) and \(e\ge1\). Put \(K=e+1\). If \(p=2\), then \(2^K-1=q^v\), and reduction modulo 4 forces \(v\) odd. Reduction modulo 3 then gives \(q^v\equiv2\bmod3\), whereas \(2^K-1\) is \(0\) or \(1\bmod3\). This case is impossible.
+
+Take \(p\) odd. If \(4\mid K\) then \(p^2+1\) divides \(\sigma(p^e)\). Since \(p^2+1\equiv2\bmod8\) and \(p>1\), it has an odd prime divisor. Every such divisor is \(1\bmod4\), because \(p\) has order 4 modulo it, so it cannot be \(q\). If \(K=2t\) with odd \(t>1\), the two integers
+
+\[
+ \frac{p^t-1}{p-1},\qquad\frac{p^t+1}{p+1}
+\]
+
+are odd and greater than 1. Both divide \(\sigma(p^e)\), since \(\sigma(p^e)\) equals their product times \(p+1\). They are coprime, as their respective numerators have gcd 2. They cannot both be powers of the same odd prime \(q\). Thus the only possible even \(K\) is \(2\), already handled by the covering.
+
+Finally suppose \(K\) is odd. Then \(\sigma(p^e)=q^v\) is odd. For any prime \(\ell\mid K\), the nontrivial divisor
+
+\[
+ S_\ell=1+p+\cdots+p^{\ell-1}
+\]
+
+is a positive power of \(q\). If \(p\equiv1\bmod q\), then \(S_\ell\equiv\ell\bmod q\), so \(\ell=q\). In that case, writing \(p=1+qt\), the binomial theorem gives
+
+\[
+ S_q\equiv q+qt\frac{q(q-1)}2\equiv q\pmod{q^2}.
+\]
+
+It would have to equal \(q\), impossible since the sum has \(q\) terms and exceeds \(q\). Otherwise \(q\mid S_\ell\) gives \(p^\ell\equiv1\bmod q\) with \(p\not\equiv1\bmod q\), so \(p\) has order \(\ell\) modulo \(q\). Therefore \(\ell\mid q-1\). Each such \(\ell\) is \(1\bmod4\), giving \(K\equiv1\bmod4\). Whether \(p\) is \(1\) or \(-1\) modulo 4, the sum of its first \(K\) nonnegative powers is \(1\bmod4\). Therefore \(q^v\equiv1\bmod4\), and \(v\) is even.
+
+For arbitrary \(m\), multiply the prime-power divisor sums. Each factor of a \(\{2,q\}\)-supported divisor sum must itself be \(\{2,q\}\)-supported, so each contributes even exponent of \(q\). Their sum is even, completing the proof.
+
+\section{Exact arithmetic and a giant missing value}
+The proof is elementary and uses only the integer constants above. To certify primality, let \(U=406297463655737\). We have
+
+\[
+ U-1=2^3\cdot43\cdot269\cdot271\cdot16201831.
+\]
+
+All primes in this last factorization and all seven covering primes are verified by ordinary trial division. Use base \(3\) for \(U\) and base \(2\) for \(q\) in the complete-factorization order test: for candidate \(N\), verify \(a^{N-1}\equiv1\bmod N\) and \(\gcd(a^{(N-1)/\ell}-1,N)=1\) for each distinct prime \(\ell\mid N-1\). Then modulo any prime divisor of \(N\), the base has exact order \(N-1\), forcing that divisor to be at least \(N\). Thus \(N\) is prime. Run verify.py to check every certificate, all congruences, and the residue cover with the Python standard library only.
+
+For one numerical illustration, no integer has divisor sum \(E^5\), namely
+
+\[
+ 153119207223319425248428275622703812095873264839553602616029821787194139988469689999466583809321675841856873568.
+\]
+
+The absence of this value is not a lone finite exception; the same proof excludes every odd power.
+
+A more dramatic compressed example is \(E^{45379}\), exactly \textbf{1,000,018 decimal digits}. The exponent \(45379\) is odd, hence it is missing. The replay proves the digit count by exact integer comparison \(10^{1000017}\le E^{45379}<10^{1000018}\), without converting the number to decimal.
+
+
+\end{document}

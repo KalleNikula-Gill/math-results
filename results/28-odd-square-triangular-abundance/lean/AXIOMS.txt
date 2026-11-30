@@ -1,0 +1,6 @@
+'AbundantSquareTriangular.factorCertificate' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'AbundantSquareTriangular.displayedDivisors' depends on axioms: [propext,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'AbundantSquareTriangular.indexIsSquareTriangular' depends on axioms: [propext, Classical.choice, Quot.sound]

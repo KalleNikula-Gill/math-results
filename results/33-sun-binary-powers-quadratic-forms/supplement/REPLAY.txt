@@ -1,0 +1,2 @@
+Passed local residue, inert-prime, CRT and shift tests; 24 exhaustive greedy replay fixtures.
+No numerical full counterexample is claimed by this test.

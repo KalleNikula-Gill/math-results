@@ -1,0 +1,4 @@
+'exactOrderChecks' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'sixtyFourCoverChecks' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'elementaryCongruences' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'giantExampleLength' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]

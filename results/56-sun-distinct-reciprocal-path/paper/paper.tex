@@ -1,0 +1,268 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\DeclareUnicodeCharacter{010D}{\v{c}}
+\DeclareUnicodeCharacter{00E1}{\'{a}}
+\DeclareUnicodeCharacter{0151}{\H{o}}
+\title{Reciprocal paths with distinct adjacent products}
+\author{Kalle Nikula-Gill}
+\date{}
+\hypersetup{pdfauthor={Kalle Nikula-Gill}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every \(n>5\), there is a permutation of \(1,\dots,n\) starting with \(2,1\) for which the open path has distinct adjacent products and sum of their reciprocals equal to one. Three arithmetic extensions of finite seed paths preserve the reciprocal sum. A negative Pell equation rules out simultaneous failure of all three extensions.
+\end{abstract}
+\textbf{Theorem.} For every integer \(n>5\) there is a permutation
+\(f(1),\ldots,f(n)\) of \(1,\ldots,n\), starting \(f(1)=2,f(2)=1\),
+such that the \(n-1\) adjacent products are pairwise distinct and
+\[
+ \sum_{i=1}^{n-1}\frac1{f(i)f(i+1)}=1.
+\]
+The sum is over an open path, with no closing edge. This proves
+the conjecture in \href{https://oeis.org/A356446}{OEIS A356446}.
+
+The unbounded construction uses three finite starting paths and
+arithmetic progressions. Each of the three choices can fail only
+on a particular pronic-number condition, and those three
+conditions cannot hold together. The finite certificates in this
+proof are independently replayable with \texttt{verify\_certificates.py}.
+
+\section{Growing a marked edge}
+
+Mark an edge \((a,b)\) of a starting path, with \(a,b>0\), and
+regard \(a\) as the anchor. For an integer \(B=b+ka\) with \(k\ge0\),
+replace that edge by
+\[
+ (a,B,B-a,\ldots,b+a,b).
+\]
+When \(k=0\) the expression means the old edge \((a,b)\).
+If the original edge is in the opposite orientation, reverse the
+replacement. In either case its reciprocal contribution stays
+unchanged:
+\[
+ \frac1{aB}+\sum_{j=1}^k\frac1{(b+ja)(b+(j-1)a)}
+ =\frac1{aB}+\frac1a\left(\frac1b-\frac1B\right)=\frac1{ab}.
+\]
+
+Use \((a,r,b)\) to describe a marked edge with anchor \(a\),
+frontier \(b\), and \(r=b\bmod a\). In each starting path below,
+the progressions specified by \((a,r)\) partition the positive
+integers, and the starting path contains precisely all members
+of each progression up to its frontier \(b\). For \(n\) at least
+the largest starting label, choose \(B\) to be the largest
+integer at most \(n\) with \(B\equiv r\bmod a\). Then these edge
+replacements add each missing label up to \(n\) exactly once:
+the different progression tails are disjoint. The marked edges
+are distinct; they may share a seed vertex, without causing any
+interaction between their replacements. No marked edge is
+\((2,1)\).
+
+\section{The three starting paths and the permanent products}
+
+Here the label \(D\) identifies the construction used.
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{ll}\toprule
+\(D\) & Starting path\\
+\midrule
+3 & \(2,1,3,21,8,9,5,12,15,11,18,20,7,6,4\)\\
+6 & \(2,1,3,7,15,8,35,18,26,21,6,24,11,9,14,4,12,17,5\)\\
+12 & \(2,1,3,11,5,7,9,10,22,18,13,8,15,6,30,12,24,4\)\\
+\bottomrule\end{tabular}}
+\end{center}
+
+The lists of marked triples \((a,r,b)\) are:
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{ll}\toprule
+\(D\) & Marked triples\\
+\midrule
+3 & \((3,0,21),(6,1,7),(6,4,4),(18,2,20),(18,11,11),(9,5,5),(9,8,8)\)\\
+6 & \((3,1,7),(6,0,24),(6,3,21),(9,2,11),(9,5,14),(18,8,26),(18,17,35)\)\\
+12 & \((3,2,11),(6,3,15),(12,0,24),(12,6,30),(9,1,10),(18,4,22),(18,13,13),(9,7,7)\)\\
+\bottomrule\end{tabular}}
+\end{center}
+
+The same data are in \texttt{seeds.json}. They satisfy the
+starting-path conditions in Section 1, and each starting
+reciprocal sum is exactly one. These checks are finite, using
+the listed paths and the progressions modulo 18 or 36 as
+appropriate.
+
+Call the product of the terminal anchor edge \(aB\) a
+\emph{terminal product}. All other products in an expanded path
+are \emph{permanent}: either a product of an unmarked seed edge,
+or a progression product \(x(x-a)\) with \(x>b\) and
+\(x\equiv r\bmod a\). In each of the three constructions the
+entire infinite list of permanent products is pairwise
+distinct. This has the following finite verification:
+
+\begin{itemize}
+\item The fixed, unmarked products are distinct, and their maxima
+  for \(D=3,6,12\) are respectively \(180,546,220\).
+\item To check an unmarked product \(C\) against a progression
+  product, test \(a^2+4C\) for being the square of \(2x-a\);
+  this gives at most one positive candidate \(x\), which must
+  also lie in the prescribed progression beyond its frontier.
+\item At a fixed step \(a\), the products \(x(x-a)\) are strictly
+  increasing in \(x>a\), and distinct progressions of that step
+  use disjoint \(x\). For steps \(a<c\), a collision
+  \(x(x-a)=y(y-c)\) satisfies
+  \[
+    (Y-X)(Y+X)=c^2-a^2,\qquad X=2x-a>0,\quad Y=2y-c>0 .
+  \]
+  Enumerate the positive factor pairs of this fixed nonzero
+  integer to recover every possible \(x,y\), and reject those
+  that are not beyond the prescribed frontiers in the two
+  residue classes.
+\end{itemize}
+
+The independent verifier performs exactly these finite tests
+for the displayed data and finds no collisions.
+
+\section{Bounding and separating the terminal products}
+
+Now suppose \(n\ge200\). Every anchor is a multiple of 3 in
+\(\{3,6,9,12,18\}\), and \(B\ge n-a+1\), so each terminal
+product satisfies
+\[
+ aB\ge a(n-a+1)\ge3(n-2)>546.
+\]
+The middle inequality follows by subtracting \(3(n-2)\)
+to obtain \((a-3)(n-a-2)\ge0\). Thus no terminal product
+equals an unmarked seed product.
+
+Terminal products themselves are also distinct. At equal
+anchors the terminal labels are in different residue classes
+modulo that anchor. If \(a<a'\), then \(a'-a\ge3\), and
+\[
+ a'(n-a'+1)-an \ge 3n-18\cdot17>0 .
+\]
+Thus the larger anchor gives a strictly larger terminal
+product, regardless of the two terminal residues.
+
+It remains to compare terminals with the progression products.
+Every terminal product is divisible by 3. A progression
+lying outside the multiples of 3 has products prime to 3
+and so is irrelevant. The other progression products are
+divisible by 9, so any terminal product not divisible by 9
+may also be discarded from this comparison.
+
+Write
+\[
+ {\cal P}=\{j(j-1):j\ge1\},\qquad
+ {\cal O}=\{u(u-2):u\ge3,\ u\ {\rm odd}\}.
+\]
+The members of \({\cal P}\) are even, and their residues
+modulo 9 lie in \(\{0,2,3,6\}\); in particular a member not
+divisible by 3 is 2 modulo 9. The members of \({\cal O}\)
+are odd, and a member not divisible by 3 is 8 modulo 9,
+since \(u(u-2)=(u-1)^2-1\) and the squares modulo 9
+are \(0,1,4,7\).
+
+\subsection{Construction \(D=3\)}
+
+The multiples of 3 have step 3, so their progression products,
+after division by 9, belong to \({\cal P}\).
+The 6-anchor terminals are not divisible by 9.
+The 9-anchor terminals, divided by 9, have residues 5 or 8
+modulo 9. The 18-anchor terminals, divided by 9, are
+\(2B\) with \(B\equiv2\bmod9\), hence residue 4. None
+of these can match \({\cal P}\). The remaining terminal
+is \(3B=9\lfloor n/3\rfloor\). Thus a collision is possible
+only when \(\lfloor n/3\rfloor\in{\cal P}\).
+
+\subsection{Construction \(D=6\)}
+
+The multiples of 3 split into classes 0 and 3 modulo 6.
+Their progression products divided by 9 belong to
+\(4{\cal P}\) and \({\cal O}\), respectively.
+The 3-anchor terminal is not divisible by 9.
+The 9-anchor terminals divided by 9 have residues 2 and 5
+modulo 9; the 18-anchor terminals give \(2B\) with
+\(B\equiv8\bmod9\), hence residue 7. But a member of
+\(4{\cal P}\cup{\cal O}\) not divisible by 3 is always
+8 modulo 9. The 6-anchor terminal in the class 3 modulo 6
+gives \(2u\) after division by 9, with \(u\) odd;
+it is neither odd like \({\cal O}\) nor divisible by 8
+like \(4{\cal P}\). Finally the class 0 terminal divided
+by 9 is \(4\lfloor n/6\rfloor\). It can only match
+\(4{\cal P}\), and only if \(\lfloor n/6\rfloor\in{\cal P}\).
+
+\subsection{Construction \(D=12\)}
+
+The multiples of 3 split into class 3 modulo 6 and
+classes 6 and 0 modulo 12. Their progression products
+divided by 9 belong respectively to
+\({\cal O},4{\cal O},16{\cal P}\).
+The 3-anchor terminal is not divisible by 9.
+The 9-anchor terminals give residues 1 and 7 modulo 9
+after division by 9, whereas the nonzero classes modulo 3
+of those three normalized progression families have residues
+8, 5, and 5 modulo 9, respectively.
+The 18-anchor terminals give \(2B\) with \(B\equiv4\bmod9\).
+They are even, so do not belong to \({\cal O}\), and their
+residue 8 modulo 9 excludes \(4{\cal O}\) and \(16{\cal P}\).
+The 6-anchor terminal in class 3 modulo 6 gives \(2u\)
+with \(u\) odd, and the 12-anchor terminal in class 6 modulo
+12 gives \(8u\) with \(u\) odd. Their 2-adic valuations
+are 1 and 3, whereas the three normalized progression
+families have valuations 0, 2, and at least 5.
+The class 0 modulo 12 terminal divided by 9 is
+\(16\lfloor n/12\rfloor\). Only \(16{\cal P}\) can match
+it, and only if \(\lfloor n/12\rfloor\in{\cal P}\).
+
+\section{The three exceptional conditions cannot coincide}
+
+Suppose for \(n\ge200\) that all three integers
+\(\lfloor n/3\rfloor,\lfloor n/6\rfloor,\lfloor n/12\rfloor\)
+were pronic, that is, in \({\cal P}\). Each is then even.
+Because taking the floor after division by 2 takes each
+of these integers to the next, they must be \(4u,2u,u\)
+with \(u>0\). The pronic property implies that \(4u+1\),
+\(8u+1\), \(16u+1\) are squares, say \(x^2,y^2,z^2\) with
+positive roots. Then
+\[
+ y^2-2x^2=-1,\qquad z^2-2y^2=-1.
+\]
+
+Here no common middle root \(y>1\) is possible. To verify this
+elementarily, every positive solution \((X,Y)\) to
+\(Y^2-2X^2=-1\) is obtained from \((1,1)\) by iterating
+\[
+ (X,Y)\longmapsto(3X+2Y,4X+3Y).
+\]
+Indeed \(X=2\) gives no solution; for \(X\ge3\), \(4/3<Y/X<3/2\).
+The inverse \((3X-2Y,3Y-4X)\) is then a positive solution
+with smaller first coordinate, yielding descent to \((1,1)\).
+For all noninitial solutions in the resulting list,
+\[
+ X_j<Y_j<X_{j+1}.
+\]
+The first inequality follows from \(Y_j^2=2X_j^2-1\)
+and \(X_j>1\); the second follows from the displayed recurrence.
+Thus the lists of first and second coordinates have no common
+member greater than 1. This contradicts the two equations
+above, for which \(y>1\).
+
+At least one of the three constructions is therefore free of
+every possible product collision. Its permutation has the
+specified prefix and reciprocal sum one. This proves all \(n\ge200\).
+
+\section{The finite certificate}
+
+For \(n=6,\ldots,199\), \texttt{small\_witnesses.txt}
+contains one explicit path per line, starting with its label \(n\).
+The independent standard-library verifier checks that all
+194 labels occur, that each path is a permutation with
+prefix \(2,1\), that its products are pairwise distinct, and
+that their reciprocals sum to exactly one as rational numbers.
+All cases pass. The finite certificates and the unbounded
+argument prove the conjecture in full.
+\end{document}

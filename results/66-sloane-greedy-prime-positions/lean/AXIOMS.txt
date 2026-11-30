@@ -1,0 +1,6 @@
+'SloaneSequence.exactGreedyPrefix' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'SloaneSequence.oddEdges' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'SloaneSequence.earlyPrimePositions' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'SloaneSequence.parityCount' depends on axioms: [propext, Quot.sound]
+'SloaneSequence.exists_prime_multiple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SloaneSequence.first_multiple_is_prime' depends on axioms: [propext, Classical.choice, Quot.sound]

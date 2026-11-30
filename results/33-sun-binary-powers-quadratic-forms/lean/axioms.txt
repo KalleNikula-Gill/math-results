@@ -1,0 +1,1 @@
+'SunBinaryForms.one_exponent_small' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]

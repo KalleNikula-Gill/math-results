@@ -1,0 +1,2 @@
+Verified prime 16513710168167993383 and all 60 shift obstructions.
+Lucas base 3; P−1 = 2 * 3 * 7 * 17 * 719 * 97571 * 329683187.

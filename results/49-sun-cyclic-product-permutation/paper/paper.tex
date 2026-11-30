@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\title{Cyclic product sums of permutations modulo the square of their length}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every integer $n>5$ there is a permutation ending in $n$ and oriented with its penultimate entry larger than its first, whose cyclic adjacent product sum vanishes modulo $n^2$. Disjoint local switches realize all possible corrections for $n\ge160$.
+\end{abstract}
+\textbf{Theorem.} For every integer \(n>5\) there is a permutation \(f(1),\ldots,f(n)\) of \(1,\ldots,n\) such that \(f(n)=n\), \(f(n-1)>f(1)\), and \[
+ \sum_{i=1}^{n}f(i)f(i+1)\equiv0\pmod{n^2},
+ \qquad f(n+1)=f(1).
+\] This proves the conjecture stated in \href{https://oeis.org/A346391}{OEIS A346391}.
+
+\section{A local switch and a packing observation}\label{a-local-switch-and-a-packing-observation}
+
+A consecutive four-entry path \((a,b,c,d)\) in a cyclic list can be changed to \((a,c,b,d)\). Its endpoints and external edges stay fixed, and the cycle's product sum changes by \[
+ (ac+cb+bd)-(ab+bc+cd)=(a-d)(c-b).
+\] Consequently switches on disjoint paths can be applied independently.
+
+We will also use the following packing: in a block of \(2h+1\) consecutive integers one can choose \(h\) disjoint ordered pairs \((b_i,c_i)\) with \(c_i-b_i=i\) for \(i=1,\ldots,h\). It suffices to use the block \(1,\ldots,2h+1\), because translating all labels preserves differences. Let \(u=\lceil h/2\rceil\), \(v=\lfloor h/2\rfloor\). For odd differences \(2j-1\), \(1\le j\le u\), use \[
+ (b_{2j-1},c_{2j-1})=(u+1-j,u+j).
+\] These use only the first \(2u\) integers, with no repetitions. For even differences \(2j\), \(1\le j\le v\), let \(H=2u+v+1\) and use \[
+ (b_{2j},c_{2j})=(H-j,H+j).
+\] These are disjoint and lie in the next \(2v+1\) integers.
+
+\section{\texorpdfstring{Two families of switches, for \(n\ge160\)}{Two families of switches, for n\textbackslash ge160}}\label{two-families-of-switches-for-nge160}
+
+Set \[
+ r=\lfloor n/8\rfloor,\qquad s=r-1,\qquad A=n-r-1.
+\] We build \(r\) disjoint paths whose changes are \(A,2A,\ldots,rA\), and \(s\) further disjoint paths whose changes are \(1,2,\ldots,s\). All paths avoid the label \(n\).
+
+For the first family, use endpoints \(d_i=i\), \(a_i=A+i\) for \(i=1,\ldots,r\). These use the two end blocks \(1,\ldots,r\) and \(n-r,\ldots,n-1\). Choose its internal pairs \((b_i,c_i)\) with \(c_i-b_i=i\) using the packing in a block of \(2r+1\) consecutive labels starting at \(r+1\).
+
+For the second family, take the next block of \(2s\) consecutive labels for the endpoints, in adjacent pairs \((d_i,a_i)\) so that \(a_i-d_i=1\). Take the next block of \(2s+1\) labels for internal pairs, using the packing for \(h=s\). Both families' blocks other than the first family's endpoints fit in \(r+1,\ldots,n-r-1\): their total length is \(2r+1+2s+(2s+1)\le n-2r-1\), equivalently \(4r+4s+3=8r-1\le n\).
+
+Concatenate all these four-entry paths \((a_i,b_i,c_i,d_i)\) in arbitrary order, append all unused labels except \(n\), put \(n\) last, and close the cycle. Let \(W\) be this baseline cycle's product sum.
+
+\section{The possible changes cover every residue}\label{the-possible-changes-cover-every-residue}
+
+For any \(h\ge1\), the subset sums of \(1,\ldots,h\) are all integers from \(0\) to \(h(h+1)/2\). This follows inductively by adjoining \(h\): the interval of previous sums and its translate by \(h\) overlap or abut. Thus, writing \[
+ R=r(r+1)/2,\qquad T=s(s+1)/2=r(r-1)/2,
+\] the first family can change \(W\) by any \(Aq\) with \(0\le q\le R\), and the second by any \(t\) with \(0\le t\le T\).
+
+Since \(n\ge160\), \(r\ge20\) and \(8r\le n\le8r+7\). Hence \[
+ T\ge 19r/2\ge7r+5\ge A-1.
+\] Also \(A\ge7r-1\ge139r/20\), \(r+1\ge21\), and \(n\le(167/20)r\), so \[
+ AR\ \ge\ \frac{139}{20}\frac{21}{2}r^2
+ \ >\ \left(\frac{167}{20}\right)^2r^2
+ \ \ge\ n^2.
+\] In particular let \(D\in\{0,\ldots,n^2-1\}\) represent \(-W\bmod n^2\), and write \(D=Aq+t\) with \(0\le t<A\). Then \(q\le R\) and \(t\le T\). Applying the corresponding switch subsets changes the cycle sum by exactly \(D\). The new cycle sum is divisible by \(n^2\), and \(n\) has stayed last. If its last neighbor \(f(n-1)\) is smaller than its first neighbor \(f(1)\), reverse the order of the first \(n-1\) entries. This reverses the cyclic orientation while leaving \(n\) last, preserves the product sum, and gives the desired strict inequality.
+
+\section{The finite range}\label{the-finite-range}
+
+One permutation for each \(n=6,7,\ldots,159\) is supplied in small\_witnesses.txt (\texttt{small\_witnesses.txt} in the supplement), with each row beginning with its value of \(n\). The independent standard-library verifier verify\_small.py (\texttt{verify\_small.py} in the supplement) checks the complete range, the permutation, both ordering conditions, and the full integer cyclic product sum directly. All 154 certificates pass. No property of the search procedure is assumed for their verification.
+
+These finite certificates complete the proof for every \(n>5\).
+
+An independent constructor (\texttt{construct.py} in the supplement) implements the packing and greedily selects the integer subset sums. The large examples (\texttt{LARGE-WITNESSES.txt} in the supplement) include permutations at lengths 160 and 2,026 with their exact cyclic product sums.
+
+\end{document}

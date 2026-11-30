@@ -1,0 +1,2 @@
+'allOddExponentsBelow219Check' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'smallTetrahedralSolutionsCheck' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]

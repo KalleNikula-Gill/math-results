@@ -1,0 +1,77 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2223}{\ensuremath{\mid}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\square}}
+\title{Two residue classes of forbidden decimal prime offsets}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give two arithmetic progressions of admissible integers $r$ for which $10^k+r$ is composite for every nonnegative $k$. The proof is a six-class modular covering. One progression contains infinitely many primes and an explicit 191-digit prime.
+\end{abstract}
+For a positive odd integer \(r\) not divisible by 5,
+\href{https://oeis.org/A088276}{Murthy's A088276} considers primes of
+the form \(10^k+r\) whose decimal endings are \(r\). In particular, both
+conjectures assert existence for admissible \(r\not\equiv2\pmod3\), and
+the second asserts infinitely many prime exponents. In fact, the
+following two infinite families admit \textbf{no prime at any exponent}:
+\[
+ r=9351+1111110j,\quad r=46927+1111110j,\qquad j=0,1,2,\ldots.
+\] These are eligible offsets, and their residues modulo 3 are 0 and 1
+respectively. No use is made of the ending restriction: the claim holds
+for all \(k\ge0\).
+
+The following is a table of proper prime divisors of \(10^k+r\). The
+columns are read according to \(k\bmod6\):
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrrrr@{}}
+\toprule\noalign{}
+Offset \(r\) modulo 1111110 & 0 & 1 & 2 & 3 & 4 & 5 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+9351 & 7 & 11 & 13 & 11 & 37 & 11 \\
+46927 & 7 & 11 & 37 & 11 & 13 & 11 \\
+\end{longtable}
+}
+
+Each of 7, 11, 13, and 37 divides 1111110 and satisfies \(10^6\equiv1\)
+modulo that prime. The six entries are checked by direct modular
+reduction at exponents 0 through 5; thereafter the same divisors apply
+by periodicity. All the offsets exceed 37, so the divisors are always
+proper. This proves both disproofs. In the zero-based indexing of
+A088276 the two base examples occur at 3740 and 18770.
+
+A compact \textbf{million-digit} offset with the same certificate is \[
+ r=1111110\cdot10^{999993}+46927 .
+\] No decimal exponent makes \(10^k+r\) prime.
+
+\subsection{Even prime offsets can be
+forbidden}\label{even-prime-offsets-can-be-forbidden}
+
+Let \(Q=2^{607}-1\) and \(r=59915658Q+1\). Then \(r\) is a 191-digit
+prime with residue 46927 modulo 1111110. The included exact verification
+uses Lucas--Lehmer to establish \(Q\) prime and checks \[
+ Q^2>r,\quad 2^{r-1}\equiv1\pmod r,\quad
+ \gcd(2^{59915658}-1,r)=1 .
+\] For each prime divisor \(p\) of \(r\), the order of 2 modulo \(p\)
+divides \(r-1=59915658Q\) and does not divide 59915658. Thus it is a
+multiple of \(Q\), so \(p>Q>\sqrt r\). That excludes a composite \(r\).
+
+Because \(\gcd(46927,1111110)=1\), Dirichlet's theorem additionally
+gives infinitely many prime offsets in this forbidden progression. The
+explicit prime witness is pertinent to the
+\href{https://oeis.org/A114782}{prime-offset companion A114782} as well.
+
+\end{document}

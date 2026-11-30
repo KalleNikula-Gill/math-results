@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{The largest-prime-factor walk and its eventual nearest-prime law}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+At each step of the largest-prime-factor walk, the next term is the greatest prime dividing the partial sum. From each seed the terms eventually follow an exact shifted nearest-prime rule. This proves an infinitude conjecture and disproves the proposed logarithmic error bound.
+\end{abstract}
+\textbf{Problems.} Fix an integer seed \(m\ge2\). Set \(a_m(1)=m\), \(S_t=\sum_{j=1}^t a_m(j)\), and \(a_m(t+1)=P^+(S_t)\), the largest prime factor of \(S_t\). The conjectures in \href{https://oeis.org/A076973}{OEIS A076973} and \href{https://oeis.org/A083370}{A083370} ask whether, for every seed,
+
+\[
+ \text{(i) } a_m(n)=n/2+O(\log n),\qquad
+ \text{(ii) infinitely many primes }p\text{ satisfy }a_m(2p)=p.
+\]
+
+The first claim is false for every seed; the second is true for every seed.
+
+\section{Eventual shifted nearest-prime law}
+For every \(m\), there is an integer \(C=C(m)\) such that for all sufficiently large \(n\), \(a_m(n)\) is the nearest prime to \((n-C)/2\), choosing the smaller prime in the event of a tie. Explicitly, writing \(p_i\) for the increasing primes, eventually
+
+\[
+  a_m(n)=p_i
+  \quad\Longleftrightarrow\quad
+  p_{i-1}+p_i+C<n\le p_i+p_{i+1}+C.
+\]
+
+\textbf{Proof.} If the current sum is \(S_t=qk\) with \(q=P^+(S_t)\), then the next term is \(q\) and the new sum is \(q(k+1)\). Its largest prime factor is \(\max(q,P^+(k+1))\). Consequently the largest prime factor of the sums never decreases. While it equals \(q\), the cofactor grows by one at every step until reaching the first integer \(k'\) with a prime factor greater than \(q\). Such a \(k'\) always exists: for example use a large enough multiple of the next prime after \(q\). Thus infinitely many strict prime switches occur.
+
+At one switch \(q_{j-1}\to q_j\), let \(J_j\) be the time in the sum at which the switch has occurred, so
+
+\[
+ S_{J_j}=q_{j-1}q_j\ell_j
+\]
+
+for a positive integer \(\ell_j\). After the switch the cofactor at prime \(q_j\) starts at \(q_{j-1}\ell_j\). If \(r\) is the next prime after \(q_j\), the cofactor \(r\ell_j\) is strictly larger than the starting cofactor and has a prime divisor larger than \(q_j\). Therefore the following switch occurs at a cofactor \(q_{j+1}\ell_{j+1}\le r\ell_j\); since \(q_{j+1}\ge r\),
+
+\[
+ \ell_{j+1}\le\ell_j.
+\]
+
+Equality forces \(q_{j+1}=r\). Hence the positive integers \(\ell_j\) eventually stabilize at some \(L\), and from that point all switch primes are consecutive.
+
+In fact \(L=1\). Suppose \(L\ge2\) and choose a sufficiently large prime \(u\). Put \(p_i<u/L<p_{i+1}\) with consecutive primes in the stabilized regime; the inequalities are strict because \(u\) is prime and \(L>1\). But \(u>p_i\) is a prime strictly between the entry and exit cofactors \(L p_{i-1}\) and \(L p_{i+1}\) in the \(p_i\)-plateau. This would force an earlier switch, a contradiction.
+
+Thus in the eventual regime, the switch into each \(p_i\) occurs at the sum \(p_{i-1}p_i\). Let \(N_i\) be its time: \(S_{N_i}=p_{i-1}p_i\). The steps from that sum to the next switch all add \(p_i\), so \(a_m(n)=p_i\) precisely when \(N_i<n\le N_{i+1}\) in this regime, and
+
+\[
+ N_{i+1}-N_i=p_{i+1}-p_{i-1}.
+\]
+
+It follows that \(N_i-p_{i-1}-p_i\) is constant, say \(C\). These inequalities are exactly the nearest-prime midpoint rules, including their tie direction. This proves the law.
+
+For \(m=2\), the first switch is at \(S_3=6\), and the residue already equals one. This gives \(C=-2\) and the all-index formula
+
+\[
+ a_2(n)=p_i\ \text{for the least }i\text{ with }
+ n\le p_i+p_{i+1}-2.
+\]
+
+\section{The error is not \(O(\log n)\), for any seed}
+Write \(g_i=p_{i+1}-p_i\). The classical large-prime-gap theorem gives \(\limsup_{i\to\infty}g_i/\log p_i=\infty\). For a primary modern result stronger than this statement, see \href{https://annals.math.princeton.edu/2016/183-3/p03}{James Maynard, \emph{Large gaps between primes}, Annals of Mathematics \textbf{183} (2016), 915--933}, whose introduction credits the divergence to Westzynthius (1931).
+
+At neighboring indices straddling a switch,
+
+\[
+\begin{aligned}
+ a_m(N_{i+1})-\frac{N_{i+1}}{2}&=-\frac{g_i+C}{2},\\
+ a_m(N_{i+1}+1)-\frac{N_{i+1}+1}{2}&=\frac{g_i-C-1}{2}.
+\end{aligned}
+\]
+
+Bertrand's postulate gives \(p_{i+1}<2p_i\), so the logarithms of both indices are asymptotic to \(\log p_i\). Thus for every fixed seed the normalized error \((a_m(n)-n/2)/\log n\) has limsup \(+\infty\) and liminf \(-\infty\). In particular (i) is false for every \(m\).
+
+\section{Infinitely many prime fixed-index hits, for every seed}
+For every sufficiently large prime \(p_i\), the plateau rule gives
+
+\[
+ a_m(2p_i)=p_i
+ \quad\Longleftrightarrow\quad
+ p_i-p_{i-1}>C
+ \quad\text{and}\quad
+ p_{i+1}-p_i\ge -C.
+\]
+
+If \(C\ge0\), the second inequality is automatic, and infinitely many of the preceding prime gaps exceed \(C\). If \(C<0\), the first inequality is automatic, and infinitely many of the following gaps are at least \(-C\). Only ordinary unboundedness of prime gaps is needed here. This proves (ii) for every seed. In particular, for \(m=2\), every odd prime works since its following gap is at least two.
+
+\section{Effective entry and shift}
+The canonical regime is also effectively locatable for any seed. At a switch into \(q\) with residual \(L\ge2\), take the first prime \(u>Lq\). If no residual drop has occurred by the plateau at the largest prime \(p<u/L\), that plateau is reached by consecutive switches and \(u\) forces a drop before its candidate endpoint \(L\operatorname{nextprime}(p)\). If the first drop occurs earlier instead, its exit cofactor is at most \(Lp<u\). Thus the exit cofactor \(q'L'\) at the first lower residual satisfies \(q'L'\le \operatorname{nextprime}(qL)\). In particular it is \(<2qL\) by Bertrand. There are at most \(\ell_1-1\) strict drops, so the first residue-one switch prime is at most
+
+\[
+   2^{\ell_1-1}q_1\ell_1 .
+\]
+
+A sharper bound replaces the powers of two by \(\ell_1-1\) iterations of the next-prime map on \(q_1\ell_1\). The switch that first reaches residue one can still have skipped some primes; the following switch is necessarily consecutive and already has the canonical entry product.
+
+There is also a finite telescoping expression for \(C\). Write \(q_0=P^+(m)\) and \(k_0=m/q_0\). At each switch let \(F_j=J_j-(q_{j-1}+q_j)\ell_j\). Directly from the number of cofactor increments between switches,
+
+\[
+ F_1=1-k_0-q_0\ell_1,\qquad
+ F_{j+1}-F_j=q_j(\ell_j-\ell_{j+1}).
+\]
+
+When the residue reaches one, \(F_j=C\) from then on. Only strict residual drops contribute to this expression.
+
+The prime hit assertion also admits a density-one strengthening: for each fixed \(m\), there are only \(O_m(x/(\log x)^2)\) primes \(p\le x\) which do not satisfy \(a_m(2p)=p\). Indeed, by the criterion above, each sufficiently large exception belongs to a prime pair at one of finitely many positive differences depending on \(C\). For every fixed difference the classical Brun upper-bound sieve gives \(O(x/(\log x)^2)\) such pairs. The prime number theorem therefore makes the relative density of the exceptions zero.
+
+See \textbf{GIANT-FIXTURES.md} for two exact large-index illustrations and a fully traced composite-seed example.
+
+
+\end{document}

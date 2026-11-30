@@ -1,0 +1,12 @@
+'SunFourthPowers.norrie_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunFourthPowers.central_ratio' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'SunFourthPowers.explicit_selector_bound' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'SunFourthPowers.bounded_fourth_powers' depends on axioms: [propext, Classical.choice, Quot.sound]

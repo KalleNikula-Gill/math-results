@@ -1,0 +1,124 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{230A}{\ensuremath{\lfloor}}
+\DeclareUnicodeCharacter{230B}{\ensuremath{\rfloor}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\newtheorem{theorem}{Theorem}
+\title{The eventual heights of ternary cyclotomic polynomials}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the eventual value of the largest height of a ternary cyclotomic polynomial with its first two primes fixed, for every nonzero residue class of the second prime modulo $p$ when $p$ is 13, 17, 19 or 23. All 68 results agree with Table 2 of Gallot, Moree and Wilms. The proof reduces coefficient maximization to a finite arrangement of rational walls and establishes explicit sufficient cutoffs.
+\end{abstract}
+For distinct odd primes \(p<q<r\), let \(A(pqr)\) denote the largest absolute coefficient of \(\Phi_{pqr}\). Set
+\[
+M(p;q)=\max_{r>q,\ r\,\mathrm{prime}} A(pqr).
+\]
+Gallot, Moree and Wilms asked whether their Table~2 gives the eventual value of \(M(p;q)\) on each nonzero residue class of \(q\) modulo \(p\) \cite[Question~53]{gmw}.
+
+\begin{theorem}
+For \(p\in\{13,17,19,23\}\) and every prime \(q\) exceeding the cutoff in its row, \(M(p;q)\) is the entry in that row indexed by \(q\bmod p\). In particular all 68 entries of the conjectured table are correct. For every odd prime \(p\), the same arrangement construction computes \(M(p;q)\) for each residue class once \(q>2p^2(p-1)^2\).
+\end{theorem}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+p
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Sufficient q strictly greater than
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Heights in order q mod p = 1, 2, \ldots, p−1
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+13 & 3,718 & 7, 7, 7, 8, 8, 7, 7, 8, 8, 7, 7, 7 \\
+17 & 8,670 & 9, 9, 9, 10, 10, 9, 10, 9, 9, 10, 9, 10, 10, 9, 9, 9 \\
+19 & 12,274 & 10, 10, 10, 12, 11, 9, 11, 11, 10, 10, 11, 11, 9, 11, 12, 10, 10, 10 \\
+23 & 22,218 & 12, 12, 12, 14, 14, 11, 13, 11, 14, 13, 12, 12, 13, 14, 11, 13, 11, 14, 14, 12, 12, 12 \\
+\end{longtable}
+
+Duda established eventual stabilization and finite computability \cite{duda}, but did not tabulate these entries. The proof here determines the table and supplies explicit sufficient cutoffs. The supplementary files include exact prime examples and a reproducible enumeration.
+
+\subsection{Exact coefficient optimization}\label{exact-coefficient-optimization}
+
+Let \(p<q\) be odd primes. Write \([z]_n\) for the least nonnegative residue and \(\{z\}\) for the fractional part. Put \(N=pq\) and \(h=[q^{-1}]_p\). For normalized binary coordinates \(u/q,v/p\) with \(0\le u<q\) and \(0\le v<p\), the index is \([up+vq]_N\). The coefficients of \(\Phi_{pq}\) are:
+
+\begin{itemize}
+\tightlist
+\item
+  +1 when u/q\textless1−h/p and v\textless h, with normalized index u/q+v/p;
+\item
+  −1 when u/q\textgreater1−h/p and v≥h, with normalized index u/q+v/p−1;
+\item
+  0 otherwise.
+\end{itemize}
+
+Indeed let R be the integer given by Rp+hq=N+1. Then R/q is 1−h/p+1/(pq), so u\textless R iff u/q\textless1−h/p.~Equality with the latter boundary never occurs for prime q\textgreater p.~The two rectangles with corners at R and h give opposing geometric sums; multiplying their difference by (1−X\textsuperscript{p)(1−X}q) gives (1−X)(1−X\^{}N).
+
+In a ternary coefficient at index K, take t={[}r\^{}\{−1\}{]}\_N and U={[}tK{]}\_N. Write a={[}t{]}\_p, w={[}p\^{}\{−1\}t{]}\_q and write the binary coordinates of U as (u₀,v₀). Then Kaplan's coefficient rule, directly from \(\Phi_{pqr}(X)=\Phi_{pq}(X^r)/\Phi_{pq}(X)\), uses these pairs: \[
+u_m=[u_0-mw]_q,\qquad v_{m,\eta}=[v_0-ham-\eta a]_p,
+\qquad 0\le m<p,\quad \eta=0,1.
+\] For a nonzero binary entry at (u\_m,\(v_{m,\eta}\)), its event sign is the binary sign times (−1)\^{}η. It contributes if its integer index is at most \(\lfloor K/r\rfloor\). This follows because the inverse binary series has +1 at residues m and −1 at m+q modulo N. Conversely every choice of a=1,\ldots,p−1, w=1,\ldots,q−1, u₀=0,\ldots,q−1, v₀=0,\ldots,p−1 and integer cutoff T≥0 is realized by choosing t≡a modulo p, t≡pw modulo q, a prime r\textgreater N in its inverse class, then K=Tr+{[}r(U−T){]}\_N. Dirichlet supplies r. If the coefficient is nonzero, K is within degree automatically.
+
+The maximum magnitude for particular parameters except T is the largest absolute running sum of signed events in increasing index, including the zero sum. There are no coincident nonzero events: same m has different v; different m have different u, since w is a unit and \textbar m−m'\textbar\textless p\textless q.
+
+\subsection{Finite partition independent of q}\label{finite-partition-independent-of-q}
+
+Allow x=u₀/q and y=w/q to be real variables in the open unit square, use u\_m/q=\{x−my\}, and keep h,a,v₀ fixed. For a fixed y, partition x at 0, 1, and at the walls \[
+\{my\},\quad \{my+1-h/p\}\qquad(0\le m<p).
+\] Between walls the floors of x−my and the status of each u above/below 1−h/p are fixed. Nonzero-event signs and the difference of any two active indices do not depend on x within a cell: each index is x−my plus its fixed wrap correction, a multiple of 1/p, and optionally minus 1. Thus an event order can change only at y=j/(pd) with 1≤d≤p−1 and 0≤j≤pd (for events with equal m, the distinct v force no tie). The x-walls collide at the same rational critical y values. An active event cannot cross the origin inside an x-interval: a positive entry can reach 0 only at u/q=0,v=0, and a negative entry can reach 0 only at u/q=1−h/p,v=h. Those are walls.
+
+Every prime-q parameter y=w/q is strictly between consecutive critical y values: an interior equality would make q divide pd, impossible. If x is a wrap wall, treating it as a right-hand limit gives the same active signs and order; an active event at 0 stays first, and the simultaneous sign wall cannot occur. Hence every actual event ordering is represented by a sample.
+
+For two consecutive critical y values j/(pd),j'/(pd'), sample their midpoint, with denominator D=2 lcm(pd,pd')≤2p(p−1)². The two bounding values are at least 1/(p(p−1)²) apart, because their difference is a nonzero multiple of 1/(pdd'). Keep this y, choose the midpoints of the 2p x-intervals; each midpoint has distance at least 1/(2D) from every x-wall at this y. That is because all walls at the sampled y are multiples of 1/D and no two are equal modulo 1. The walls may have slope at most p−1. Round the sampled x,y to the nearest multiples of 1/q. The y error is ≤1/(2q), preserving its interval, and the x-to-wall distance can shrink by at most p/(2q). If \(q>2p^2(p-1)^2\), this is smaller than 1/(2D). Consequently every representative cell is realized at every prime q of this residue beyond the stated bound. Integer cutoffs can follow any prefix of the realized integer indices. This proves both directions of the finite optimization.
+
+\subsubsection{Sharper cutoffs for the four rows}\label{sharper-cutoffs-for-the-four-rows}
+
+Only one optimal sample per residue is required for the lower bound. For each such recorded sample (y,x), let δy be the distance to the nearest critical y, and let δ\_m,c be its x-distance from a wall at \{my+c\} with c=0 or c=1−h/p.~In a fixed y-interval these wall branches do not wrap through an integer. Keeping the distances positive under rounding follows when q exceeds each of: 1/(2δy); 1/(2x) and 1/{[}2(1−x){]} for the x endpoints; and (m+1)/(2δ\_m,c) for each wall. All quantities are exact rational numbers. \href{../supplement/SHARP-CUTOFFS.txt}{The output} supplies the greatest integer part of these thresholds per residue, and the row bound is their maximum. For q larger than that integer, every winning sample in the row still realizes the desired coefficient. The upper bound was already established for all prime q\textgreater p.
+
+\subsection{Reproducing the exact computation}\label{reproducing-the-exact-computation}
+
+For each p and each nonzero residue q mod p, enumerate adjacent critical y values, all x midpoints at that y, a=1,\ldots,p−1 and v₀=0,\ldots,p−1. From the two rectangles compute nonzero signed events, sort by normalized index, and track the maximal absolute running sum. Each y midpoint uses integer denominator D, and its x midpoints use 2D, so signs and sorting use only small integers. The 4 rows in the table above use respectively 598, 1360, 1938, and 3450 y intervals for each residue.
+
+The optimized implementation \texttt{arrange.cpp} uses a cyclic sort by the normalized raw event key at x=v₀=0; at arbitrary x,v₀ it adds x+v₀/p modulo 1 and rotates the sort, then masks off inactive events. This is the same order because the fractional part of x−my+(v₀−ham−ηa)/p is the canonical binary index when supported. It suffices in that computation to take a≤(p−1)/2: switching a to p−a while exchanging the two terms negates the sum, after reversing m and rechoosing the start. Each reported optimum is also supplied as an explicit (y,x,a,v₀) sample. The included \texttt{root\_replay.py} independently rounds each one to actual prime data and checks the coefficient using the binary semigroup indicator, rather than the signed rectangles or event sort masks.
+
+\subsection{Acknowledgments}\label{acknowledgments}
+
+This work was developed with AI research and writing assistance. The accompanying notes distinguish the scope of the mathematical argument and the separate computational checks.
+
+
+\begin{thebibliography}{9}
+\bibitem{gmw}
+Y. Gallot, P. Moree and R. Wilms, The family of ternary cyclotomic polynomials with one free prime, \emph{Involve} 4 (2011), no.~4, 317--344.
+\bibitem{duda}
+D. Duda, The maximal coefficient of ternary cyclotomic polynomials with one free prime, MPIM Preprint Series 2013, no.~4.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,99 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{230A}{\ensuremath{\lfloor}}
+\DeclareUnicodeCharacter{230B}{\ensuremath{\rfloor}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\newtheorem{theorem}{Theorem}
+\title{Density-one fixed points in Shannon's prime-factor permutation}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $a$ be Shannon's greedy permutation that avoids the distinct-prime-factor counts of its previous two terms. The set $\{n:a(n)=n\}$ has natural density one. The proof combines a greedy-order lemma with the fact that two integers at fixed nonzero displacement have the same number of distinct prime factors with probability tending to zero.
+\end{abstract}
+The \href{https://oeis.org/A373350}{original conjecture is in Scott R. Shannon's OEIS entry}.
+
+For a positive integer \(n\), let \(\omega(n)\) count its distinct prime factors, with \(\omega(1)=0\). Set \(a(1)=1\) and \(a(2)=2\). For \(j\ge3\), take \(a(j)\) to be the least unused positive integer whose \(\omega\) value differs from both \(\omega(a(j-1))\) and \(\omega(a(j-2))\).
+
+\textbf{Theorem.} The fixed points of \(a\) have natural density one: \[
+\lim_{N\to\infty}\frac{\#\{1\le n\le N:a(n)=n\}}{N}=1.
+\] In particular, the proposed complete list \(1,2,15,18,125,137,2737,120051\) is false. This is an asymptotic disproof and does not specify the next fixed point.
+
+\subsection{A greedy-order lemma}\label{a-greedy-order-lemma}
+
+We first work with any coloring \(c(n)\) of the positive integers for which the same greedy rule can run forever. At steps 1 and 2, use the greedy rule with respectively no prior color and only one prior color. For our coloring, these steps give precisely 1 and 2. The selections are all distinct.
+
+At any time, the smallest unused integer is selected within the next three turns. Indeed, until it is selected, no other integer of its color can be chosen: if such a color is allowed, the smallest unused integer of that color would have priority. After two turns without that color, it is allowed, so the smallest unused integer is chosen. This also ensures the resulting sequence uses every integer.
+
+Fix an integer \(L\ge25\). Partition the positive integers into blocks \([u,v]=[1+jL,(j+1)L]\). Call a block \textbf{good} if its \(L\) integers have pairwise distinct colors. For any positive integer \(u\), let \(s(u)\) be the first output index with \(a(s(u))\ge u\). Put \[
+B(u)=u-s(u).
+\] At the time just before \(s(u)\), all previous selections are less than \(u\), so \(B(u)\) is exactly the number of unused integers less than \(u\). In particular, it is nonnegative, and \(B(1)=0\).
+
+For a block \([u,v]\), consider the turns \(s(u),s(u)+1,\ldots,s(v+1)-1\). All selections before the block starts are less than \(u\), and during these turns nothing greater than \(v\) is selected. If \(X\) values less than \(u\) are selected during these turns, and \(D\) values of the block remain unused at the end, then \[
+s(v+1)-s(u)=L-D+X,\qquad B(v+1)=B(u)+D-X. \tag{1}
+\] In particular \(B(v+1)\le B(u)+L\) for any block.
+
+If the block is good, then \(D\le2\). Otherwise, at the very next turn, \(s(v+1)\), at least three smaller unused values in the block would have distinct colors. Some one of them would be allowed, contradicting the choice of a value \(\ge v+1\). Thus the turns in (1) number at least \(L-2\).
+
+There are two kinds of good block: - If \(B(u)\ge3\), the first three smallest unused integers at the start are all less than \(u\). They are all chosen within nine turns by successive uses of the three-turn property. Since \(L-2\ge9\), \(X\ge3\). Therefore \(B(v+1)\le B(u)-1\). - If \(B(u)\le2\), all unused integers below \(u\) are chosen within six turns. The next two turns select from the block, because there are at least \(L-2\) turns before the first selection above it. At that point the previous two colors are both colors of already used block values. Every remaining block value has color different from both, and so the greedy rule chooses the smallest unused block value. This continues in increasing order until there is no unused block value.
+
+In the second case, the largest block value chosen in the first eight turns is at most \(u+23\). The first block value chosen is at most \(u+2\), since at least one of \(u,u+1,u+2\) is allowed. Every new maximum within the block increases this maximum by at most three: the first three block values above the old maximum are all unused and distinct in color, or fewer than three remain and the bound is automatic. This gives \(u+2+7\cdot3=u+23\). Consequently the increasing selections after these first eight turns include every \(w\in[u+24,v]\). When \(w\) is selected, precisely the integers \(1,\ldots,w-1\) have already been selected. Thus \[
+a(w)=w\quad\text{for }u+24\le w\le v,
+\] and all integers up to \(v\) have been selected by turn \(v\), so \(B(v+1)=0\).
+
+Among the first \(K\) blocks, let \(H\) be the number of good blocks with \(B(u)\ge3\) and let \(E\) be the number of bad blocks. Summing changes in \(B\) from \(B(1)=0\) to a nonnegative value at the end, we obtain \(H\le LE\). The other good blocks supply at least \(L-24\) fixed points apiece. Thus if for each fixed \(L\) the number of bad blocks is \(o(K)\), then the lower density of fixed points is at least \((L-24)/L\). Taking \(L\) arbitrarily large proves density one.
+
+\subsection{\texorpdfstring{Almost all fixed-length blocks have distinct \(\omega\) values}{Almost all fixed-length blocks have distinct \textbackslash omega values}}\label{almost-all-fixed-length-blocks-have-distinct-omega-values}
+
+For every fixed integer \(h>0\), we show \[
+\frac{\#\{1\le x\le N:\omega(x)=\omega(x+h)\}}{N}\longrightarrow0. \tag{2}
+\] Choose \(x\) uniformly from \(1,\ldots,N\). Set \(K_N=(\log\log N)^{1/4}\) and \(y=\lfloor N^{1/K_N}\rfloor\) for sufficiently large \(N\). Define \[
+S_N(x)=\sum_{p\le y}\bigl(\mathbf 1_{p\mid x}-\mathbf 1_{p\mid x+h}\bigr).
+\] Let \(Z_p\) be independent random variables, identically zero for \(p\mid h\), and otherwise taking the values \(1\) and \(-1\) with probability \(1/p\) each, and zero with probability \(1-2/p\). Put \(W_N=\sum_{p\le y}Z_p\) and \(V_N=\mathbf E[W_N^2]=\sum_{p\le y,\ p\nmid h}2/p\).
+
+For each fixed moment order \(r\), expand \(S_N^r\) into its ordered prime tuples. The product attached to a tuple is periodic modulo the product of its distinct primes, which is at most \(y^r\). Its complete-period mean equals the corresponding independent moment product for \(Z_p\) by the Chinese remainder theorem: for a prime not dividing \(h\), the two residue classes giving \(+1\) and \(-1\) are distinct. Averaging over \(x=1,\ldots,N\) alters each term's mean by at most \(2y^r/N\). There are at most \(y^r\) tuples, so \[
+\bigl|\mathbf E[S_N^r]-\mathbf E[W_N^r]\bigr|
+\le \frac{2y^{2r}}{N}=o(1). \tag{3}
+\]
+
+We have \(V_N\gg\log\log y\), since \[
+\prod_{p\le y}(1-1/p)^{-1}\ge\sum_{n\le y}1/n
+\] and taking logarithms gives \(\sum_{p\le y}1/p\ge\log\log y-O(1)\). Removing the finitely many primes dividing \(h\) does not affect this lower bound.
+
+The normalized independent moments converge to the standard Gaussian moments. To see this directly, the odd moments vanish by symmetry. In a moment of order \(2j\), the terms of leading order use \(j\) distinct primes each twice, and contribute \[
+\frac{(2j)!}{2^j j!}V_N^j+O_j(V_N^{j-1}).
+\] Indeed \(\mathbf E[Z_p^{2k}]=\mathbf E[Z_p^2]\) for every \(k\ge1\), and \(\mathbf E[Z_p^2]\le1\), so tuples with fewer than \(j\) distinct primes, as well as the error from enforcing distinct primes in the leading products, are \(O_j(V_N^{j-1})\). Together with (3), the usual method of moments for the normal law shows \(S_N/\sqrt{V_N}\) converges in distribution to a standard Gaussian. (Equivalently, expand each characteristic function to order \(2j-1\): the normalized even moments give a limiting Taylor remainder at argument \(t\) bounded by \((t^2/2)^j/j!\), which vanishes as \(j\to\infty\).)
+
+The primes exceeding \(y\) change \(\omega(x)-\omega(x+h)\) from \(S_N(x)\) by at most \(2\log(N+h)/\log y=O(K_N)\), since the product of all distinct prime factors of an integer is at most that integer. We have \(K_N=o(\sqrt{V_N})\). Thus equality of the two \(\omega\) values forces \(S_N/\sqrt{V_N}\) to lie in an interval about zero of length tending to zero. The limiting Gaussian has no atom at zero, proving (2).
+
+For fixed \(L\), count pairs of offsets \(0\le i<j<L\) at which a block beginning at \(u\) could have \(\omega(u+i)=\omega(u+j)\). By (2) with \(h=j-i\), each such equality occurs at only \(o(N)\) starts \(u\le N\). A finite union shows that only \(o(N)\) of these starts give any collision; this includes the starts of our disjoint length-\(L\) blocks. Thus the number of bad blocks among the first \(K\) such blocks is \(o(K)\). Section 1 now proves the theorem.
+
+The independently replayed finite prefix, included for context rather than as part of the proof, finds only the eight listed fixed points through 60,000,000. The proof above shows that the eventual behavior is very different.
+
+\subsection{Acknowledgments}\label{acknowledgments}
+
+This work was developed with AI research and writing assistance. The accompanying notes distinguish the scope of the mathematical argument and the separate computational checks.
+
+\end{document}

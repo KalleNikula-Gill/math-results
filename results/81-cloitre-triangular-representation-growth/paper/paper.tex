@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2223}{\ensuremath{\mid}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\square}}
+\title{A zero lower limit for minimal three-triangular-number sums}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let the least integer with exactly $n$ unordered representations as a sum of three triangular numbers be $a(n)$, whenever it exists. We prove that the lower limit of $a(n)/n^2$ is zero. The argument counts square-norm representations in neighboring ternary lattices and accumulates an unbounded Euler product.
+\end{abstract}
+For each \(n\) in the domain of
+\href{https://oeis.org/A061262}{A061262}, let \(a(n)\) be the least
+integer with exactly \(n\) unordered representations by three triangular
+numbers, with repetition and zero allowed. Cloitre's conjecture of May
+10, 2003, that eventually \(1<a(n)/n^2<2\) is false: in fact \[
+ \boxed{\displaystyle \liminf_{n\to\infty}\frac{a(n)}{n^2}=0.}
+\] It is sufficient here to use indices \(n\) at which \(a(n)\) is
+explicitly known to exist.
+
+\subsection{An elementary ternary representation
+multiplier}\label{an-elementary-ternary-representation-multiplier}
+
+Let \(r_3(A)\) count all ordered integer triples of squared norm \(A\),
+including signs. For an odd prime \(p\nmid A\), we show \[
+ r_3(p^2 A)=\left(p+1-\left(\frac{-A}{p}\right)\right)r_3(A).
+\]
+
+Work in the Euclidean lattice \(L=\mathbb Z^3\), with \(Q(x)=x\cdot x\).
+There are \(p+1\) isotropic lines in \(L/pL\). Indeed an isotropic
+vector exists since the two sets of values \(u^2\) and \(-1-v^2\) each
+have size \((p+1)/2\) in \(\mathbb F_p\) and must intersect. Let \(e\)
+be an isotropic vector, choose \(f\) with \(e\cdot f=1\), and replace
+\(f\) by \(f-Q(f)e/2\) to make it isotropic as well. The form in the
+resulting hyperbolic plane and its one-dimensional nondegenerate
+perpendicular is \(2uv+cw^2\) with \(c\ne0\). There are \(p\) isotropic
+lines with \(v\ne0\), represented by \(v=1\) and one \(u\) for each
+\(w\); the case \(v=0\) gives just the line of \(e\).
+
+For each such line \(\ell\), choose an integer representative \(v\) with
+\(Q(v)\equiv0\bmod p^2\). A lift of an isotropic generator can be
+adjusted by \(p w\) to accomplish this, since
+\(Q(v+pw)\equiv Q(v)+2p v\cdot w\bmod p^2\) and the nonzero linear form
+\(v\cdot w\bmod p\) is surjective. Define the lattices \[
+ M_\ell=\{x\in L:x\cdot v\equiv0\bmod p\},
+ \qquad L_\ell=M_\ell+\mathbb Z(v/p).
+\] The first has index \(p\) in \(L\) and the second contains the first
+with index \(p\), since \(v\bmod p\ne0\) and \(v\in M_\ell\). Thus
+\(L_\ell\) has covolume 1. All dot products in it are integral: dotting
+\(v/p\) with \(M_\ell\) is integral by definition, as is \(Q(v/p)\).
+Also \(L_\ell\cap L=M_\ell\), since the coefficient of \(v/p\) must be a
+multiple of \(p\) for membership in \(L\).
+
+Every positive definite integral lattice of covolume 1 in rank two or
+three has a norm-one vector: a ball of radius \(1/\sqrt2\) has volume
+greater than 1 in both ranks. Translating the pieces cut out by
+fundamental domains into one domain, two pieces must overlap, giving a
+nonzero lattice difference of squared norm strictly less than 2. Its
+norm is a positive integer, hence 1. A norm-one vector splits off
+orthogonally since the dot products with it are integral; its
+perpendicular lattice still has covolume 1, to which the same argument
+applies in rank two. Rank one follows directly from covolume 1. Thus
+each \(L_\ell\) is isometric to \(L\).
+
+Count pairs \((\ell,x)\) with \(x\in L_\ell\) and \(Q(x)=A\). The total
+is \((p+1)r_3(A)\). If \(x\notin L\), then \(y=px\) is an integer vector
+primitive modulo \(p\) with \(Q(y)=p^2 A\) and \(y\bmod p\) spanning
+\(\ell\). Conversely for each such \(y\), write \(y=kv+pw\) for the
+selected representative \(v\) of this line, \(k\not\equiv0\bmod p\).
+Since \(Q(y)\equiv Q(v)\equiv0\bmod p^2\), the term \(2kp v\cdot w\)
+must vanish modulo \(p^2\), giving \(w\in M_\ell\) and
+\(y/p\in L_\ell\). This correspondence is unique and counts
+\(r_3(p^2 A)-r_3(A)\) pairs. If \(x\in L\) and \(Q(x)=A\), then its
+lines are the isotropic lines of \(x^\perp\) in \(L/pL\). This binary
+nondegenerate form has determinant of squareclass \(1/A\): using \(x\)
+and a basis of the perpendicular, the determinant of the full form is
+\(A\) times the perpendicular determinant, and is a square because the
+original matrix is the identity. A nondegenerate binary form has two
+isotropic lines if the negative determinant is a square, otherwise zero
+(diagonalize to \(aU^2+bV^2\)). Hence each such \(x\) occurs in
+\(1+(\frac{-A}{p})\) pairs. Adding the two counts proves the multiplier.
+
+\subsection{Infinitely many
+violations}\label{infinitely-many-violations}
+
+Let \(m\) be any squarefree product of odd primes \(p\equiv2\bmod3\),
+and put \[
+ t=\frac{3(m^2-1)}8,\qquad P=\prod_{p\mid m}(p+2).
+\] This \(t\) is integral since \(m\) is odd. Beginning with
+\(r_3(3)=8\), apply the multiplier at the distinct primes of \(m\). Each
+time the negative norm has squareclass \(-3\) modulo the new prime. It
+is a nonsquare because \(X^2+X+1\) has no root when \(p\equiv2\bmod3\):
+such a root would give a nontrivial cube root of unity. Thus \[
+ r_3(8t+3)=r_3(3m^2)=8P.
+\] All three coordinates of a representation are odd, since
+\(8t+3\equiv3\bmod8\) and square residues are \(0,1,4\). Hence each
+positive coordinate \(2u+1\) corresponds to a triangular number
+\(u(u+1)/2\). There are \(P\) ordered positive representations;
+unordered counting divides this by at most six. If \(n\) is the actual
+unordered count, \(a(n)\le t\), \(n\ge P/6\), and \[
+ \frac{a(n)}{n^2}\le \frac{t}{n^2}
+ \le\frac{27}{2}\prod_{p\mid m}(1+2/p)^{-2}.
+\]
+
+There is divergence of the reciprocal sum over primes
+\(p\equiv2\bmod3\). For a short proof, for real \(s>1\) use Euler
+products for \(\zeta(s)\) and \(L(s,\chi)\), where \(\chi\) is the
+nonprincipal character modulo 3. The terms of degree at least two in
+their logarithms are bounded uniformly as \(s\downarrow1\), while
+\(\zeta(s)\to\infty\) and \[
+ L(s,\chi)\longrightarrow\sum_{j\ge0}
+       \left(\frac1{3j+1}-\frac1{3j+2}\right)>0.
+\] The latter follows by locally uniform convergence of the grouped
+differences, bounded by a constant times \((j+1)^{-2}\). Thus
+\(\log\zeta(s)-\log L(s,\chi)\) shows that \(\sum_{p\equiv2(3)}p^{-s}\)
+tends to infinity. Hence the reciprocal sum diverges, also after
+omitting 2. As \(m\) includes more of these primes, the product in the
+inequality tends to infinity, while \(n\ge P/6\to\infty\). Nonnegativity
+then proves the boxed liminf. ∎
+
+\subsection{Exact unordered counts and an explicit 211-digit
+example}\label{exact-unordered-counts-and-an-explicit-211-digit-example}
+
+In fact let \(s\) count the primes of \(m\) for which \(-2\) is square
+modulo that prime. Then the exact unordered count is \[
+ n=\frac{P+3\cdot3^{s}+2}{6}.
+\] By Burnside's lemma on the permutation group, the identity fixes
+\(P\) ordered positive representations; each transposition fixes one for
+every positive solution of \(2u^2+v^2=3m^2\); and each of the two
+3-cycles fixes just the all-equal triple \((m,m,m)\). The binary count
+is \(3^s\). To see this, work in the norm-Euclidean ring
+\(\mathbb Z[\sqrt{-2}]\): rounding the two coordinates in division
+produces a remainder norm ratio at most \(1/4+2/4<1\), so unique
+factorization holds. The prime 3 splits as the product of the conjugate
+primes \(1\pm\sqrt{-2}\), and its exponent 1 in the norm gives two
+choices. Each split prime of \(m\) has norm-exponent 2 distributed
+between its conjugates in three ways. Each inert prime of \(m\)
+contributes itself with norm its square, with one choice. These
+splitting statements follow by reducing \(X^2+2\) modulo the odd
+rational prime; the two distinct roots, when present, give the two
+conjugate prime ideals of norm that prime, principal in this Euclidean
+ring. Including the two units gives \(4\cdot3^s\) elements. Neither
+coordinate can be zero, since \(3m^2\) is odd and not square, so passing
+to both coordinates positive divides by four. Their oddness also follows
+modulo 8. This proves the exact formula.
+
+For a concrete example take \(m\) to be the product of all primes \(p\)
+with \(5\le p\le491,\ p\equiv2\bmod3\). There are 48 of them and
+\(s=24\). The resulting index \(n\) is \[
+\begin{array}{@{}l@{}}1717748379573082412900757966652553409091512861116932\\1673738227722056101654701942774738802891258026324114\\70\end{array}
+\] and \(a(n)\le t\), where \(t\) is \[
+\begin{array}{@{}l@{}}2944716428383973856929360612373365313122556298744385\\6386054477617568281070077000138915459469160135375843\\9776836485573046126999717922991787338352883151197857\\9204759217157961726926943943565358598936511921743507\\509\end{array}.
+\] The inequality \(t<n^2\) is exact, not a floating-point estimate; the
+replay also checks \(2P^2>27m^2\) directly. This single case illustrates
+the size, while the product argument disproves the eventual lower bound
+independent of finite examples.
+
+\end{document}

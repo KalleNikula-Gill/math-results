@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Three square-multiplier counterexamples involving Mersenne primes}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each of the Mersenne primes with exponent $127$, $607$, or $1279$, we give a positive integer $k$ for which $k^2(2^h-1)-1$ is prime. The witnesses are certified by orders in quadratic algebras.
+\end{abstract}
+\textbf{Conjecture.} The note associated with \href{https://oeis.org/A098472}{OEIS A098472} proposes that for each of \(M=2^{127}-1,\ 2^{607}-1,\ 2^{1279}-1\), every number \(k^2M-1\), with \(k\) a positive integer, is composite.
+
+\textbf{Disproof.} All three clauses fail. The following numbers are prime:
+
+\[
+\begin{array}{r|r|l|r}
+h&k&\text{prime number}&\text{decimal length}\\ \hline
+127&264&264^2(2^{127}-1)-1&44\\
+607&156&156^2(2^{607}-1)-1&188\\
+1279&714&714^2(2^{1279}-1)-1&391
+\end{array}
+\]
+
+This treats the square-multiplier claim literally. The standard Riesel property concerns the different family \(2^jM-1\); these three witnesses do not test that property.
+
+\section{Exact primality certificate}
+Here is a uniform certificate for the table. Let \(M=2^h-1\), \(N=k^2M-1\), and select \(D\) from the table below. In the quadratic ring \((\mathbf Z/N\mathbf Z)[\sqrt D]\), put
+
+\[
+       \alpha=\frac{1+\sqrt D}{1-\sqrt D}
+             =\frac{1+D+2\sqrt D}{1-D}.
+\]
+
+The denominator is a unit and \(\alpha\) has norm 1. Treat an element of this ring as a pair \((x,y)=x+y\sqrt D\), multiplying two pairs by
+
+\[
+  (x,y)(u,v)=(xu+Dyv,\ xv+yu)\pmod N .
+\]
+
+The following exact checks suffice:
+
+\[
+\begin{gathered}
+ M\text{ is prime},\qquad (M-1)^2>N,\qquad \gcd(N,2D(1-D))=1,\\
+ \alpha^{N+1}=(1,0)\pmod N,\qquad
+ \gcd(N,x-1,y)=1\quad\hbox{for }(x,y)=\alpha^{k^2}\pmod N.
+\end{gathered}
+\]
+
+For the three cases the verifier uses
+
+\[
+\begin{array}{r|r|r}
+h & k & D\\ \hline
+127 &264&23\\
+607 &156&11\\
+1279&714&2
+\end{array}
+\]
+
+and checks every displayed condition by integer arithmetic.
+
+To see why this proves primality, reduce \(\alpha\) modulo any prime divisor \(p\) of \(N\). The condition on \(2D\) makes the norm-one group either the group in the split quadratic algebra, of order \(p-1\), or the norm-one group in the quadratic finite field, of order \(p+1\). The order of the reduced \(\alpha\) divides \(N+1=Mk^2\) by the first power check. By the gcd check it does not divide \(k^2\). Since \(M\) is prime, the order is divisible by \(M\). It follows that \(p\ge M-1\). The inequality \((M-1)^2>N\) rules out a prime divisor \(\le\sqrt N\), which would exist if \(N\) were composite.
+
+\section{The three Mersenne primes}
+The verifier checks primality of the small exponents by trial division and computes the Lucas--Lehmer residues \(s_0=4,\ s_{i+1}=s_i^2-2\bmod M\). In each case \(s_{h-2}=0\). For completeness, this zero suffices: for any prime \(p\mid M\) we have \(p\ne 2,3\), and in \(\mathbf F_{p^2}\) the element \(\beta=2+\sqrt3\) has inverse \(2-\sqrt3\). Then \(s_i=\beta^{2^i}+\beta^{-2^i}\) modulo \(p\). A zero at \(i=h-2\) implies that \(\beta\) has order \(2^h\). Frobenius sends \(\sqrt3\) to \(\pm\sqrt3\), so \(\beta^p=\beta^{\pm1}\). Thus \(2^h\) divides \(p-1\) or \(p+1\), giving \(p\ge 2^h-1=M\); hence \(M\) is prime.
+
+\textbf{Supplementary computation.} Run \textbf{python3 verify.py} next to \textbf{square\_certificates.json}. The verifier uses only standard Python arithmetic, not any probable-prime tests. Its output with the three full decimal expansions is in \textbf{verify\_minimal.log}.
+
+\section{A fourth witness, with 543 digits}
+For \(h=607\) and \(k=6\cdot 2^{595}\), the number
+
+\[
+N=9\cdot 2^{1192}(2^{607}-1)-1
+\]
+
+is also prime. This certificate establishes the full order \(N+1\). With \(D=5\) and the same \(\alpha=(1+\sqrt D)/(1-\sqrt D)\), the verifier checks \(\alpha^{N+1}=1\) and that for each \(\ell\in\{2,3,2^{607}-1\}\), the two coefficients of \(\alpha^{(N+1)/\ell}-1\) have gcd 1 with \(N\). These are all prime factors of \(N+1\). For every prime divisor \(p\) of \(N\), the order of \(\alpha\) modulo \(p\) is then exactly \(N+1\). The same split-or-nonsplit group argument gives \(p\ge N\), proving primality. Run \textbf{python3 verify.py square\_power\_certificate.json} for the fourth certificate.
+
+
+\end{document}

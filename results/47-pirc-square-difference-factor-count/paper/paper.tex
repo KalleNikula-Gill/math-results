@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\title{Prescribed counts of factor pairs with square difference}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every nonnegative integer occurs infinitely often as the number of ordered positive factor pairs of an integer whose difference in absolute value is a square. Two rank-one elliptic curves realize the two parities by controlling the denominators of their rational points.
+\end{abstract}
+\textbf{Theorem.} For every nonnegative integer \(N\), there is a positive integer \(K\) for which exactly \(N\) ordered positive pairs \((a,b)\) satisfy \(ab=K\) and \(|a-b|\) is a square, including zero. This proves the full conjecture in \href{https://oeis.org/A397656}{OEIS A397656}, with the count defined in \href{https://oeis.org/A397224}{A397224}.
+
+The construction uses two rank-one elliptic curves and Silverman's elliptic primitive-divisor theorem. Both generators are identified by small integral-point checks. No effective primitive-divisor bound is needed.
+
+\section{The elliptic denominator records exactly which pairs become integral}\label{the-elliptic-denominator-records-exactly-which-pairs-become-integral}
+
+For any positive integer \(K\), put \[
+ E_K:\quad y^2=x^3+4Kx,\qquad T=(0,0).
+\] First count only the pairs with \(a<b\), writing \(b-a=c^2\) and \(h=a+b\). Over the rationals they satisfy \(h^2=c^4+4K\). They correspond bijectively to pairs of opposite elliptic points \(\{P,-P\}\) on \(E_K(\mathbb Q)\) with nonzero square \(x(P)\): set \(x=c^2,\ y=\pm ch\) in one direction, and set \(c=\sqrt{x}>0,\ h=|y|/c\) in the other. In particular \(h>c^2\), so both factors are positive.
+
+Write \(B(P)>0\) for the positive integer in the reduced coordinate expression \(x(P)=A(P)/B(P)^2\), with coprime integers \(A(P),B(P)\). For square \(x(P)\), \(B(P)\) is the denominator of \(c\). (For \(T\) we use \(B(T)=1\).) For an integer \(s\ge1\), scaling \(K\) to \(Ks^4\) acts on the elliptic curve by \((x,y)\mapsto(s^2 x,s^3y)\), and on \((a,b,c,h)\) by \((s^2a,s^2b,sc,s^2h)\). The scaled pair is integral if and only if \(B(P)\mid s\). Necessity follows because a rational \(sc\) with integral square is integral. For sufficiency, \(sc\in\mathbb Z\) gives \((s^2h)^2=(sc)^4+4Ks^4\in\mathbb Z\), hence \(s^2h\in\mathbb Z\) and \(s^2h\equiv(sc)^2\pmod2\). Thus the two scaled halves are integers. The diagonal pair exists precisely when \(K\) is a square, and scaling by \(s^4\) does not change this condition.
+
+\section{Rank-one construction adds exactly one pair at a time}\label{rank-one-construction-adds-exactly-one-pair-at-a-time}
+
+For an integral Weierstrass equation and any rational point \(P\) of infinite order, abbreviate \(B_j=B(jP)\) for \(j\ge1\). The denominator divisibility identity is \[
+ \gcd(B_m,B_n)=B_{\gcd(m,n)}.
+\] Indeed, for every prime \(p\) and \(k\ge1\), the points with \(v_p(B(Q))\ge k\), along with the identity, form the \(k\)-th local formal subgroup at infinity. Its parameter is \(-x/y\): at a point with \(v_p(x)<0\) its valuation is \(-v_p(x)/2=v_p(B(Q))\), and the integral formal addition law preserves valuation at least \(k\). Thus the integers \(j\) with \(jP\) in that subgroup form a subgroup of \(\mathbb Z\); this gives the identity at every \(p,k\). The argument works even in a nonminimal integral equation.
+
+By \href{https://doi.org/10.1016/0022-314X(88)90019-4}{Silverman's elliptic primitive-divisor theorem}, Proposition 10, for some \(M\), every \(B_j\) with \(j>M\) has a prime divisor not dividing any \(B_i\) with \(1\le i<j\). This usual assertion for a minimal equation gives the same assertion for our equations: the change to a minimal equation preserves denominator divisibility outside a fixed finite set of primes, and any one prime can be primitive at most once. Increase \(M\) to remove the finitely many possible exceptional appearances.
+
+Suppose \(B_1=1\), and fix an odd prime \(\ell>M\). For any \(e\ge0\), put \(s=B_{\ell^e}\). If \(B_m\mid s\), strong divisibility implies \(B_m=B_{\gcd(m,\ell^e)}\). If \(m>M\), primitive divisibility forces \(m=\gcd(m,\ell^e)\), so \(m=\ell^j\) for \(0\le j\le e\). If \(m\le M\), then \(\gcd(m,\ell^e)=1\), so \(B_m=1\). Conversely, every integral \(mP\) and every \(\ell^j P\) for \(0\le j\le e\) has denominator dividing \(s\). For \(1\le j\le e\), the point \(\ell^j P\) is nonintegral (its denominator has a primitive prime). Therefore scaling by this \(s\) adds exactly \(e\) new eligible pairs from the cyclic subgroup, beyond its integral baseline.
+
+When the eligible group is \(\mathbb ZP\oplus\langle T\rangle\), where \(T=(0,0)\) has order 2, no torsion translate contributes a new pair. Indeed if \(p\) divided both \(B(mP+T)\) and \(B_{\ell^e}\), then both points would be in the formal subgroup at \(p\). Multiplying the former by the odd integer \(\ell^e\) and subtracting \(m\ell^e P\) would put \(T\) in the formal subgroup, impossible for the affine point with \(x=0\). Thus the two denominators are coprime, and a torsion translate can contribute after scaling precisely if its denominator already equals 1. The signs identify \(m\) with \(-m\), in either coset, so each positive \(m\) counts one pair in its coset.
+
+Consequently, in either of these rank-one cases, the scaling produces exactly \(e\) more pairs with \(a<b\) than the integer baseline. The ordered count increases by \(2e\).
+
+\section{Rank and square-coordinate facts for the two initial curves}\label{rank-and-square-coordinate-facts-for-the-two-initial-curves}
+
+For clarity, here is the elementary 2-isogeny descent used to prove their ranks. For \[
+ E(b):\,y^2=x^3+bx,\qquad \bar E(b):\,y^2=x^3-4bx,
+\] the square-class map \(\alpha\) sends points with \(x\ne0\) to their \(x\) modulo rational squares, and sends the identity to \(1\) and \((0,0)\) to \(b\) (respectively \(-4b\) on the partner). This is a homomorphism; for three nonzero intersections with a line, the product of their \(x\)-coordinates is the square of the line's intercept, and translation by \((0,0)\) replaces \(x\) by \(b/x\). These identities also give the assertion at the exceptional points.
+
+The isogeny to the partner has \(x\)-map \(x+b/x\); its dual back has \(x\)-map \((x'-4b/x')/4\). Their kernels each consist of the identity and \((0,0)\) on the domain, and their composite is doubling up to sign. One can check the square-class kernel directly: if \(x=z^2\ne0\) and \(y=zh\), then \(h^2=z^4+b\) and the partner point with \(x'=2(z^2+h)\), \(y'=\pm 2zx'\) maps back to the given point for a suitable sign. Conversely any nonexceptional image has square \(x=y'^2/(4x'^2)\). The point \((0,0)\) is such an image exactly when \(b\) is a square, in agreement with its square class. Thus each square-class kernel is the image of the appropriate isogeny.
+
+For the positive \(b\) used here, \(E(b)[2]\) has size 2, and the partner's \((0,0)\) is not in the first isogeny's image since \(-4b\) is not a rational square. Taking indices through the two isogenies consequently gives \[
+ 2^{\operatorname{rank}E(b)+2}
+   =|\alpha(E(b)(\mathbb Q))|\ |\alpha(\bar E(b)(\mathbb Q))|.
+\] Indeed the index modulo twice the group is \(2^{\operatorname{rank}+1}\), and counting the partner's 2-element dual kernel gives the extra factor 2.
+
+If \(d\) is the signed squarefree representative of a nonexceptional square class on \(E(b)\), then \(d\mid b\), and for some coprime integers \(u,v\) one has \[
+ w^2=d u^4+(b/d)v^4.
+\] To see \(d\mid b\), write \(x=d(u/v)^2\). A prime dividing \(d\) cannot divide \(v\): a negative \(x\)-valuation must be even since the leading \(x^3\) term dominates. Such a prime not dividing \(b\) would then give odd valuation to \(x(x^2+b)\). The equation for \(w\) follows by multiplying the elliptic equation by \(v^6/(d u)^2\); its rational square root is an integer. The same reasoning applies to the partner.
+
+\subsection{\texorpdfstring{Even counts: \(K=2\)}{Even counts: K=2}}\label{even-counts-k2}
+
+Here \(b=8\). On \(E(8)\) the only possible square classes are \(1,2\), since nonzero real \(x\) is positive and \(d\mid8\). The partner with \(b=-32\) has at most \(1,-1,2,-2\). Thus the rank is at most 1. The good-reduction point counts at 3 and 5 are 4 and 10. Prime-to-characteristic torsion injects under each reduction; the 3- and 5-primary parts are each ruled out by the other reduction. Thus the rational torsion subgroup consists exactly of the identity and \(T\). In particular the point \(Q=(1,3)\) is nontorsion, proving rank 1. The square class of \(T\) is 2, so the eligible kernel is infinite cyclic without torsion. If \(P\) generates it, \(Q=mP\) for some nonzero integer \(m\), giving \(B(P)\mid B(Q)=1\); hence the generator is integral.
+
+The only positive pair with \(a<b\) for \(K=2\) is \((1,2)\). Since the cyclic generator must be integral, it is \(Q=(1,3)\) up to sign. Consequently the explicit family \[
+ K=2\,B(\ell^e(1,3))^4
+\] has \(2+2e\) ordered pairs for all \(e\ge0\), with \(\ell\) any sufficiently large odd prime for this curve and point. Count 0 is given by \(K=3\), with no qualifying pair.
+
+\subsection{\texorpdfstring{Odd counts: \(K=36\), then a fixed preliminary scaling}{Odd counts: K=36, then a fixed preliminary scaling}}\label{odd-counts-k36-then-a-fixed-preliminary-scaling}
+
+Here \(b=144\). The possible square classes are \(1,2,3,6\). In the quartic above, \(d=2\) is impossible modulo 16: coprime \(u,v\) give \(2u^4+72v^4\equiv2,8,10\pmod{16}\). The classes \(d=3,6\) would give a right-hand side of exact 3-adic valuation 1: after stripping the single factor of 3, the two coefficients are equal and nonzero modulo 3, and at least one of \(u,v\) is not divisible by 3. Thus \(\alpha(E(144))\) is trivial. The partner \(y^2=x^3-576x\) is isomorphic to \(y^2=x^3-36x\) by scaling coordinates by 4 and 8. Its square-class image contains \(-1,6,3\) from \((0,0),(6,0),(12,36)\), respectively. They generate eight classes, which is the maximal possible number supported on the primes \(2,3\) and the sign. The rank is therefore 1.
+
+The good-reduction counts at 5 and 11 show the torsion order divides 4 by the same argument. Its sole nonzero rational 2-torsion point is \(T\); doubling to \(T\) would require \(x^2=144\) by the duplication formula \(x(2R)=(x^2-144)^2/(4x(x^2+144))\). The only positive choice \(x=12\) gives \(y^2=3456\), not a square. Thus the torsion is exactly \(\langle T\rangle\).
+
+On this curve \(Q=(9,45)\) is nontorsion and \(x(2Q)=49/100\). For any free generator \(G\) we have \(2Q=2dG\) for some nonzero integer \(d\), so \(B(G)\mid B(2Q)=10\). Consequently under the isomorphism \((x,y)\mapsto(10^2x,10^3y)\) to \(E_{360000}\), the corresponding free generator is integral. The square-class image is still trivial and \(T\) remains the unique nonzero torsion point.
+
+For \(K=360000\) the only off-diagonal pairs with \(a<b\) are \[
+ (200,1800),\qquad (300,1200),\qquad (576,625).
+\] They correspond to scaled \(x\)-coordinates \(1600,900,49\), hence original coordinates \(16,9,49/100\). These are exactly the \(x\)-coordinates of \(Q+T,Q,2Q\), since \(x(Q+T)=144/9=16\). The three-pair list is checked by testing the divisors \(a\le600=\sqrt{360000}\), as in the included verifier. Therefore the original free generator \(G\) must, up to sign, be \(Q+T,Q\), or \(2Q\). The last is impossible since the free coefficient of \(2Q\) equals the even nonzero integer \(2d\). Thus \(Q\) itself is a free generator, and it is integral on the original \(E_{36}\).
+
+The original \(K=36\) has exactly the off-diagonal positive pairs \((2,18),(3,12)\), their reversals, and the diagonal. The explicit family \[
+ K=36\,B(\ell^e(9,45))^4
+\] therefore gives \(5+2e\) ordered pairs for all \(e\ge0\), with \(\ell\) any sufficiently large odd prime for this curve and point. The remaining odd counts \(1,3\) come respectively from \(K=1,225\), checked the same way.
+
+These two families and the three small values cover every nonnegative integer, proving the conjecture.
+
+\section{Every prescribed count has infinitely many witnesses}\label{every-prescribed-count-has-infinitely-many-witnesses}
+
+In fact any fixed integer \(K\) can be enlarged without changing its count. Choose a prime \(L\nmid K\) and consider \(K L^4\). Any factor pair is \((dL^i,eL^{4-i})\) with \(de=K\) and \(0\le i\le4\). If \(i=1\) or 3, the difference has \(L\)-adic valuation 1 and is not a square. If \(i=2\), multiplying each factor by \(L^2\) preserves the square-difference condition exactly. Finally, after swapping factors if necessary, the case \(i=0\) or 4 would require \(|e L^4-d|\) to be a square. For sufficiently large \(L\) its sign is positive. For each of the finitely many fixed \((d,e)\), the equation \(z^2=e L^4-d\) is a genus-one curve (the quartic has four distinct roots), and Siegel's theorem gives only finitely many integer solutions \((L,z)\). Thus every sufficiently large prime \(L\) leaves the count unchanged. Applying this to one witness for each \(N\) proves the strengthening.
+
+\section{Explicit examples}\label{explicit-examples}
+
+The included example ledger concrete\_certificate.json (\texttt{concrete\_certificate.json} in the supplement) and exact verifier (\texttt{concrete\_certificate.py} in the supplement) produce a 179-digit example with exactly four ordered pairs: \[
+K=2\cdot279211430663365370073513110246515355103722077^4.
+\] They also give 83-, 74-, and 126-digit integers realizing the counts 6, 7, and 9. These examples are certified by rational elliptic addition, recursive primality checks on the factors, and exhaustive enumeration of divisors of the factored products. The general proof above does not depend on these computations.
+
+\end{document}

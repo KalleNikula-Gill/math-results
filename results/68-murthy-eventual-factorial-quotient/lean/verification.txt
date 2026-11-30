@@ -1,0 +1,7 @@
+'millionDigitArgument' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'firstCandidateDeficit' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'mersenneCompositeFactorization' depends on axioms: [propext, Quot.sound]
+'FactorialFamily.unboundedError' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorialFamily.arbitrarilyLargeCounterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorialFamily.exactThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FactorialFamily.formulaFails' depends on axioms: [propext, Classical.choice, Quot.sound]

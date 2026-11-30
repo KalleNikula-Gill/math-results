@@ -1,0 +1,5 @@
+Direct vs accelerated classification verified on 2744 positive seeds through index 200
+(1, 2, 2) offset 9 valid from index 7
+(1, 2, 4) offset 29 valid from index 7
+(1, 2, 8) offset 157 valid from index 12
+Scaled million-digit seed and giant primitive offset independently replayed

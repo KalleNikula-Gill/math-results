@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\title{A family of counterexamples to Song's divisor-count conjecture}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every prime $r\equiv199\pmod{528}$, the divisor count $2\cdot449^2r$ occurs for at most finitely many primes $P$ as $\tau(P^2-1)$. A fixed residue obstruction covers all genuinely split distributions of the prime factors of $(P-1)/2$ and $(P+1)/2$. This contradicts the infinitude claim in OEIS A350780.
+\end{abstract}
+In his \href{https://oeis.org/A350780}{current A350780 comment}, Jianing Song conjectures that if an even integer \(N\) has at least four prime factors counted with multiplicity, is outside \(\{16,24,36,54\}\), and \(N/2\) has a prime factor not congruent to \(1\) modulo \(4\), then infinitely many primes \(P\) satisfy \(\tau(P^2-1)=N\). Here \(\tau\) is the number of positive divisors.
+
+\textbf{Theorem.} For every prime \(r\equiv199\pmod{528}\), the integer \(N=2\cdot449^2r\) satisfies all the hypotheses, but only finitely many primes \(P\) satisfy \(\tau(P^2-1)=N\).
+
+One example is \(N=80{,}237{,}198\), from \(r=199\). A larger exact example is \[N=602181908151947594985783145995974006266232085614.\] The witness does not say that this \(N\) never occurs. It rules out the asserted infinity of primes for this \(N\), and indeed for infinitely many eligible \(N\).
+
+\section{Proof}\label{proof}
+
+Fix such a prime \(r\) and put \(d=448\) and \(f=r-1\). Then \(d\) and \(f\) are even and at least 198, and \(r\) is \(3\) modulo \(4\). Since \(449\) is prime, our \(N\) qualifies. There are infinitely many such \(r\) by Dirichlet's theorem, since \(\gcd(199,528)=1\).
+
+Suppose \(P>3\) is prime and \(\tau(P^2-1)=N\). Write \[A=(P-1)/2,\qquad B=(P+1)/2.\] They are consecutive and coprime, and \(P^2-1=4AB\) is divisible by 24. By the divisor product formula, the number of distinct prime factors of \(P^2-1\) is at most four. All its exponents are at most \(N-1\). The primes 2 and 3 are among the factors.
+
+If there are at most three distinct prime factors, or all primes beyond 2 and 3 lie on the same side of \((A,B)\), one side has support contained in \(\{2,3\}\). Its bounded exponents give finitely many values, hence finitely many \(P\). In every other case there are exactly four factors, and the two primes beyond 2 and 3 are on opposite sides. Their four successor exponents, being four integers greater than one and with product \(2\cdot449^2r\), must each be a prime. Thus the four exponents in \(P^2-1\) are \(1,d,d,f\) as a multiset. Since its 2-adic exponent \(a\) is at least three, \(a\) is \(d\) or \(f\). It follows that the even side among \(A,B\) has 2-adic exponent \(a-2\ge196\).
+
+Call the side that does not contain the prime with exponent one \(T\). All its exponents are even (the 2-adic exponent, if present, is reduced by exactly two). Thus \(T=X^2\). Let \(S\) be the prime beyond 2 and 3 on side \(T\), and \(R\) the prime beyond 2 and 3 on the opposite side.
+
+\begin{itemize}
+\tightlist
+\item
+  If the opposite side is \(T-1\), then \((X-1)(X+1)=T-1\). The two factors have gcd dividing 2, so one of them is free of \(R\) and has support contained in \(\{2,3\}\). Its bounded exponents bound \(X\) and hence \(P\).
+\item
+  Suppose the opposite side is \(T+1\). If \(T\) is odd then its odd-square congruence modulo 8 gives \(v_2(T+1)=1\), contrary to \(a-2\ge196\). Thus \(T\) is even, and \(P=2T+1\). Because \(T\) is a square, it is \(0\) or \(1\) modulo 3, and the latter would make \(P\) divisible by 3 although \(P>3\). Therefore \(3\mid T\). Now the exponent-one prime is necessarily \(R\), and \[T=2^{a-2}3^bS^c,\qquad R=T+1,\qquad (a,b,c)\text{ a permutation of }(d,d,f).\]
+\end{itemize}
+
+It remains to analyze those three ordered exponent possibilities.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2857}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2143}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+\((a,b,c)\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+test prime \(\ell\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+\(2^{a-2}3^b\bmod \ell\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+impossible prime if \(S\ne\ell\)
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\((d,d,f)\) & 67 & 33 & \(P=2T+1\) \\
+\((d,f,d)\) & 17 & 8 & \(P=2T+1\) \\
+\((f,d,d)\) & 17 & 16 & \(R=T+1\) \\
+\end{longtable}
+}
+
+The numbers \(\ell-1\) divide 528, so the residues use \(f\equiv198\pmod{528}\), and each listed \(c\) is divisible by \(\ell-1\). If \(S\ne\ell\), Fermat's little theorem gives \(S^c=1\bmod\ell\). Then the indicated prime is divisible by \(\ell\) and is larger than \(\ell\). If \(S=\ell\), the row yields at most one \(T\) and at most one \(P\). Hence there are only finitely many \(P\) in the remaining case too. The discarded \(P\le3\) cannot affect infinitude.
+
+An explicit bound follows. Put \(E=\max(d,f)\). In the first, fixed-support case \(P\le2\cdot6^{N-1}+1\). In the split-minus case \(X\le6^E+1\) and \(P\le2(6^E+1)^2+1\). In a split-plus exception \(S\le67\), so \(P\le2\cdot402^E+1\). The maximum of these three expressions bounds every solution. None of these bounds is an estimate of the number of solutions.
+
+\section{Exact large example}\label{exact-large-example}
+
+Put \(Q=2^{127}-1\) and \(r=8778Q+1\). The Lucas--Lehmer residue for \(Q\) is 0 after 125 steps, so \(Q\) is prime. Put \(u=2^{8778}\bmod r\). Exact modular integer arithmetic gives \(u^Q\equiv1\bmod r\), \(\gcd(u-1,r)=1\), and \(Q^2>r\). Thus every prime factor of \(r\) has an element \(u\) of order \(Q\) and exceeds \(Q\), proving that \(r\) is itself prime. The certificate then checks \(r\equiv199\bmod528\) and the displayed integer \(N\).
+
+Run verify.py (\texttt{verify.py} in the supplement) with Python 3 to reproduce all arithmetic certificates; the expected output is REPLAY.txt (\texttt{REPLAY.txt} in the supplement). The condition on \(N/2\) matters here: \(r\equiv3\pmod4\). The proof does not address the different case \(\Omega(N)=3\).
+
+\end{document}

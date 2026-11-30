@@ -1,0 +1,1 @@
+All moduli 2..20000, 128 exact sampled moduli, 396 local orders and bounded global scan passed.

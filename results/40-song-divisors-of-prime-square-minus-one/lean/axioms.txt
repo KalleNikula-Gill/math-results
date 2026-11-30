@@ -1,0 +1,21 @@
+'SongDivisorCount.fastPow_eq' depends on axioms: [propext, Quot.sound]
+'SongDivisorCount.P_prime' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'SongDivisorCount.p_prime' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'SongDivisorCount.divisor_count' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'SongDivisorCount.counterexample' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]

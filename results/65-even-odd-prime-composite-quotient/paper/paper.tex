@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\DeclareUnicodeCharacter{010D}{\v{c}}
+\DeclareUnicodeCharacter{00E1}{\'{a}}
+\DeclareUnicodeCharacter{0151}{\H{o}}
+\title{Composite quotients at the minima of A309781}
+\author{Kalle Nikula-Gill}
+\date{}
+\hypersetup{pdfauthor={Kalle Nikula-Gill}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(a(n)\) be the least even modulus satisfying the witness condition in A309781 with \(n\) distinct odd prime divisors. For each such divisor \(p\), we prove that \(a(n)/p-1\) is composite for \(n>1\).
+\end{abstract}
+Let \(a(n)\) be the least even positive integer \(m\) with exactly \(n\) distinct odd prime divisors such that, for each such \(p\), there is an integer \(k\) with \(0<k<p-1\) and \(p-k\mid m-k\), as in \href{https://oeis.org/A309781}{A309781}.
+\begin{theorem}
+For every \(n>1\) and every odd prime \(p\) dividing \(a(n)\), the integer \(a(n)/p-1\) is composite.
+\end{theorem}
+
+\section{The witness condition}
+
+A witness exists precisely when some prime \(r<p\) divides \(m/p-1\). Indeed, put \(d=p-k\), so \(2\le d\le p-1\). Then \(d\mid m-k\) if and only if \(d\mid m-p=p(m/p-1)\). Since \(\gcd(d,p)=1\), any prime divisor \(r\) of \(d\) works. Conversely take \(d=r\) and \(k=p-r\). As \(m/p\) is even, \(r=2\) is unavailable. In particular \(p=3\) cannot be a divisor.
+
+Write \(p_j\) for the \(j\)-th prime and put \(L_n=2\prod_{j=3}^{n+1}p_j\). Each quotient \(m/p\) is at least \(L_n\), even if \(m\) has repeated prime factors. If a valid upper bound \(U_n\) satisfies \(U_n<L_n(L_n-1)\), then at \(m=a(n)\) we have
+\[
+ p\le U_n/L_n<L_n-1\le m/p-1.
+\]
+The witness prime \(r<p\) is therefore a proper divisor of \(m/p-1\).
+
+\section{A uniform bound}
+
+Among the first \(2n-1\) primes at least five, choose \(n\) in one nonzero residue class \(c\) modulo three. Choose \(a\in\{1,2\}\) so that \(2^a c^n\equiv c\pmod 3\). Multiplying those \(n\) primes by \(2^a\) yields an admissible modulus with witness \(r=3\) for every prime divisor. Thus \(a(n)\) exists and \(U_n=4p_{2n+1}^n\) is an upper bound.
+
+For \(x\ge30\) an integer and \(t=\lfloor x/2\rfloor\), use \(\binom{2t}{t}\ge4^t/(2t+1)\). Each prime power dividing \(\binom{2t}{t}\) is at most \(2t\): the prime valuation is a sum of floor differences, each zero or one, up to exponent \(\lfloor\log_q(2t)\rfloor\) for a prime \(q\). Hence
+\[
+ \pi(x)\ge \frac{(x-1)\log 2-\log(x+1)}{\log x}>\frac{x}{2\log x}.
+\]
+The strict inequality holds at \(x=30\) and persists since the derivative of the numerator minus \(x/2\) is positive. For \(n\ge4096\), set \(x=n\lfloor\sqrt n\rfloor\le n^{3/2}\). Then \(\pi(x)>n\lfloor\sqrt n\rfloor/(3\log n)>7n/3>2n+1\), using \((\sqrt n-1)/\log n\) increasing on this range and its value greater than seven at \(n=4096\). Consequently
+\[
+ U_n<4n^{3n/2}<(n/e)^{2n}\le (n!)^2\le L_n(L_n-1).
+\]
+Here \(L_n\ge2n!\) and \(\sqrt n>4e^2\) on the indicated range.
+
+\section{Finite range}
+
+Let \(A_j,B_j\) be the increasing primes at least five congruent to one and two modulo three respectively. Using the first \(n\) primes in each class yields the sharper upper bound
+\[
+ \min\!\left(4\prod_{j=1}^n A_j,\ b_n\prod_{j=1}^n B_j\right),
+ \qquad b_n=\begin{cases}4&n\text{ odd},\\2&n\text{ even}.\end{cases}
+\]
+Eratosthenes' sieve and exact integer products verify that this bound is strictly less than \(L_n(L_n-1)\) for \(3\le n\le4095\). The complete computation is in the supplement.
+
+At \(n=2\), the modulus \(110=2\cdot5\cdot11\) works with witness three for both odd primes. If an even modulus is smaller, the only possible prime support is \(\{5,7\}\): the next prime after seven is eleven, and the initial support involving eleven already has product at least \(2\cdot5\cdot11\). The only such modulus below \(110\) is \(70\), which fails at \(p=5\) because \(70/5-1=13\) has no prime factor less than five. Hence \(a(2)=110\) and its quotients minus one are \(21\) and \(9\).
+\end{document}

@@ -1,0 +1,4 @@
+'UnitGroupMinima.candidates' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'UnitGroupMinima.failureOfDivisibility' does not depend on any axioms
+'UnitGroupMinima.lowerBoundProducts' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'UnitGroupMinima.highCaps' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]

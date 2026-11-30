@@ -1,0 +1,389 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\DeclareUnicodeCharacter{010D}{\v{c}}
+\DeclareUnicodeCharacter{00E1}{\'{a}}
+\DeclareUnicodeCharacter{0151}{\H{o}}
+\title{The squarefree square-sum greedy walk}
+\author{Kalle Nikula-Gill}
+\date{}
+\hypersetup{pdfauthor={Kalle Nikula-Gill}}
+\begin{document}
+\maketitle
+\begin{abstract}
+The greedy walk on squarefree integers greater than one, joined when their sum is a square, visits every vertex when started at two. A uniform squarefree sieve gives a lower bound on the number of vertices reached. If a vertex is omitted, prime-modulus dispersion gives an incompatible upper bound.
+\end{abstract}
+This proves the all-vertex conjecture in \href{https://oeis.org/A076043}{Murthy's sequence A076043}.
+
+Let \(\mathcal F\) be the squarefree integers greater than 1. Start at
+\(a_1=2\), and from \(a_j\) choose the least unused \(b\in\mathcal F\)
+for which \(a_j+b\) is a square. We will show that every element of
+\(\mathcal F\) occurs.
+
+The proof uses the standard Siegel--Walfisz prime number theorem in
+arithmetic progressions for moduli bounded by a fixed power of
+\(\log x\). The relevant dispersion bound is proved directly below.
+No computation of the sequence is needed. For a published treatment of the Siegel--Walfisz input, see \href{https://doi.org/10.1007/s00209-023-03414-3}{Thorner and Zaman, Refinements to the prime number theorem for arithmetic progressions}.
+
+\section{Uniform squarefree values and a lower bound on visits}
+
+\textbf{Squarefree sieve.} Let \(A\) be a squarefree positive integer, with
+\(A\ll Q^2\), where the implied bound is fixed. Consider integers
+\(q\asymp Q\), with \(q^2-A>1\). For \(2\le Y\le Q^{2/3}\), the number
+of such \(q\) for which some prime \(p>Y\) has \(p^2\mid q^2-A\) is
+\[
+ O_\eta(Q/Y+Q^{2/3+\eta})                                                \tag{1}
+\]
+for every \(\eta>0\), uniformly in \(A\).
+
+First consider \(p>Q^{2/3}\), and write \(q^2-dp^2=A\). There are
+\(O(Q^{2/3})\) possible positive integers \(d\). For square \(d=h^2\),
+the factorization \((q-hp)(q+hp)=A\) bounds the number of pairs
+for this \(d\) by the divisor count of \(A\). If \(d=d_0h^2\) with
+\(d_0>1\) squarefree, \(q+hp\sqrt{d_0}\) is an algebraic integer of
+norm \(A\) in the real quadratic field \(\mathbf Q(\sqrt{d_0})\).
+Because \(A\) is squarefree, there are at most \(2^{\omega(A)}\)
+ideals of norm \(A\): each prime factor of \(A\) has at most two
+prime ideals of residue degree one above it, and exactly one
+such ideal, to the first power, must be selected. For two such
+elements generating the same ideal, their quotient is a unit,
+positive in both embeddings, of norm one. A unit \(u>1\) of this
+kind satisfies \(u+u^{-1}\in\mathbf Z\) and \(u+u^{-1}\ge3\).
+Thus the elements are multiplicatively separated by
+\((3+\sqrt5)/2\). All lie between \(q\) and \(2q\), hence between two fixed
+positive multiples of \(Q\), so there are \(O(1)\) for each ideal.
+The elementary \(\tau(A)=O_\eta(A^\eta)\) bound (with a smaller exponent if needed)
+therefore gives \(O_\eta(Q^{2/3+\eta})\) pairs in total.
+
+For the primes \(Y<p\le Q^{2/3}\), the congruence \(q^2\equiv A\pmod{p^2}\)
+has at most two solutions, since \(A\) is squarefree: for odd
+\(p\mid A\) there are none, for odd \(p\nmid A\) use simple-root
+lifting, and the claim modulo 4 is direct. Summing
+\(O(Q/p^2+1)\) proves (1).
+
+We will also use two lower bounds. In any interval of \(L\)
+consecutive candidates \(q\asymp Q\) all giving \(q^2-A>1\),
+the small primes \(p\le Q^{2/3}\) exclude at most
+\(L\sum_p2/p^2+O(Q^{2/3})\) candidates. The sum is strictly
+less than 1: the term at 2 is \(1/2\), and
+\[
+ \sum_{j\ge1}\frac{1}{(2j+1)^2}
+ <\frac14\sum_{j\ge1}\frac{1}{j(j+1)}=\frac14 .
+\]
+The same argument holds when \(q\) is restricted to one
+parity, provided \(q^2-A\not\equiv0\pmod4\) in that parity:
+count candidates in the parity progression and use invertibility
+of its step 2 modulo odd prime squares. Combine this with the
+large-square bound above. Consequently a positive uniform
+fraction of a fixed-proportion interval of \(q\) values gives
+squarefree \(q^2-A\). Also, for any fixed small \(\eta>0\), an
+interval of length \(Q^{2/3+\eta}\) within \(q\asymp Q\) gives at least
+one such value for sufficiently large \(Q\) (use \(\eta/2\) in
+the large-square error). Constants can be enlarged to cover
+finitely many cutoff scales.
+
+In particular the walk is defined at every step: with fixed
+current \(A\) and finitely many used values, take \(Q\) large and
+choose a squarefree \(q^2-A\) above them all. The walk is infinite,
+its terms distinct, and its running maximum is unbounded.
+If its running maximum is \(R\) and its current value is
+\(A\le R\), the first squarefree neighbor above \(R\) is
+\[
+ R+O_\eta(R^{5/6+\eta}),                                                \tag{2}
+\]
+by starting \(q\) just above \(\sqrt{A+R}\) and using the preceding
+short interval bound. Since this neighbor is unused, (2) bounds
+each record jump.
+
+Let \(V(X)\) count the eventual visited values at most \(X\).
+For every fixed sufficiently small \(\eta>0\),
+\[
+ V(X)\gg_\eta X^{2/3-\eta}.                                             \tag{3}
+\]
+Indeed the running maximum traverses \([X/2,X]\) through at least
+\(c_\eta X^{1/6-\eta}\) records with chosen value at least \(X/2\)
+and record predecessor \(A\le X\). This follows from (2) by
+including the first records passing both endpoints, whose
+overshoots are \(O_\eta(X^{5/6+\eta})\). The predecessors are distinct
+because the walk never repeats. For each such predecessor,
+all its squarefree neighbors in \([X/8,X/4]\) had already
+been used when the record was selected, by greediness. There
+are \(\gg\sqrt X\) of them by the fixed-proportion squarefree sieve
+in the interval \(\sqrt{A+X/8}\le q\le\sqrt{A+X/4}\). Any two
+distinct predecessors have \(O_\eta(X^\eta)\) common neighbors,
+since common neighbors give a factorization
+\((q-q')(q+q')=A-A'\). Select a constant times
+\(X^{1/6-\eta}\) predecessors. The total pair-overlap error is
+smaller than the sum of their individual counts. This proves (3).
+
+\section{One omission creates positive-density omitted parent sets}
+
+Let \(S=\mathcal F\setminus V\) be the set of omitted values, where
+here \(V\) denotes the set of all visited values. Suppose for
+contradiction that \(S\ne\varnothing\).
+
+Two consequences of greediness will be used. If \(y\in S\), then
+\[
+ k^2-y\in\mathcal F,\quad y\le 2k-1
+   \quad\Longrightarrow\quad k^2-y\in S.                              \tag{4}
+\]
+Indeed, at \(x=k^2-y\) the square \((k-1)^2\) would give a
+nonpositive complement, so \(y\) would be the least unused
+neighbor. Further, if a visited value \(x\) has an omitted
+neighbor \(y\le B\), then its actual successor is visited and
+less than \(y\), hence at most \(B\). Successors of distinct
+visited values are distinct. Therefore
+\[
+ \#\{x\in V : x+y\text{ is a square for some } y\in S,\ y\le B\}
+ \le V(B)\le B .                                                       \tag{5}
+\]
+
+Write \(S_i(T)=\#\{y\in S:y\le T,\ y\equiv i\pmod4\}\). We claim
+that
+\[
+ S_2(T)\gg_v T,\qquad S_3(T)\gg_v T                                    \tag{6}
+\]
+for all sufficiently large \(T\), with constants allowed to
+depend on a fixed omitted value \(v\).
+
+First, starting from an omitted class-1 value, (4) with even
+\(k\) gives an omitted class-3 value; from class 3 use odd
+\(k\) to get class 2. The squarefree sieve in the required
+parities ensures that these children exist for arbitrarily large
+\(k\). Thus choose an omitted \(v_2\equiv2\pmod4\).
+Using even \(k\) in (4) gives \(S_2(T)\gg_{v_2}\sqrt T\).
+
+We record a preliminary lower bound to initialize a later
+induction. Take all class-2 omitted parents \(y\le K\) and
+even \(k\) with \(\lceil K/2\rceil+2\le k\le K\). The images
+\(k^2-y\) are injectively labeled by \((k,y)\), since consecutive
+square intervals of width \(K\) are disjoint here. Every
+squarefree image is class 2 and omitted by (4).
+Small prime squares through \(K^{3/4}\) leave at least a
+positive constant times \(K S_2(K)\) pairs by the simple
+congruence sieve (the total endpoint errors per parent are
+\(O(K^{3/4})\)). Larger prime squares spoil at most
+\(\sum_{j>K^{3/4}}K^2/j^2=O(K^{5/4})\) distinct images,
+using injectivity, negligible against \(K S_2(K)\).
+Thus \(S_2(K^2)\ge c K S_2(K)\) for an absolute \(c>0\)
+and all sufficiently large \(K\). With \(K=\lfloor\sqrt T\rfloor\),
+iterate the density inequality down to a bounded base scale.
+This gives \(S_2(T)/T\gg_{v_2}(\log T)^{-C}\), with some fixed
+\(C>0\): each iteration costs a fixed multiplicative
+constant and at most \(O(\log\log T)\) iterations are needed.
+
+For the density amplification, choose a large fixed integer
+\(L\), put \(Q=\lfloor\sqrt T/2\rfloor\), and \(B=LQ\).
+For each class-2 omitted \(y\le B\), use even \(q\) in
+\([Q,2Q]\) and form squarefree \(x=q^2-y\). These lie below \(T\)
+and have class 2. For large \(Q\), each parent yields at least
+\(c_1 Q\) such values, with \(c_1>0\) independent of \(L\), by
+the uniform squarefree sieve. If \(y,y'\) are two distinct
+parents, a common image has \(|q-q'|\le B/(2Q)=L/2\) by the
+difference-of-squares equation; each nonzero \(q-q'\) gives
+at most one pair. Let \(s=S_2(B)\). The sum of image
+multiplicities is \(\gg Qs\), and their squared sum is
+\(O(Qs+Ls^2)\). By Cauchy--Schwarz there are
+\(\gg Q^2 s/(Q+Ls)\) distinct images. At most \(B\) are visited
+by (5). Hence, for absolute constants \(c_2,c_3>0\),
+\[
+ \frac{S_2(T)}T
+ \ \ge\ c_2\frac{L d}{1+L^2d}-\frac{c_3 L}{\sqrt T},
+ \qquad d=\frac{S_2(B)}B.                                              \tag{7}
+\]
+Choose \(L\) so \(c_2 L>4\). The right main term is increasing
+in \(d\); for \(d\ge\delta\), where \(0<\delta\le L^{-2}\),
+it is at least \(2\delta\). Choose a sufficiently large
+integer \(T_0\) and \(\delta>0\) so that all densities at integer
+scales \(B(T_0)\le T\le T_0\) exceed \(\delta\), and
+\(c_3L/\sqrt{T_0}<\delta\). These choices are possible via
+the preliminary \((\log T)^{-C}\) lower bound: take \(\delta\)
+at most half its guaranteed lower bound on the base interval
+and at most \(L^{-2}\); eventually it is larger than
+\(c_3L/\sqrt{T_0}\). Increase \(T_0\) also so \(B(T)<T\) for
+\(T\ge T_0\). Strong induction in (7), using
+\(B(T)\ge B(T_0)\), gives \(S_2(T)\ge\delta T\) throughout.
+
+Finally choose class-2 omitted parents \(y\le Q\) and odd
+\(q\in[Q,2Q]\). The images \(q^2-y\) are injective in \((q,y)\),
+class 3, and omitted if squarefree by (4). Each parent gives
+\(\gg Q\) squarefree images, and \(S_2(Q)\gg Q\), proving
+the class-3 part of (6).
+
+\section{Almost every point has a much smaller omitted neighbor}
+
+Fix \(\kappa=1/100\). Work on the integer annulus
+\(T\le x\le (1+\kappa)T\) and put \(Q=\sqrt T\).
+Let \(\mathcal P\) be the primes
+\[
+ (1-2\kappa)Q\le r\le (1-\kappa)Q.
+\]
+For odd squarefree \(x\), take as the parent set \(\mathcal T\)
+all class-2 omitted values \(y\le\kappa Q/10\); for even
+squarefree \(x\), use all class-3 omitted values in that range.
+These two possible sets are fixed for this annulus; each has
+\(\gg_v Q\) elements by (6).
+
+Whenever \(r\in\mathcal P\), \(y\in\mathcal T\), and \(x\equiv y\pmod r\),
+put
+\[
+ s=(x-y)/r,\qquad q=(s+r)/2,\qquad k=(s-r)/2,qquad
+ z=k^2-y=q^2-x.                                                         \tag{8}
+\]
+The integers \(r,s\) are both odd, so \(q,k\) are integral.
+The interval constraints give, for large \(Q\),
+\[
+ \tfrac34\kappa Q\le k\le 3\kappa Q,\qquad q\asymp Q.
+\]
+For the lower bound use \(x-y-r^2\ge (2\kappa-\kappa^2)Q^2-\kappa Q/10\)
+and \(2r\le2Q\); for the upper bound use \(x-y-r^2\le5\kappa Q^2\)
+and \(2r\ge2(1-2\kappa)Q\). In particular \(y\le2k-1\),
+\(z>1\), and \(z\le9\kappa^2 T<T/16\). If \(z\) is squarefree,
+it is omitted by (4), and is an omitted neighbor of \(x\).
+For fixed \(x\), distinct pairs \((r,y)\) in (8) yield distinct
+\(q\): if \(q\) were the same, then \(k=q-r\) would differ when
+\(r\) differs, and the successive \(k^2\) gaps exceed the entire
+allowed range of \(y\). If \(r\) also agreed, then \(y\) would agree.
+The residue modulo 4 of \(z\) is always safe. For \(x\equiv1\pmod4\)
+we have \(y\equiv2\), \(s\equiv-r\pmod4\), so \(q\) is even and
+\(z\equiv3\). For \(x\equiv3\) and \(y\equiv2\), \(s\equiv r\pmod4\),
+so \(q\) is odd and \(z\equiv2\). For \(x\equiv2\), either parity
+of \(q\) is safe.
+
+We prove there is a squarefree \(z\) in (8) for all but
+\(O_{v,\eta}(T^{1/2+\eta})\) squarefree \(x\) in the annulus.
+
+\textbf{Dispersion in the prime modulus \(r\).} For any fixed subset
+\(U\subseteq\mathcal T\) and subfamily \(P\subseteq\mathcal P\), define
+\[
+ F_{U,P}(x)=\sum_{r\in P}\sum_{y\in U}\mathbf1_{x\equiv y\pmod r},
+ \qquad \mu_{U,P}=|U|\sum_{r\in P}1/r .
+\]
+Then on this annulus
+\[
+ \sum_x |F_{U,P}(x)-\mu_{U,P}|^2\ll Q^3\log Q .                       \tag{9}
+\]
+Indeed the nonconstant Fourier frequencies are the distinct
+fractions \(j/r\), \(1\le j<r\), with coefficients
+\(r^{-1}\sum_{y\in U}e^{-2\pi i jy/r}\). Complete Parseval
+modulo \(r\) gives summed squared coefficient size at most
+\(|U|\sum_{r\in P}1/r\ll Q\), since the members of \(U\) are
+distinct modulo every \(r\). Distinct frequencies are
+\(\gg Q^{-2}\) apart on the unit circle. The sum of the
+absolute values of their exponential Gram matrix entries
+in any row is \(O(Q^2\log Q)\): the entry at a difference
+\(t\) is bounded by \(\min(O(Q^2),1/(2\|t\|))\), and
+at distance of order \(jQ^{-2}\) there are \(O(1)\) entries
+per such spacing bin. The elementary inequality
+\(2|uv|\le |u|^2+|v|^2\) now proves (9).
+
+Set \(Z=(\log Q)^3\). For each of the two parent sets,
+consider all functions in (9) with
+\(U=\{y\in\mathcal T:y\equiv a\pmod D\}\),
+\(P=\{r\in\mathcal P:r\equiv c\pmod D\}\), and
+\[
+ D=9\quad\text{or}\quad D=9p^2\ (5\le p\le Z,\ p\text{ prime}).
+\]
+There are \(O((\log Q)^{15})\) function choices in total.
+With error threshold \(Q/(\log Q)^{20}\) in (9), all these
+functions simultaneously agree with their means to the
+specified threshold outside a set of \(O(Q(\log Q)^{56})\)
+integers \(x\) in the annulus, by Chebyshev and a union bound.
+At a nonexceptional \(x\), the error in summing any selection
+of the categories, over all relevant \(D\), is
+\(O(Q/(\log Q)^5)\). The selection may depend on \(x\).
+
+\textbf{Small prime squares.} For odd \(p\le Z\), the residue of
+\(q\) in (8) modulo \(p^2\) is determined by \(x,y,r\) modulo
+\(p^2\), since \(r\ne p\). For fixed squarefree \(x,y\), at
+most four unit residues of \(r\) modulo \(p^2\) can make
+\(p^2\mid z\). In fact there are at most two possible
+\(q_0\) with \(q_0^2\equiv x\pmod{p^2}\); for each, the
+equation \(q\equiv q_0\) implies
+\[
+              (r-q_0)^2\equiv y\pmod{p^2},
+\]
+with at most two solutions, since \(y\) is squarefree.
+
+First ensure \(9\nmid z\). Each fixed \(x,y\) admits at
+least two of the six unit residue classes for \(r\) modulo
+9 by the preceding bound. Let \(F_3(x)\) count pairs in
+(8) with this condition, and let \(\mu_3(x)\) be the sum
+of means of the contributing categories with \(D=9\).
+By the prime number theorem in progressions,
+\(\mu_3(x)\gg |\mathcal T|/\log Q\gg_v Q/\log Q\).
+
+For each prime \(5\le p\le Z\), let \(F_{3,p}(x)\) also
+require \(p^2\mid z\) and let \(\mu_{3,p}(x)\) be its
+corresponding sum of means with \(D=9p^2\). By the Chinese
+remainder theorem, in each good residue class of \(r\) modulo
+9, at most four of the \(\varphi(p^2)\) refinements are bad at
+\(p\), for each fixed \(x,y\). By Siegel--Walfisz and
+partial summation, uniformly over the moduli being used
+and their unit classes \(c\),
+\[
+ \sum_{\substack{r\in\mathcal P;r\equiv c\pmod D}}\frac1r
+ =\frac{1+o(1)}{\varphi(D)}
+   \int_{(1-2\kappa)Q}^{(1-\kappa)Q}\frac{dt}{t\log t}.
+\]
+Here the Siegel--Walfisz input is: for fixed \(A,B>0\), uniformly
+in \(D\le(\log t)^B\) and \(\gcd(c,D)=1\),
+\[
+ \pi(t;D,c)=\operatorname{Li}(t)/\varphi(D)
+       +O_{A,B}\!\left(t/(\log t)^A\right).
+\]
+With \(D\le9(\log Q)^6\), take \(B=7\) and \(A\) sufficiently
+large. The interval has fixed relative width and partial
+summation gives the displayed reciprocal-prime estimate. Thus, uniformly in the squarefree
+\(x\) under consideration,
+\[
+ \mu_{3,p}(x)\le (1+o(1))\frac{4}{p(p-1)}\mu_3(x).
+\]
+The sum of these upper proportions is strictly below 1:
+even summing over all odd integers at least 5 gives
+\[
+ \sum_{j\ge2}\frac{4}{(2j+1)2j}
+   =4(1-\log 2-1/6)<2/3 .
+\]
+The last inequality follows, for example, from \(\log2=2\operatorname{arctanh}(1/3)>2/3\).
+Consequently, at every nonexceptional squarefree \(x\),
+at least \(c_v Q/\log Q\) pairs in (8) survive all primes
+up to \(Z\). This follows by the union bound
+\(F_3(x)-\sum_p F_{3,p}(x)\), and then using the summed
+dispersion error \(O(Q/(\log Q)^5)\).
+
+\textbf{Larger prime squares.} By (1) with \(A=x\) and \(Y=Z\), the
+number of \(q\asymp Q\) such that \(q^2-x>1\) and some prime
+\(p>Z\) squares into \(q^2-x\) is
+\(O_\eta(Q/Z+Q^{2/3+\eta})=o(Q/\log Q)\) if \(\eta<1/3\).
+Each \(q\) contributes at most one pair (8), as shown earlier.
+Thus a squarefree \(z\) exists for every such
+nonexceptional \(x\). The number of exceptions
+\(O(Q(\log Q)^{56})\) is \(O_\eta(T^{1/2+\eta})\) for any
+fixed \(\eta>0\). We have proved the required assertion:
+all but this many squarefree \(x\) in the annulus have a
+squarefree omitted neighbor \(z<T/16\).
+
+\section{Contradiction}
+
+For any sufficiently large \(X\), cover \([X/16,X]\) by a
+fixed number of the preceding annuli, with scale ratios
+\(1+\kappa\). Except for \(O_{v,\eta}(X^{1/2+\eta})\) values
+in total, every visited \(x\) in \((X/16,X]\) has an omitted
+neighbor at most \(X/16\). Its successor is therefore smaller
+than that neighbor and hence a visited value at most \(X/16\).
+Use the injectivity of successors, or (5), to obtain
+\[
+ V(X)\le 2V(X/16)+O_{v,\eta}(X^{1/2+\eta}).
+\]
+For any fixed \(\eta>0\) this gives
+\(V(X)=O_{v,\eta}(X^{1/2+\eta})\) by iteration, since
+\(2/16^{1/2+\eta}<1\). Choose, for example, \(\eta=1/30\).
+This contradicts (3). Hence no omission \(v\) exists, and
+every squarefree integer greater than 1 occurs.
+\end{document}

@@ -1,0 +1,2 @@
+Direct exact checks: N = 79..1,795,599; maximum least witness 89.
+All 998,661 square-root bins verified; minimum (margin, t, b, primes, failure bound) = (1, 1372, 1406, 2, 1).

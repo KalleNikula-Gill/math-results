@@ -1,0 +1,92 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{230A}{\ensuremath{\lfloor}}
+\DeclareUnicodeCharacter{230B}{\ensuremath{\rfloor}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\newtheorem{theorem}{Theorem}
+\title{Simultaneous obstructions to binary-shifted quadratic forms}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each $B>0$ and all sufficiently large $X$, at least $X\exp(-6\log X/(\log\log X)^B)$ integers in $[X/2,X]$ are not of the form $u^2+t v^2+2^a+c2^b$ for any $(t,c)\in\{2,5\}\times\{3,5\}$. Fixed-field Chebotarev, an exponent covering, and the Chinese remainder theorem give a simultaneous disproof of several conjectures of Zhi-Wei Sun.
+\end{abstract}
+\textbf{Main result.} For each fixed real \(B>0\) and all sufficiently large real \(X\), at least \[
+ X\exp\!\left(-\frac{6\log X}{(\log\log X)^B}\right)
+\] integers \(N\in[X/2,X]\) have \textbf{none} of the representations \[
+  N=u^2+t v^2+2^a+c\,2^b,\qquad
+  (t,c)\in\{2,5\}\times\{3,5\},\quad u,v,a,b\in\mathbb Z_{\ge0}.
+\] In fact the proof constructs a residue class of counterexamples within that interval. This completely disproves Zhi-Wei Sun's \href{https://oeis.org/A302983}{A302983} (equivalently \href{https://oeis.org/A302985}{A302985}), \href{https://oeis.org/A302984}{A302984}, and also applies to \href{https://oeis.org/A302982}{A302982}. It disproves the more restrictive \href{https://oeis.org/A303338}{A303338} because \(4^w=2^{2w}\). This is an unconditional existence and counting proof. No explicit decimal counterexample or numerical threshold is claimed; the appendix specifies a finite search guaranteed to terminate.
+
+Throughout, \(\log\) denotes the natural logarithm.
+
+\subsection{Local obstructions reduce the shifts to twelve one-parameter sequences}\label{local-obstructions-reduce-the-shifts-to-twelve-one-parameter-sequences}
+
+Choose \(N\equiv7\pmod8\). A square is congruent to \(0,1,4\) modulo \(8\). Both \(u^2+2v^2\) and \(u^2+5v^2\) omit the residue \(7\). Therefore any alleged representation needs \(\min(a,b)\le2\); when both exponents are at least three, the residual is \(7\bmod8\). All remaining shifts are covered by twelve labels: \[
+ s(j,c,0;e)=2^j+c2^e,\qquad
+ s(j,c,1;e)=c2^j+2^e,\qquad
+ j\in\{0,1,2\},\quad c\in\{3,5\}.
+\] A duplicated shift is harmless. When \(N\le X\), an exponent above \(L=\lceil\log_2 X\rceil\) makes the shift exceed \(N\).
+
+Call an odd prime \(q\) \emph{common inert} if both \(-2\) and \(-5\) are quadratic nonresidues modulo \(q\). If \(q\mid u^2+t v^2\) for one of \(t=2,5\), then \(q\mid u,v\): otherwise \(v\) can be inverted and would give a square root of \(-t\). In particular \(q^2\mid u^2+t v^2\). Hence \(N\equiv s\pmod q\) but \(N\not\equiv s\pmod{q^2}\) rules out \textbf{both} forms for the residual \(N-s\), including the residual zero.
+
+\subsection{A reciprocal-order estimate}\label{a-reciprocal-order-estimate}
+
+For an odd prime \(q\), put \(d_q=\operatorname{ord}_q(2)\), and put \(I_q=(q-1)/d_q\). We claim that \[
+ \lim_{x\to\infty}\frac{1}{\log\log x}
+       \sum_{\substack{q\le x\\q\text{ common inert}\\q\nmid 30}}\frac{I_q}{q}
+       =+\infty.
+\] The finitely many excluded primes do not matter. For a fixed odd positive integer \(k\), define \(F_k=\mathbb Q(\zeta_k)\), \(K_k=F_k(2^{1/k})\), and \(E=\mathbb Q(\sqrt{-2},\sqrt{-5})\). The extension \(K_k/F_k\) is Galois because \(F_k\) contains the \(k\)-th roots of unity, and its Galois group embeds in the cyclic group of order \(k\). Thus its degree is odd and at most \(k\). Every quadratic subfield of \(K_k\) must be contained in \(F_k\): otherwise adjoining that quadratic field to \(F_k\) would give a degree-two subextension of \(K_k/F_k\).
+
+The cyclotomic field of odd conductor \(k\) is unramified at 2 (its discriminant has prime factors only among those dividing \(k\)). The three quadratic subfields of \(E\) have discriminants \(-8,-20,40\); all ramify at 2. Hence \(E\cap K_k=\mathbb Q\): every nontrivial subfield of the biquadratic \(E\) contains one of those three quadratic fields. The compositum consequently has Galois group \(\operatorname{Gal}(K_k/\mathbb Q)\times\operatorname{Gal}(E/\mathbb Q)\).
+
+Choose the Frobenius element that is the identity in \(K_k\) and nontrivial on both imaginary quadratic subfields. It is a singleton conjugacy class, and the Chebotarev density theorem gives these primes counting asymptotic \(\delta_k\operatorname{Li}(x)\), with \[
+  \delta_k=\frac{1}{4[K_k:\mathbb Q]}
+              \ \ge\frac{1}{4k\varphi(k)}.
+\] Such primes are common inert. Apart from finitely many ramified or bad primes, splitting in \(K_k\) implies that \(k\mid q-1\) and that \(2\) is a \(k\)-th power in \(\mathbb F_q^\times\). A cyclic group calculation then gives \(k\mid I_q\). This is the usual Kummer splitting criterion; see \href{https://papparnta.github.io/pappa/papers/math_comp_2015.pdf}{Pappalardi, \emph{Divisibility of reduction in groups of rational numbers}, equation (9)}. No uniform form of Chebotarev is used.
+
+For any fixed finite set of odd \(k\), write \(I_q=\sum_{k\mid I_q}\varphi(k)\) and retain those nonnegative contributions. Partial summation of the Chebotarev asymptotic gives a reciprocal-prime sum \((\delta_k+o(1))\log\log x\) for each fixed \(k\). Therefore the liminf of the ratio in the claim is at least \(\frac14\sum_{k\le K,\ k\ {\rm odd}}1/k\), for \textbf{each fixed} \(K\). This diverges as \(K\) grows, proving the claim. The \(k=1\) case also gives \((1/4+o(1)) x/\log x\) common inert primes in \((x,2x]\).
+
+\subsection{Covering the exponents, then closing the size bound}\label{covering-the-exponents-then-closing-the-size-bound}
+
+For each common inert prime \(q\le x\) not dividing 30, choose independently and uniformly a label among the twelve arms and an exponent residue \(r\bmod d_q\). Prescribe \(N\equiv s(r)\pmod q\) for that arm. Among its \(q\) lifts modulo \(q^2\), choose one uniformly. For each fixed labelled exponent \(0\le e\le L\), the chance that this prime was dedicated to the correct label, matches \(e\bmod d_q\), and gives exact divisibility once is \[
+ \frac{1}{12d_q}\left(1-\frac1q\right)=\frac{I_q}{12q}.
+\] Indeed, among the \(q\) allowed lifts exactly one coincides with \(s(e)\bmod q^2\). Independence across primes and \(1-y\le e^{-y}\) bound the expected number of uncovered labelled positions by \[
+ 12(L+1)\exp\!\left(-\frac1{12}\sum_{\substack{q\le x\\q\text{ common inert}\\q\nmid30}} I_q/q\right).
+\] Set \(x=\log X/(\log\log X)^B\). Then \(\log x\sim\log\log X\), and the estimate in Section 2 makes the displayed bound \(O_B(L/(\log x)^{B+3})=o(x/\log x)\). Thus some choices leave at most \(o(x/\log x)\) labelled positions. Assign each still uncovered position a distinct common inert prime \(x<q\le2x\), of which there are more than enough. Prescribe \(N\equiv s(e)+q\pmod{q^2}\) for that position.
+
+Combine the congruences for \(N\) modulo \(8\) and the chosen prime squares by the Chinese remainder theorem. Their combined modulus \(M\) satisfies \[
+ \log M\le \log 8+2\sum_{q\le2x,\ q\text{ prime}}\log q=(4+o(1))x
+\] by the prime number theorem. Since \(x=o(\log X)\), the number of members of this residue class in \([X/2,X]\) is at least \(X/(2M)-1\), and for all sufficiently large \(X\) it is at least \(Xe^{-6x}\). Every member has all twelve labelled arms blocked through \(L\). Larger exponents give a negative residual, and pairs with both exponents at least three were ruled out modulo \(8\). This proves the theorem for all \(u,v,a,b\), including zero.
+
+\subsection{Exact constructive interpretation}\label{exact-constructive-interpretation}
+
+The choices are replaceable by a deterministic procedure. At each prime, choose the residue modulo \(q^2\) that covers the largest number of currently uncovered labelled positions. The optimum is at least the expectation for the choice used above; the same upper bound on the number left follows by iteration. Ties can go to the least nonnegative residue. For a simple guaranteed terminating search, try integers \(x=2,3,\dots\), put \(L=10x\), and assign distinct patch primes as above whenever enough are available. Let \(r\in[0,M-1]\) be the final CRT residue. Return \(M+r\) only if it is less than \(2^L\). The reciprocal-order estimate gives a successful patch for all sufficiently large \(x\) with this choice of \(L\); the modulus estimate \(\log M\le(4+o(1))x\) implies \(M+r<2^{10x}\) for all sufficiently large \(x\). The enclosed checker implements this finite construction and an independent certificate replay. It has not been run to a full numerical witness.
+
+\subsection{Acknowledgments}\label{acknowledgments}
+
+This work was developed with AI research and writing assistance. The accompanying notes distinguish the scope of the mathematical argument and the separate computational checks.
+
+\end{document}

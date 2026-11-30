@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Exact growth of an absolute three-term recurrence}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For the recurrence $z_{n+3}=|z_{n+2}-z_{n+1}-z_n|$, each positive integer seed eventually has period at most two or its running maximum follows a shifted square-root law. The parity of the normalized outer difference determines which case occurs.
+\end{abstract}
+\href{https://oeis.org/wiki/Talk:Conjectures/List}{OEIS conjecture list} states the square-root law for unbounded seeds in its entry for \href{https://oeis.org/A077653}{A077653}. Our convention on the running maximum follows the equivalent formulation in \href{https://oeis.org/A077623}{A077623}.
+
+Let \(z_1=x,z_2=y,z_3=z\) be positive integers and
+
+\[
+ z_{n+3}=|z_{n+2}-z_{n+1}-z_n|,\qquad
+ R(n)=\max_{1\le i\le n}z_i,\qquad g=\gcd(x,y,z).
+\]
+
+Then the complete classification is:
+
+
+\begin{itemize}
+
+\item If \((z-x)/g\) is even, the orbit is eventually periodic with period at most 2.
+\item If \((z-x)/g\) is odd, the orbit is unbounded. For an integer \(w\) determined by the seed,
+\end{itemize}
+\[
+  \boxed{\displaystyle R(n)=g\lfloor\sqrt{n+w}\rfloor\quad\text{for all sufficiently large }n.}
+  \]
+
+This proves the square-root law for primitive seeds and corrects it for general seeds. In particular the coefficient-one law stated for general positive unbounded seeds in the \href{https://oeis.org/wiki/Talk:Conjectures/List}{OEIS conjecture-list discussion} is false as written, without a primitive-seed restriction.
+
+\section{A finite block reduction}
+Write a state as a triple \((a,b,c)\) and \(T(a,b,c)=(b,c,|c-b-a|)\). The gcd stays unchanged: the new last entry is up to sign a linear combination of the three old entries with coefficient of \(a\) equal to \(-1\), so both triples generate the same ideal in \(\mathbb Z\). We work throughout with nonnegative entries, as zeros may appear after the seed.
+
+If \(c=a\), the state \((a,b,a)\) alternates with \((b,a,b)\). If \(c<a\), then \(T\) is \((b,c,a+b-c)\), whose outer difference is \(a-c>0\). Thus it suffices to analyze states of the form \((a,b,a+D)\), \(D>0\).
+
+If \(b\ge D\), two exact steps give
+
+\[
+ (a,b,a+D)\ \longmapsto\ (a+D,b-D,a+2D).
+\]
+
+The first new last entry is \(b-D\) and the second is \(a+2D\), so there is no further sign assumption. Write \(b=tD+r\), \(0\le r<D\), and take these \(t\) pairs of steps. The resulting state is \((A,r,A+D)\), where \(A=a+tD\). One more step gives
+
+\[
+ (r,A+D,D-r).
+\]
+
+Its outer difference is \(D-2r\). If it is zero, the state is periodic. If it is negative, one further step as above makes the outer difference positive with magnitude \(2r-D\). Whenever \(0<r<D\), the resulting positive difference is strictly below \(D\).
+
+When \(r=0\), the resulting state is \((0,A+D,D)\), with difference \(D\) unchanged. Its middle residue modulo \(D\) at the next block is \(A\bmod D=a\bmod D\). If this is nonzero, the next block strictly decreases \(D\) or enters period 2. If it too vanishes, \((0,A+D,D)\) has gcd exactly \(D\) and is a canonical state \((0,mg,g)\) where \(g=D\) and \(m\ge1\). Since positive integer differences cannot strictly descend forever, every orbit reaches a period-2 state or this canonical form after finitely many blocks. Indeed, at most one consecutive nonterminal block can fail to decrease the positive difference.
+
+\section{Growth and the parity test}
+Scale a canonical state by its gcd to get \((0,m,1)\) for some \(m\ge1\). If the entry \(m\) occupies position \(t\), the two-step formula with \(D=1\) gives successive pairs
+
+\[
+ (m-1,2),\ (m-2,3),\ldots,\ (0,m+1)
+\]
+
+after the current entry 1 at position \(t+1\). There is no new value above \(m\) before the final \(m+1\), at \(t+2m+1\). The next step is 1 and restores the state \((0,m+1,1)\). Thus the first positions of the successive larger values in this tail grow by \(2m+1=(m+1)^2-m^2\); they are exactly \(j^2-w\), \(j\ge m\), with \(w=m^2-t\). Once this staircase catches the finite maximum before its start, it is also the global running maximum. Scaling back gives \(g\lfloor\sqrt{n+w}\rfloor\).
+
+After division by the invariant gcd, the parity of the outer difference is invariant under each step, since
+
+\[
+ |c-b-a|-b\equiv c-a\pmod2.
+\]
+
+A periodic state has difference 0, while the normalized canonical state has difference 1. These are the two possible ends of the block reduction, proving the sharp parity criterion.
+
+\section{Literal counterexamples and exact offsets}
+In the seed \((1,2,2)\), the triple \((3,0,4)\) ends at \(n=7\), and at \(n=8\) the state is \((0,4,1)\). This yields \(w=4^2-7=9\) and \(R(n)=\lfloor\sqrt{n+9}\rfloor\) for \(n\ge7\). For every integer \(C\ge2\), the seed
+
+\[
+ (C,2C,2C)
+\]
+
+therefore has \(R(n)=C\lfloor\sqrt{n+9}\rfloor\) for \(n\ge7\). The limit \(R(n)/\sqrt n=C\ne1\) rules out every offset in the coefficient-one law. One can take \(C=2\) for a minimal-size presentation or \(C=10^{999999}\) so that all three starting integers have exactly one million decimal digits. Neither example relies on guessing unboundedness numerically.
+
+For a primitive giant-family example, the seed \((A,B,A+1)\) has initial \(D=1\), and the reduction enters \((0,A+B+1,1)\) with the middle entry at index \(2B+3\). Thus its exact eventual offset is \((A+B+1)^2-2B-3\), for arbitrary positive \(A,B\).
+
+The attached standard-library replay implements the acceleration, cross-checks many small seeds against direct steps, and verifies the published example offsets \(9,29,157\) for \((1,2,2),(1,2,4),(1,2,8)\). It also checks the correction on the compressed giant seed.
+
+
+\end{document}

@@ -1,0 +1,2 @@
+2631 exact certificates verified, including a 501-digit target.
+Additional 81-digit target: certificate SHA-256 aa7907955fb0437da0be4fd62c71e1a73d154c33d7377528713b4300f210af44

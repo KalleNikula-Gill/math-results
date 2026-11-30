@@ -1,0 +1,50 @@
+FINITE 4 max-merge candidates [4] partitions tested 2 exception
+FINITE 5 max-merge candidates [4, 6] partitions tested 3 canonical
+FINITE 6 max-merge candidates [4, 6, 8, 9] partitions tested 5 canonical
+FINITE 7 max-merge candidates [8, 9] partitions tested 3 canonical
+FINITE 8 max-merge candidates [4, 6, 8, 9] partitions tested 5 canonical
+FINITE 9 max-merge candidates [4, 6, 8, 9, 10, 15] partitions tested 12 canonical
+FINITE 10 max-merge candidates [6, 8, 9, 10, 15, 25] partitions tested 12 canonical
+FINITE 11 max-merge candidates [9, 15, 25] partitions tested 5 canonical
+FINITE 12 max-merge candidates [9, 12, 15, 25] partitions tested 6 canonical
+FINITE 13 max-merge candidates [15, 25] partitions tested 3 canonical
+FINITE 14 max-merge candidates [15, 25] partitions tested 3 canonical
+FINITE 15 max-merge candidates [15, 25] partitions tested 3 canonical
+FINITE 16 max-merge candidates [15, 25] partitions tested 3 canonical
+FINITE 17 max-merge candidates [25] partitions tested 2 canonical
+FINITE 18 max-merge candidates [21, 25, 35, 49] partitions tested 5 canonical
+FINITE 19 max-merge candidates [21, 25, 35, 49] partitions tested 5 canonical
+FINITE 20 max-merge candidates [21, 25, 35, 49] partitions tested 5 canonical
+FINITE 21 max-merge candidates [21, 25, 35, 49] partitions tested 5 canonical
+FINITE 22 max-merge candidates [21, 25, 35, 49] partitions tested 5 canonical
+FINITE 23 max-merge candidates [25, 35, 49] partitions tested 4 canonical
+FINITE 24 max-merge candidates [25, 35, 49] partitions tested 4 canonical
+FINITE 25 max-merge candidates [25, 35, 49] partitions tested 4 canonical
+FINITE 26 max-merge candidates [25, 35, 49] partitions tested 4 canonical
+FINITE 27 max-merge candidates [25, 35, 49] partitions tested 4 canonical
+FINITE 28 max-merge candidates [25, 35, 49] partitions tested 7 canonical
+FINITE 29 max-merge candidates [25, 35, 49] partitions tested 4 canonical
+FINITE 30 max-merge candidates [25, 35, 49] partitions tested 4 canonical
+FINITE 31 max-merge candidates [35, 49] partitions tested 3 canonical
+FINITE 32 max-merge candidates [35, 49] partitions tested 3 canonical
+FINITE 33 max-merge candidates [35, 49] partitions tested 3 canonical
+FINITE 34 max-merge candidates [35, 49] partitions tested 3 canonical
+FINITE 35 max-merge candidates [35, 49] partitions tested 3 canonical
+FINITE 36 max-merge candidates [35, 49] partitions tested 3 canonical
+FINITE 37 max-merge candidates [49] partitions tested 2 canonical
+FINITE 38 max-merge candidates [49] partitions tested 2 canonical
+FINITE 39 max-merge candidates [49] partitions tested 2 canonical
+FINITE 40 max-merge candidates [49] partitions tested 2 canonical
+FINITE 41 max-merge candidates [49] partitions tested 2 canonical
+FINITE 42 max-merge candidates [49] partitions tested 2 canonical
+FINITE 43 max-merge candidates [49] partitions tested 2 canonical
+FINITE 44 max-merge candidates [49] partitions tested 2 canonical
+FINITE 45 max-merge candidates [49] partitions tested 2 canonical
+FINITE 46 max-merge candidates [49] partitions tested 2 canonical
+FINITE 47 max-merge candidates [49] partitions tested 2 canonical
+FINITE 48 max-merge candidates [49] partitions tested 2 canonical
+FINITE 49 max-merge candidates [49] partitions tested 2 canonical
+FINITE 50 max-merge candidates [49] partitions tested 2 canonical
+FINITE 51 max-merge candidates [49] partitions tested 2 canonical
+FINITE 52 max-merge candidates [49] partitions tested 2 canonical
+FINAL n=0..9999 largest candidate-bearing n 52 candidate-bearing n count 49 partitions tested 177 only exception n=4

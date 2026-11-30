@@ -1,0 +1,65 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\DeclareUnicodeCharacter{010D}{\v{c}}
+\DeclareUnicodeCharacter{00E1}{\'{a}}
+\DeclareUnicodeCharacter{0151}{\H{o}}
+\title{Least moduli with prescribed invariant factors of order two}
+\author{Kalle Nikula-Gill}
+\date{}
+\hypersetup{pdfauthor={Kalle Nikula-Gill}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For \(n\ge2\), the least modulus \(a(n)\) whose unit group has exactly \(n\) invariant factors of order two is eight times a squarefree odd integer. We compute \(a(11)\) and \(a(12)\) exactly; the former does not divide the latter.
+\end{abstract}
+Let \(a(n)\) be the least positive modulus whose group of units has exactly \(n\) invariant factors of order 2; the factors are written as a divisibility chain. This resolves the two \href{https://oeis.org/A302109}{conjectures in OEIS A302109}, in their substantive range \(n\ge2\): \textbf{\(a(n)/4\) is always squarefree, but the minima are not nested by divisibility.} The certified counterexample is
+\[
+a(11)=874033378060920,\qquad
+a(12)=120025194365695080.
+\]
+The former is a multiple of 167 and the latter is 1 modulo 167. The second number also corrects the published value for \(a(12)\).
+
+\section{The group-theoretic reduction and squarefreeness}
+
+By the Chinese remainder theorem, the local cyclic factors at odd prime powers \(p^e\) have order \(p^{e-1}(p-1)\). The local factor for 2 is trivial modulo 2, is \(C_2\) modulo 4, and is \(C_2\times C_{2^{e-2}}\) modulo \(2^e\) for \(e\ge3\). All nontrivial local cyclic factors have even order. Let \(r\) be their number and define \(t\) as the largest of the counts of orders divisible by 4 or divisible by an odd prime \(q\), taking \(t=0\) when all counts vanish. In forming invariant factors, the positive primary valuations for each prime are sorted and right-aligned in the \(r\) slots. The 2-primary valuation is at least one in every slot, and the slots with either an increased 2-primary valuation or a positive odd-primary valuation form a terminal segment of length \(t\). Exactly \(r-t\) invariant factors therefore equal \(C_2\).
+
+Multiplying a modulus by a prime increases \(r-t\) by at most one. For a new prime, at most one cyclic factor is added. Increasing an existing odd exponent enlarges the corresponding order by multiplication; for 2 the only transitions that add a cyclic factor are \(2\to4\) and \(4\to8\), and the transition \(8\to16\) only enlarges one order. Thus \(r\) increases by at most one, and no count used to form \(t\) decreases. Starting at modulus 1 and inserting prime factors one at a time, any modulus with at least \(n\) factors of order 2 has a divisor with exactly \(n\). In particular, minimizing for exactly \(n\) is equivalent to minimizing for at least \(n\).
+
+At such a minimum any exponent of an odd prime above one could be dropped to one without changing \(r\) or increasing \(t\), which is impossible. Likewise any 2-adic exponent above three could be dropped to three. Exponent one contributes no factors and can be dropped. If the minimum is odd and \(n\ge2\), there are at least two distinct odd primes in it, hence one \(p\ge5\). Replace that \(p\) by 4; this replaces its local cyclic factor by \(C_2\), so \(r-t\) does not decrease and the modulus strictly decreases. If the exponent is two, there must be an odd prime \(p\) since the group modulo 4 alone has only one \(C_2\). Replace \(p\) by multiplying the 2-part by two; this again replaces its local factor by an extra \(C_2\), and costs only a ratio \(2/p<1\). Therefore
+\[
+a(n)=8\prod_{p\in P}p,\qquad n\ge2,
+\]
+for distinct odd primes \(P\). This proves that \(a(n)/4\) is squarefree, with the stronger conclusion that \(v_2(a(n))=3\).
+
+\section{Two exact minima}
+
+For an odd prime \(p\), give it the feature 2 if \(4\mid p-1\), and give it feature \(q\) for each odd prime \(q\mid p-1\). The two local \(C_2\)'s at 8 have no features. Write \(k=|P|\). Then the number of \(C_2\)'s is \(k+2-t\), where \(t\) is the largest feature multiplicity. For exact value \(n\) we must have \(k=n+t-2\). Since 3 is the only odd prime without any feature, \(t=0\) cannot occur at \(n=11,12\).
+
+\textbf{Cap \(t=1\).} A prime larger than 5 with feature 2 can be replaced by 5, which has only that feature; 5 cannot already be present because the cap is one. Analogously a prime larger than 7 with feature 3, or larger than 11 with feature 5, can be replaced by 7 or 11, respectively. So no such larger primes occur in a minimum subject to this cap. The first eleven primes left after these exclusions, in order, are
+\[
+3,5,7,11,23,47,59,83,107,167,179.
+\]
+At \(n=11\) the first ten satisfy the cap exactly and their product times 8 is \(874033378060920\). At \(n=12\) even the product of the first eleven times 8 exceeds \(120025194365695080\).
+
+\textbf{Caps \(t=2,3\).} Ignore all features except 2 and 3 for a lower bound. Classify primes in four classes by presence of these features: neither, 2 only, 3 only, both. Write the class sizes as \((g,u,v,w)\). The necessary constraints are \(u+w\le t\), \(v+w\le t\) and \(g+u+v+w=k\). Given these sizes, the smallest classwise product uses each class's first primes. The finite products, including the factor 8, give the following lower bounds:
+
+\begin{center}\small
+\resizebox{\linewidth}{!}{\begin{tabular}{lll}\toprule
+\(k,t\) & Minimum lower bound & Minimizing class sizes\\
+\midrule
+11, 2 & 1121730788464440 & (7,2,2,0)\\
+12, 2 & 120025194365695080 & (8,2,2,0)\\
+13, 3 & 1008435978829531560 & (7,3,3,0)\\
+\bottomrule\end{tabular}}
+\end{center}
+
+These bounds need only the primes through 179. If a requested class prefix goes beyond this list, omit the unavailable larger primes; this can only lower its product, so the tabulated minimum is still a valid lower bound. The small verifier uses only trial division and loops over \(0\le w\le t,\ 0\le u,v\le t-w\), then sets \(g=k-u-v-w\) and discards \(g<0\). Its full exact replay is included.
+
+The second row is attained by \(P=(3,5,7,11,17,19,23,47,59,71,83,107)\), which has maximum feature multiplicity exactly two even when all features are counted. Finally, at \(n=11\) every cap \(t\ge3\) requires at least 12 distinct odd primes, and at \(n=12\) every cap \(t\ge4\) requires at least 14. The respective products of the first 12 and first 14 odd primes times 8 already exceed the proposed values. These comparisons exhaust the possible caps, prove both minima, and refute divisibility.
+\end{document}

@@ -1,0 +1,2 @@
+'finiteWitnesses' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'boundOverSmallCutoff' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]

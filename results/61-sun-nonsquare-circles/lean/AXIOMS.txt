@@ -1,0 +1,2 @@
+'NonsquareCircles.witness13' does not depend on any axioms
+'NonsquareCircles.noDistinctDifferences13' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]

@@ -1,0 +1,52 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\title{First exceptional divisor counts for restricted prime bases}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any infinite increasing list of allowed prime bases with first term $b$, the smallest exceptional divisor count with least prime factor $p$ is $p^k$, where $k-1$ is the number of allowed primes less than $b^p$. We give the minimizing integer and specialize the formula to all primes and to primes congruent to $1$ modulo $4$.
+\end{abstract}
+An exceptional divisor count is one for which the usual greedy construction does not give the smallest integer with that many divisors. \href{https://oeis.org/A331613}{OEIS A331613} and \href{https://oeis.org/A340624}{OEIS A340624} ask for the first exception in two settings. Both follow from the same exchange argument.
+
+\section{General exchange theorem}\label{general-exchange-theorem}
+
+Fix any increasing infinite list of allowed primes \(B_1,B_2,\ldots\), and put \(b=B_1\). For \(N>1\) let \(d_1\ge\cdots\ge d_r\) be the prime factors of \(N\) with multiplicities, and write \[
+G(N)=\prod_{j=1}^r B_j^{d_j-1}.
+\] This integer has \(N\) positive divisors. Say \(N\) is exceptional if an integer with allowed prime bases and exactly \(N\) divisors is smaller than \(G(N)\).
+
+For every prime \(p\), put \(k=1+\#\{j:B_j<b^p\}\). Then the smallest exceptional \(N\) with least prime factor \(p\) is \(p^k\), and the exact minimum at that first exception is \[
+H=b^{p^2-1}\prod_{j=2}^{k-1}B_j^{p-1}.
+\]
+
+\textbf{Proof.} Consider any allowed \(M\) with exactly \(N\) divisors, where the prime factors of \(N\) are all at least \(p\). If \(M\) uses \(s\) distinct prime bases, replace them in increasing order by \(B_1,\ldots,B_s\), preserving exponents. This retains the divisor count and cannot increase \(M\).
+
+The exponent-plus-one factors multiply to \(N\), so \(s\le r=\Omega(N)\). Whenever \(s<r\), some exponent plus one is composite, say \(xy\) with \(x\) a prime factor and \(y\ge2\). Then \(x\ge p\). If \(s+1<k\), introduce the allowed prime \(L=B_{s+1}\) and replace this single prime power as follows: \[
+Q^{xy-1}=Q^{x-1}(Q^x)^{y-1}\quad\longmapsto\quad Q^{x-1}L^{y-1}.
+\] The divisor count is unchanged and the product decreases since \(L\le B_{k-1}<b^p\le Q^x\).
+
+If \(N<p^k\), then \(p^r\le N\) gives \(r<k\). Repeatedly split until the exponents plus one are the \(r\) prime factors of \(N\). The product is now minimized by placing the largest exponents on the smallest prime bases: for \(Q<R\) and \(u<v\), \(Q^vR^u<Q^uR^v\). Thus the final sorted product \(G(N)\) is no larger than the original \(M\); no such \(N\) is exceptional.
+
+For \(N=p^k\), \(k\ge2\). An integer with \(k\) bases has all exponents \(p-1\), and its minimum is \(G(p^k)\). An integer with fewer bases can be split until it has \(k-1\) bases, with a single exponent-plus-one equal to \(p^2\) and the others equal to \(p\). Sorting gives its minimum \(H\). Finally \[
+\frac{H}{G(p^k)}=\left(\frac{b^p}{B_k}\right)^{p-1}<1,
+\] because \(b^p\) is composite and \(B_k\) is the first allowed prime greater than it. This proves the theorem, including strict exceptionality and the exact minimum.
+
+\section{Specializations}\label{specializations}
+
+For all primes as bases, \(b=2\) and \(k=1+\pi(2^p)\); for primes \(1\) modulo \(4\), \(b=5\) and \(k\) is one plus the number of primes congruent to \(1\) modulo \(4\) below \(5^p\).
+
+\section{Exact examples}\label{exact-examples}
+
+For \(p=11\), the first exception is \(11^{310}\), a 323-digit divisor count; the exact minimum is smaller than the canonical product by a factor \((2048/2053)^{10}\). For \(p=23\), the first exception is \(23^{564164}\), with 768,238 digits. Its corresponding ratio is \((8388608/8388617)^{22}\).
+
+The standard-library replay (\texttt{verify.py} in the supplement) certifies all prime counts, next primes, digit lengths and strict cost ratios. Its output is included (\texttt{REPLAY.txt} in the supplement). The theorem does not rely on an exhaustive search over candidate divisor counts.
+
+For the latter sequence, the first exception at \(p=5\) is \(5^{220}\). At \(p=11\) it is \(11^{1467348}\), with 1,528,086 digits. The exact minimizing-to-canonical ratio in that case is \((48828125/48828173)^{10}\). The supplement contains a separate arithmetic verifier for this prime set.
+
+\end{document}

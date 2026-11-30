@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2223}{\ensuremath{\mid}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\square}}
+\title{Coprime power-successor circles with prescribed endpoints}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed positive exponent, all sufficiently large intervals of nonnegative integers admit a cyclic ordering beginning at zero and ending at the largest integer in which each power-plus-successor sum is prime to the two adjacent moduli. A connected quotient flow, balanced transport, and two cycle-joining steps give the construction.
+\end{abstract}
+\textbf{Theorem.} Fix a positive integer \(k\). For every sufficiently
+large integer \(n\) there is a permutation \(0=i_0,i_1,\ldots,i_n=n\) of
+\(0,\ldots,n\) with \[
+\gcd(i_j^k+i_{j+1},n^2-1)=1\qquad (j=0,\ldots,n),\qquad i_{n+1}=0.
+\] Thus the exception set \(E(k)\) in the
+\href{https://oeis.org/A229130}{OEIS A229130 comments} is finite for
+every positive \(k\). The proof does not enumerate a finite exceptional
+range.
+
+Write \(M=n^2-1\), and call an arc \(x\to y\) valid when
+\(\gcd(x^k+y,M)=1\). The arc \(n\to0\) is always valid. We seek a
+Hamilton cycle containing that particular arc.
+
+\subsection{1. Residue classes and a prescribed coarse
+flow}\label{residue-classes-and-a-prescribed-coarse-flow}
+
+Fix \(n\ge2\). Choose a squarefree divisor \(B\) of \(M\) that contains
+every prime \(p\mid M\) with \(p-1\mid k\). Call these primes
+\textbf{critical} and put \(b=\prod_{p\mid M,\ p-1\mid k}p\), so
+\(B=bR\) with \((b,R)=1\). Call the primes \(p\mid M\) outside \(B\) the
+\emph{tail}. Define \[
+q=\lfloor(n+1)/B\rfloor,\qquad Q=\lceil(n+1)/B\rceil,\qquad
+T=\sum_{\text{tail }p}\lceil Q/p\rceil .
+\] For a residue class \(u\bmod B\), write \(m_u\) for its number of
+members in \([0,n]\), so \(q\le m_u\le Q\le q+1\). An arc \(u\to v\)
+between classes is allowed when \(\gcd(u^k+v,B)=1\). For an allowed
+class arc and a fixed actual source, at most \(T\) candidate targets in
+the target class fail validity. Indeed, each tail prime excludes one
+target residue, and the class is an arithmetic progression with step
+coprime to that prime. For a fixed actual target, at most \(kT\)
+candidate sources in the source class fail, by the degree bound on the
+polynomial \(X^k+y\) over a field.
+
+For every critical prime, \(x^k\equiv1\bmod p\) when
+\(x\not\equiv0\bmod p\). Thus \(r\to r-1\bmod b\) is allowed modulo
+\(b\) for every \(r\): the sum is \(r\bmod p\) when
+\(r\not\equiv0\bmod p\), and \(-1\bmod p\) otherwise. (For \(b=1\) the
+coarse graph is a single loop.)
+
+On the actual vertices \(0,\ldots,n\), start with the cyclic predecessor
+permutation, taking \(x\) to \(x-1\) for \(x\ge1\) and \(0\) to \(n\).
+Swap the successors of \(1\) and \(n\), so that the modified arcs are
+\(1\to n-1\) and \(n\to0\). Every arc of this permutation is allowed
+modulo \(b\): the new sum on \(1\to n-1\) is \(n\), and \(\gcd(n,b)=1\).
+The wrap arc \(0\to n\) is allowed for the same reason.
+
+This permutation gives a balanced multigraph of coarse arcs. Mark the
+arc corresponding to the actual \(n\to0\) as \textbf{designated}, and
+remove it from the coarse flow temporarily. Let
+\(h=\lfloor n/b\rfloor\). Each coarse class has \(h\) or \(h+1\)
+vertices. Except at the sources \(0,1,n\), each arc follows the coarse
+predecessor cycle \(r\to r-1\bmod b\). If \(b>1\), the class of \(0\) is
+distinct from the classes of \(1\) and \(n\), so at most two sources per
+class are exceptional. In particular the remaining multigraph contains
+\(h-2\) copies of the coarse cycle (we only use this construction for
+\(q\ge1002\), which implies \(h\ge q-1\)). If \(b=1\), all arcs have the
+same coarse type and there are \(h\) left after removing the designated
+one, so the same conclusion holds.
+
+Set aside exactly \(h-2\) copies of the coarse cycle and call the other
+nondesignated coarse arcs \emph{correction arcs}. At each coarse
+residue, at most three outgoing and three incoming arcs are corrections
+or the designated arc, since the original degrees are at most \(h+1\).
+Lift each correction to any allowed fine arc modulo \(R\), for instance
+\(0\to1\) if \(R>1\), and lift the designated arc to the actual classes
+of \(n\) and \(0\). After subtracting these correction and designated
+incidences, every class \(u\bmod B\) has both supply and demand in
+\([q-3,q+1]\). The sum of supplies over each coarse residue equals
+\(h-2\), as does the sum of demands. Hence matching the remaining
+supplies on a coarse residue \(r\) to the remaining demands on its
+predecessor \(r-1\bmod b\) always has equal totals on both sides.
+
+\subsection{2. Transport for the noncritical
+primes}\label{transport-for-the-noncritical-primes}
+
+For a prime \(p\mid R\), let \(G_p\) be the bipartite graph with source
+and target residues modulo \(p\), and \(x\to y\) allowed if
+\(x^k+y\not\equiv0\bmod p\). The prime \(p\) is odd because 2 is always
+critical. Each row forbids exactly one target. A column forbids at most
+\(g=\gcd(k,p-1)\) sources: when \(y=0\) there is just one; otherwise
+every nonempty fiber of the \(k\)-th power map on the nonzero residues
+is a coset of its kernel, of size \(g\). Since \(p\) is not critical,
+\(g\le(p-1)/2\).
+
+\subsubsection{2.1. Uniform centered norm}\label{uniform-centered-norm}
+
+There is a doubly stochastic matrix \(P_p\) supported on \(G_p\) with
+weight at least \(1/(4p)\) at every allowed edge. To construct it, start
+by placing \(1/(4p)\) at every allowed edge. Each row has an unfilled
+capacity of \((3p+1)/(4p)\), and a column with \(t\) forbidden positions
+has an unfilled capacity of \((3p+t)/(4p)\). The row and column
+capacities sum to the same total. For a nonempty set \(S\) of rows, if
+its allowed neighborhood is full, its remaining capacities can be
+bounded by that full total. Otherwise all rows of \(S\) forbid the same
+excluded column, so \(|S|\le(p-1)/2\). The neighborhood has at least
+\(p-1\) columns, each with unfilled capacity at least \(3/4\). This
+exceeds the total unfilled row capacity of \(S\), which is at most
+\(|S|\). Thus the weighted Hall inequalities hold. Multiplying
+capacities by \(4p\), replacing each vertex with its capacity number of
+copies, and applying Hall's marriage theorem fills the capacities using
+only allowed edges.
+
+Any two rows of \(P_p\) have at least \(p-2\) common positive entries.
+Hence every entry of \(P_pP_p^{\mathsf T}\) is at least \[
+\frac{p-2}{16p^2}\ge\frac1{48p}.
+\] Subtracting the constant matrix with entries \(1/(48p)\) and dividing
+by \(47/48\) gives a doubly stochastic matrix. Its Euclidean operator
+norm is at most 1, by Jensen's inequality in each row and then the
+column sums. Consequently \[
+\left\|P_p|_{\mathbf1^\perp}\right\|\le\lambda:=\sqrt{47/48}.
+\] Under the Chinese remainder theorem, \(P=\bigotimes_{p\mid R}P_p\) is
+doubly stochastic and supported on allowed fine arcs. The bound
+\(\lambda<1\) persists on its mean-zero subspace by decomposing each
+tensor factor into its constant line and its invariant orthogonal
+complement. If \(R=1\) no transport lemma is needed, since there is only
+one fine class.
+
+\subsubsection{\texorpdfstring{2.2. Weighted Hall with integer margins
+in
+\([995,1000]\)}{2.2. Weighted Hall with integer margins in {[}995,1000{]}}}\label{weighted-hall-with-integer-margins-in-9951000}
+
+Let \(S\) be a nonempty set of sources and \(U=N(S)\) its allowed
+neighborhood in the fine bipartite graph modulo \(R\). If \(U\) is not
+full, apply the centered operator bound to the indicators of \(S\) and
+of the complement of \(U\). There is no matrix mass between those sets.
+With \(s=|S|/R\) and \(u=|U|/R\), this gives \[
+s(1-u)\le\lambda\sqrt{s(1-s)u(1-u)},\qquad
+\frac{|U|}{|S|}\frac{R-|S|}{R-|U|}\ge\lambda^{-2}.
+\] The ratios are well-defined: there are no zero rows or columns, and a
+full set has full neighborhood. Since \(\lambda^{-1}>1000/995\), at
+least one of the two ratios exceeds \(1000/995\). In the first case the
+demand on \(U\) is at least \(995|U|\ge1000|S|\), which is at least the
+supply on \(S\). In the second case the supply outside \(S\) is at least
+\(995(R-|S|)\ge1000(R-|U|)\), which is at least the demand outside
+\(U\). Equality of total supply and demand gives the same weighted Hall
+inequality. It is immediate for full \(U\) and empty \(S\). The clone
+version of Hall therefore gives integral transport for any integral
+margins in \([995,1000]\) with equal totals.
+
+\subsection{3. A connected regular template on the full
+quotient}\label{a-connected-regular-template-on-the-full-quotient}
+
+A cycle cover in a digraph allowing loops is a permutation \(f\) with
+every arc \(x\to f(x)\) allowed. We use the following elementary switch:
+if \(x,y\) are in different cycles of the cover and both \(x\to f(y)\)
+and \(y\to f(x)\) are allowed, exchange their successors. Following the
+two old cycles shows that they become a single cycle, while all other
+cycles are unchanged.
+
+For any noncritical \(p\ge5\) in \(R\), there is a Hamilton cycle modulo
+\(p\). The matrix \(P_p\) gives an initial cycle cover by Hall's
+theorem, since any set of source rows sends its whole mass into its
+allowed neighborhood, of capacity equal to its size. If the cover has
+more than one cycle, its smallest cycle has size \(\ell\le(p-1)/2\). For
+a vertex \(x\) of that cycle, there is at most one \(y\) for which
+\(x\to f(y)\) is forbidden, and at most \(g\) candidates \(y\) for which
+\(y\to f(x)\) is forbidden. Hence one can switch with a vertex outside
+the cycle whenever \(p-\ell>g+1\).
+
+The only possible equality is \(g=\ell=(p-1)/2\). If \(p\ge7\), the
+cycle has at least three distinct successors, but only two target
+residues forbid more than one source: the nonzero \(k\)-th power image
+has size \((p-1)/g=2\). Choose \(x\) on the cycle whose successor is not
+one of those two targets. At most two candidates fail the switch for
+this \(x\), so a switch is possible after all. For the remaining special
+case \(p=5\), \(g=2\), the power is the square modulo 5 and the cycle
+\((0,1,2,3,4)\) works directly, with sums \(1,3,7,13,16\). Repeated
+switches in all other cases give the claimed cycle.
+
+Combine these cycles with the coarse predecessor cycle under the Chinese
+remainder theorem. Their lengths, namely \(b\) and the distinct fine
+primes \(p\ge5\), are pairwise coprime, so their simultaneous product is
+a single cycle. If \(3\) does not divide \(R\), this is our quotient
+template \(K\); it has degree \(d=1\) at every vertex, in both
+directions.
+
+If \(3\mid R\), then \(k\) is odd and the local criterion is
+\(x+y\not\equiv0\bmod3\). Use the six allowed arcs \(0\to1\), \(1\to0\),
+\(0\to2\), \(2\to0\), \(1\to1\), \(2\to2\). This local digraph is
+2-regular in both directions, strongly connected, and has a loop at
+\(1\). Take its directed product with the above single cycle on the
+other coordinates, moving simultaneously. It is strongly connected:
+between any given pair of residues modulo 3, a walk through 1 can be
+made to have any sufficiently large length by waiting at 1. Choose that
+length in the residue class needed to move between the requested
+vertices of the other-coordinate cycle. The resulting template \(K\) is
+2-regular in both directions, so here \(d=2\).
+
+Thus in all cases \(K\) is strongly connected and regular on the full
+quotient, consists of allowed arcs, and its arcs always follow
+\(r\to r-1\bmod b\) in the coarse coordinate. The one-vertex case is
+understood as a loop and causes no difficulty.
+
+\subsection{4. Lifting the template and forcing the
+endpoints}\label{lifting-the-template-and-forcing-the-endpoints}
+
+It suffices that, for the chosen \(B\), \[
+J:=\left\lfloor\frac{q-1000}{d}\right\rfloor\ge 2(k+1)T+2. \tag{1}
+\] Assume (1) and put \(L=dJ\). Reserve \(J+1\) copies of \(K\) in the
+coarse-transition flow left after the corrections and the designated
+edge. This subtracts \(L+d\) from each fine supply and demand. Since
+\(q-L\) is between \(1000\) and \(1000+d-1\), every margin left is
+between \(995\) and \(1000\): \[
+q-3-(L+d)\ge1000-3-d\ge995,\qquad
+q+1-(L+d)\le1000 .
+\] The sums between every coarse residue \(r\) and its predecessor
+agree, because the same number is subtracted from every fine class. By
+Section 2, match the remaining margins separately on each coarse
+transition using allowed fine arcs. With the corrections and designated
+edge restored, we have a quotient circulation with indegree and
+outdegree \(m_u\) at each class \(u\).
+
+Set aside \(J\) of the copies of \(K\). The residual circulation
+contains one whole copy of \(K\), so it is connected and has an Euler
+circuit. Cut the circuit at the designated edge and prescribe the actual
+endpoints \(0\) and \(n\). Its other positions can be filled greedily by
+distinct actual vertices of the required classes. In any class there are
+at least \(L+1\) choices not already used or reserved when a position is
+being filled: there are only \(m_u-L\) positions in that class. At most
+\(T\) choices fail the incoming edge from the preceding vertex and, at
+the final intermediate position, at most \(kT\) choices fail the
+outgoing edge to \(n\). Inequality (1) makes the sum smaller than the
+number of choices. Closing with the valid edge \(n\to0\) gives a
+directed cycle on all residual vertices.
+
+There are exactly \(L=dJ\) unused vertices per class. Take an Euler
+circuit of \(K\). Each class occurs \(d\) times in its cyclic list of
+tails. Partition that class's unused vertices into \(d\) banks of size
+\(J\), one per occurrence. Between successive banks the class arc is
+allowed, so the actual bipartite graph has minimum outdegree at least
+\(J-T\) and minimum indegree at least \(J-kT\). We can match the banks
+bijectively along all successive transitions except the last one: a
+Hall-deficient set \(S\) and a target outside \(N(S)\) would force the
+minimum degree sum to be at most \(|N(S)|+J-|S|<J\), contradicting (1).
+
+Compose the chosen bijections into \(\psi\) from the first bank to the
+last (take the identity if there is just one bank). On the first bank
+put an arc \(x\to y\) if \(\psi(x)\to y\) is valid, allowing loops for
+now. At most \(T\) outgoing and \(kT\) incoming arcs per vertex are
+missing, so the two minimum degrees sum to at least \(J\). The same
+bipartite Hall argument gives a cycle cover \(f\). If it has more than
+one cycle, choose \(x\) in a smallest cycle. At least \(J/2\) vertices
+lie outside that cycle. At most \(T\) of them fail \(x\to f(y)\) and at
+most \(kT\) fail \(y\to f(x)\), so by (1) a switch is possible.
+Iterating gives one Hamilton cycle, necessarily loopless because
+\(J\ge2\). Unfolding the bijections gives one cycle on all the unused
+vertices.
+
+Finally choose a nondesignated residual arc \(x\to y\) from its reserved
+copy of \(K\). The unused cycle contains \(J\) arcs on the corresponding
+transition of the Euler circuit of \(K\). Of these \(u\to v\), at most
+\(T\) fail \(x\to v\) and at most \(kT\) fail \(u\to y\), since their
+endpoints are respectively distinct. Switch a surviving pair to
+\(x\to v\) and \(u\to y\). This joins the two cycles, preserving the
+designated edge \(n\to0\). Reading the joined cycle after this edge
+yields the required permutation.
+
+\subsection{\texorpdfstring{5. A working divisor for all sufficiently
+large
+\(n\)}{5. A working divisor for all sufficiently large n}}\label{a-working-divisor-for-all-sufficiently-large-n}
+
+Fix \(k\) and use natural logarithms. Let \(Y=(\log n)/10\) and take
+\(B\) to be the product of all primes \(p\mid M\) with \(p\le Y\).
+Eventually \(Y\ge k+1\), so all the critical primes are included. The
+elementary Chebyshev bound \[
+\sum_{p\le x}\log p<2x\qquad(x\ge2)
+\] gives \(B\le e^{2Y}=n^{1/5}\), so \(q\ge n^{4/5}-1\). For
+completeness, primes in \((m,2m]\) divide \(\binom{2m}{m}\), and primes
+in \((m+1,2m+1]\) divide \(\binom{2m+1}{m}\). The binomial bounds by
+powers of 2 and \(\log 2<3/4\) prove the Chebyshev bound by induction on
+integers; the real case follows by taking floors.
+
+There are at most \(\ell\le2\log n/\log Y\) tail primes, since their
+product divides \(n^2-1\) and they each exceed \(Y\). Their reciprocal
+sum \(\sigma\) obeys \[
+\sigma\le\frac{\ell}{Y}\le\frac{20}{\log Y}\longrightarrow0.
+\] Consequently \(T\le(q+1)\sigma+\ell=o(q)\). Since \(k\) is fixed and
+\(d\le2\), \(J\) is at least \((q-1000)/2-1\), and (1) holds for every
+sufficiently large \(n\). This completes the proof.
+
+For an explicit (very loose) bound, the proof works whenever
+\(\log n\ge 10\exp(200(k+1))\). Indeed, put \(t=\log n\). Then
+\(\log Y\ge200(k+1)\), giving \((k+1)\sigma\le1/10\). Also \(\ell\le2t\)
+and \(k+1\le t/200\), so \((k+1)\ell\le t^2/100\). For \(t\ge100\) we
+have \(q\ge e^{4t/5}-1\ge t^3\) (already the fourth term of the
+exponential series gives this). Hence \[
+(k+1)T\le(q+1)/10+t^2/100\le q/9,\qquad
+J\ge(q-1000)/2-1\ge q/3 .
+\] In particular (1) holds.
+
+\end{document}

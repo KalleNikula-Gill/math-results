@@ -1,0 +1,36 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setlength{\emergencystretch}{2em}
+\title{The transient length of Kimberling's binary inventory}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+A six-cycle and a two-step reduction determine the exact transient length of binary inventory iteration for all integers $n>9$. The formula has three exceptional equal-count cases, and is always odd.
+\end{abstract}
+\href{https://oeis.org/A225660}{OEIS A225660} records Clark Kimberling's conjecture on the binary-inventory transient.
+
+For a nonempty vector \(V\) of nonnegative integers, let \(F(V)\) list the frequencies of \(0,1,\ldots,\max V\), including zeros. Let \(\mu(V)\) be the number of steps before its first entry into the ultimate cycle. If \(V\) is the binary digit vector of \(n\), this is the quantity conjectured odd for \(n>9\).
+
+Let \(z,o\) be the counts of zeros and ones in the ordinary binary expansion, \(m=\max(z,o)\). For \(n>9\), the transient length is \(2m-3\), except that equal counts \(z=o=3\) or 5 add 4, and equal counts \(z=o=4\) add 2.
+
+\section{Proof}\label{proof}
+
+Direct application of \(F\) gives the cycle \[
+(2,2)\to(0,0,2)\to(2,0,1)\to(1,1,1)\to(0,3)\to(1,0,0,1)\to(2,2).
+\] For \(n>9\) the initial binary digit vector has length at least four and is not a cycle member: the only binary cycle vector of length at least four is \(1001\), representing 9. Its first iterate is the count pair \((z,o)\), where \(z+o\ge4\) and \(o\ge1\).
+
+Consider a general such count pair \(X=(z,o)\). If its entries are distinct, \(m\ge3\). The vector \(F(X)\) is binary, of length \(m+1\), and has exactly two ones. Hence \(F^2(X)=(m-1,2)\). The pair \(X\) itself is not on the displayed cycle: the only possible unequal pair on it is \((0,3)\), whose entries sum to 3. Its first iterate cannot be a cycle member either: the only binary member of length at least four is \((1,0,0,1)\), which here would require \(\{z,o\}=\{0,3\}\). Therefore it takes exactly two steps to reduce the maximum entry by one. Repeating until reaching \((2,2)\) gives \(\mu(X)=2(m-2)\).
+
+If the entries are equal, the valid pair with \(m=2\) is already on the cycle. For \(m\ge3\), during the next four steps the successive vectors are: 1. A single 2 at index \(m\) in a length-\((m+1)\) vector, with all other entries zero. 2. \((m,0,1)\). 3. A binary vector with exactly three ones, at indices \(0,1,m\), in length \(m+1\). 4. \((m-2,3)\).
+
+The starting pair and the next three vectors are not on the displayed cycle: the first and third iterates have length at least four, and their contents differ from \((1,0,0,1)\); the second differs from both length-three candidates starting with 2 or 1, and from \((0,0,2)\). Thus \(\mu((m,m))=4+\mu((m-2,3))\). The unequal-pair formula gives 6 for \(m=3,4\) and \(2(m-2)\) for \(m\ge6\). For \(m=5\) the new pair is \((3,3)\), giving 10. Together with the first step from the original digit vector, this gives the stated formula, which is odd in every case.
+
+The independent replay (\texttt{verify.py} in the supplement) checks the cycle, the closed form on a large finite range, and the literal initial conditions. It is an illustration; the proof is uniform in the number of digits.
+
+\end{document}

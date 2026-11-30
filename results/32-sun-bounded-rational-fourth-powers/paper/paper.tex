@@ -1,0 +1,74 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{230A}{\ensuremath{\lfloor}}
+\DeclareUnicodeCharacter{230B}{\ensuremath{\rfloor}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\newtheorem{theorem}{Theorem}
+\title{Bounded differences of two sums of rational fourth powers}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every positive rational $n$ is a difference $u^4+v^4-x^4-y^4$ of sums of nonnegative rational fourth powers with $x^4+y^4<n/4$. The construction follows by scaling the two parameters in Norrie's identity, and also has an exact rational selection rule for integer inputs.
+\end{abstract}
+\textbf{Theorem.} For every positive rational \(n\) there are nonnegative rational numbers \(u,v,x,y\) such that \[
+n=u^4+v^4-x^4-y^4,\qquad x^4+y^4<n/4.
+\] In particular, \(x^4+y^4\le n^2\) for every positive integer \(n\). For \(n=0\) take all four variables zero. This proves the full conjecture that every term of \href{https://oeis.org/A351306}{OEIS A351306} exists. Clearing the four denominators with a positive integer \(m\) gives the required integer equation and bound, so there is a least such \(m\).
+
+In \href{https://mathoverflow.net/a/415560}{the original discussion}, Tomita pointed out Norrie's identity for the equality alone. Sun then asked whether Norrie's formula can also give the bound. The answer is yes: a common rational scale for Norrie's two parameters tunes the size of the subtracted terms.
+
+\subsection{An explicit specialization of Norrie's identity}\label{an-explicit-specialization-of-norries-identity}
+
+Fix \(n>0\). For rational \(t>0\) put \(s=n/(255t^8)\) and take the absolute values of the following four signed quantities, respectively: \[
+u=2t^2(1+2s),\quad
+v=t^2(8s-\tfrac14),\quad
+x=t^2(8s+\tfrac14),\quad
+y=2t^2(2s-1).
+\] Absolute values do not change fourth powers. The specialization is Norrie's two parameters \(c=2t,d=t\); it can be checked directly with \((a+b)^4-(a-b)^4=8ab(a^2+b^2)\). Namely, \[
+\frac{u^4-y^4}{t^8}=256s+1024s^3,\qquad
+\frac{v^4-x^4}{t^8}=-s-1024s^3.
+\] Their sum is \(255s=n/t^8\), as required.
+
+The ratio of the subtracted amount to the target is \[
+F(s)=\frac{x^4+y^4}{n}
+=\frac{(8s+\tfrac14)^4+16(2s-1)^4}{255s}.
+\] At \(s=1/8\) its value is \[
+F(1/8)=\frac{(5/4)^4+(3/2)^4}{255/8}
+=\frac{1921}{8160}<\frac14.
+\] The rational \(t\) need not give exactly \(s=1/8\). Take it close enough to the positive real \((8n/255)^{1/8}\). Density of the rationals and continuity at that point give \(F(s)<1/4\), proving the theorem.
+
+\subsection{Exact rational selection}\label{exact-rational-selection}
+
+There is also a direct, floating-point-free selection rule for every positive integer \(n\), used by the included \href{../supplement/verify.py}{replay script}. Let \(j\) be the least positive integer for which \(255j^8\ge 8\cdot1000^8 n\), and put \(t=j/1000\). Set \(t_0=(8n/255)^{1/8}>1/2\). Then \(t_0\le t<t_0+1/1000\), so \(1\le t/t_0<501/500\). Thus \(s\le1/8\) and, by Bernoulli's inequality, \[
+s>\frac18(500/501)^8\ \ge\ \frac{493}{4008}\ >\ \frac{123}{1000}.
+\] Over this interval \(8s+1/4\le5/4\) and \(2|2s-1|\le377/250\). Therefore \[
+F(s)\le\frac{(5/4)^4+(377/250)^4}{255\cdot123/1000}<\frac14 ,
+\] where the final comparison is between explicit rational numbers. Binary search finds \(j\) using integer eighth powers. This constructs a certificate for every integer input without assuming any numerical property of the earlier finite table.
+
+\subsection{Acknowledgments}\label{acknowledgments}
+
+This work was developed with AI research and writing assistance. The accompanying notes distinguish the scope of the mathematical argument and the separate computational checks.
+
+\end{document}

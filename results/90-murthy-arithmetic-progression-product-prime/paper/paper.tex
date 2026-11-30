@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2223}{\ensuremath{\mid}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\square}}
+\title{Prime minima for products along arithmetic progressions}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Murthy's step-size conjecture for the least prime formed by adding a common difference to a product of consecutive progression terms is false. We verify four unique minima with step greater than one, including two with step three. A separate exact certificate gives an 83-digit safe prime attained at two consecutive lengths.
+\end{abstract}
+In \href{https://oeis.org/A088120}{A088120}, conjecture (2) says that
+the least prime among the numbers \[
+ W(n,a,d)=d+\prod_{i=0}^{n-1}(a+id),\qquad a,d\in\mathbb Z_{>0},
+\] has \(d=1\), except for \(n=4,5\), when \(d=2\). It is false. Here
+are exact minima with their unique attaining pairs:
+
+\begin{center}
+\small
+\begin{tabular}{rrrl}
+\toprule
+$n$ & $a$ & $d$ & Least prime \\
+\midrule
+12 & 1 & 2 & \texttt{316234143227} \\
+24 & 13 & 2 & \texttt{2810544143479862365081102461880640627} \\
+33 & 4 & 3 & \texttt{174548867015437739741494347897360069928419328000000003} \\
+39 & 19 & 3 & \texttt{178594835403529855330727066679448246} \\
+ & & & \texttt{115168094716749748182712320000000003} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \(n=12\) value is already in the original OEIS data, despite the
+conjecture in the same entry; the \(n=24,33,39\) rows are independently
+computed additional examples. In particular the \(n=39\) example gives a
+72-digit minimum with step 3. This disproves the claimed restriction on
+\(d\); it does not concern the separate conjecture (1) that a prime
+exists for every \(n\).
+
+\subsection{\texorpdfstring{A short proof using the tabulated \(n=12\)
+case}{A short proof using the tabulated n=12 case}}\label{a-short-proof-using-the-tabulated-n12-case}
+
+The value at \((a,d)=(1,2)\) is \(1\cdot3\cdots23+2=316234143227\).
+Trial division through its integer square-root 562346 certifies its
+primality. With \(d=1\), the only candidates at or below it have
+\(a=1,2,3,4\): \[
+\begin{array}{rcl}
+479001601 &=& 13^2\cdot2834329,\\
+6227020801 &=& 83\cdot75024347,\\
+43589145601 &=&31\cdot4289\cdot327839,\\
+217945728001 &=&32009\cdot6808889.
+\end{array}
+\] The next \(d=1\) value is \(871782912001\), already larger. Every
+\(d\ge3\) yields a larger number even at \(a=1\), because each factor is
+nondecreasing in \(d\) and the added \(d\) increases strictly. Thus the
+exhibited prime is the actual minimum, not just some prime with \(d=2\).
+
+\subsection{The larger exact minima}\label{the-larger-exact-minima}
+
+The same monotonicity in both \(a\) and \(d\) reduces each search to the
+following finite rectangles with their upper ends removed. Each entry is
+the number of positive \(a\)'s yielding a value strictly below the
+proposed minimum, for the indicated \(d\); all larger steps produce
+larger values even at \(a=1\).
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrrrr@{}}
+\toprule\noalign{}
+\(n\) & \(d=1\) & \(d=2\) & \(d=3\) & \(d=4\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+12 & 4 & 0 & exceeds & exceeds \\
+24 & 22 & 12 & 5 & exceeds \\
+33 & 26 & 13 & 3 & exceeds \\
+39 & 49 & 32 & 18 & 7 \\
+\end{longtable}
+}
+
+For each of these smaller pairs, the verifier checks that its value
+\(v\) is even and greater than 2, or that \[
+ 2^{v-1}\not\equiv1\pmod v .
+\] Both are exact compositeness certificates. The first value not below
+the bound at each step \(d\) is compared for equality too, so no other
+representation of the minimum is overlooked.
+
+The primes above the trial threshold are proved by recursive Pocklington
+certificates, supplied as a small JSON file. The verification uses only
+integer arithmetic and trial division, no probable-prime test or
+computer algebra system. To see why the certificate works, assume a
+proven factor \(F=\prod q^e\) of \(N-1\) satisfies \(F^2>N\). For each
+\(q\mid F\), a base \(b\) is supplied with \[
+ b^{N-1}\equiv1\pmod N,\qquad
+ \gcd(b^{(N-1)/q}-1,N)=1.
+\] For every prime divisor \(r\) of \(N\), the second test forces the
+order of \(b\bmod r\) to contain the full \(q\)-power dividing \(N-1\).
+In particular it contains \(q^e\). The order divides \(r-1\), so
+\(F\mid r-1\) and \(r>F>\sqrt N\). This is impossible for composite
+\(N\). Here every Pocklington base can be 2, including the recursive
+nodes.
+
+\subsection{An 83-digit shared
+minimum}\label{an-83-digit-shared-minimum}
+
+The same 83-digit safe prime is the unique minimum for each of two
+consecutive \(n\): \[
+ P=\begin{array}{@{}l@{}}2835225442982683901950835989190575654212415422666799\\2913078222750278633810791015627\end{array}.
+\] At \(n=51\) it is attained by \((a,d)=(3,2)\), and at \(n=52\) by
+\((1,2)\). These two products match because the second merely adds the
+initial factor 1 to \(3\cdot5\cdots103\). The supplied base-2 recursive
+Pocklington certificate verifies that both \(P\) and \((P-1)/2\) are
+prime.
+
+For \(n=51\), there are exactly 19 smaller step-1 values and two smaller
+step-2 values. For \(n=52\), there are exactly 16 smaller step-1 values
+and no smaller step-2 values. All step sizes 3 and above start above
+\(P\). As in the main proof, every smaller value is even or fails
+Fermat's base-2 test.
+
+\end{document}

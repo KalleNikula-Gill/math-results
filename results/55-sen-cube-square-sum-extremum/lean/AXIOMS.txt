@@ -1,0 +1,7 @@
+'CubeSum.pair_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeSum.exactFamilyEquation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeSum.factor_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeSum.exactFamilyUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeSum.cubicJensen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeSum.relaxedBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubeSum.strictPastBarrier' depends on axioms: [propext, Classical.choice, Quot.sound]

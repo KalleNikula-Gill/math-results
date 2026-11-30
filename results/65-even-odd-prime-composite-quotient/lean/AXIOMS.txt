@@ -1,0 +1,2 @@
+'CompositeQuotient.productGap' depends on axioms: [propext, Quot.sound]
+'CompositeQuotient.smallestComputedQuotients' depends on axioms: [propext]

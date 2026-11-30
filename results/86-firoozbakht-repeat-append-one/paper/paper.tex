@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2223}{\ensuremath{\mid}}
+\DeclareUnicodeCharacter{2248}{\ensuremath{\approx}}
+\DeclareUnicodeCharacter{2713}{\ensuremath{\checkmark}}
+\DeclareUnicodeCharacter{220E}{\ensuremath{\square}}
+\title{A primitive million-digit counterexample to repeat-and-append primality}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Firoozbakht asked whether every decimal block other than a power of ten produces a prime after some number of repetitions followed by the digit 1. A factorization gives an infinite family of counterexamples, including a six-digit block. A second construction gives a block of exactly one million digits with no shorter repeating period.
+\end{abstract}
+The original no-zero conjecture in \href{https://oeis.org/A086766}{OEIS
+A086766} was refuted in 2015. The revised question was recorded on
+January 7 of that year. This is a disproof of the \textbf{distinct
+revised conjecture in that entry}: if \(n\) is not a power of ten, then
+some positive number of copies of its decimal expansion followed by the
+digit 1 is prime.
+
+For a \(d\)-digit positive integer \(n\), the result of repeating it
+\(r\ge1\) times and appending digit 1 is \[
+ S_r=10n\frac{10^{dr}-1}{10^d-1}+1.
+\] An infinite counterexample family takes \(d\) to be any positive
+multiple of 6 and \(n=10(10^d-1)/91\). Since \(10^3\equiv-1\pmod{91}\),
+this is an integer. The inequalities \(10^{d-1}<n<10^d\) follow by
+multiplying by 91, so \(n\) has \(d\) digits and is not a power of ten.
+With \(X=10^{dr/2+1}\), \[
+ S_r=\frac{(X-3)(X+3)}{91}.
+\] If \((d/6)r\) is even, \(X\equiv10\pmod{91}\), and the factors are
+\((X-3)/7\) and \((X+3)/13\). If it is odd, \(X\equiv-10\), and the
+factors are \((X-3)/13\) and \((X+3)/7\). They are integers greater than
+one, since \(X\ge10^4\). Thus every \(S_r\) is composite. The smallest
+\(n\) exhibited by this family is \(109890\), not a power of ten.
+
+\subsection{An exactly million-digit primitive decimal
+block}\label{an-exactly-million-digit-primitive-decimal-block}
+
+Put \(x=10^{500000}\), \(c=641\), \(f=19841\), and \(cf=12718081\). The
+residues \(10^{32}\equiv1\pmod c\) and \(10^{32}\equiv-1\pmod f\),
+together with \(500000=32\cdot15625\), imply both \[
+ A=\frac{x-1}{c},\quad B=\frac{x+1}{f}
+\] are integers. They are odd, and they are coprime because a common
+divisor divides both \(x-1\) and \(x+1\). Define \(v=(A+B)/2\),
+\(u=(A-B)/2\). Thus \(u,v\) are coprime and \(0<u<v\). Also
+\(10\mid v\), because \(c,f\equiv1\pmod{20}\) implies
+\(A+B\equiv0\pmod{20}\). Let \[
+ D=v^2-u^2=\frac{x^2-1}{cf},\qquad
+ n=\frac{cf\,v^2}{10}
+   =\boxed{\frac{(10241\cdot10^{500000}-9600)^2}{127180810}}.
+\] This is an integer and satisfies \(10^{999999}<n<10^{1000000}\): in
+the last displayed formula use \(9281x\le10241x-9600<10241x\), with
+\(9281^2>cf\) and \(10241^2<10cf\). Thus \(n\) has exactly one million
+digits and is not a power of ten.
+
+Since \(10n/(x^2-1)=v^2/D\), for every \(r\ge1\) we have \[
+ S_r=\frac{(v x^r-u)(v x^r+u)}{D}.
+\] The numerator is divisible by \(D\) because \(x^2\equiv1\pmod D\) and
+\(v^2-u^2=D\). Both numerator factors exceed \(D\): indeed \(x-1>v\)
+gives \(v x^r-u>v(x-1)>v^2\ge D\). For any integers \(a,b> D\) with
+\(D\mid ab\), write \(D_1=\gcd(D,a)\) and \(D_2=D/D_1\); then
+\(D_2\mid b\), so \((a/D_1)(b/D_2)\) is an integer factorization with
+both factors greater than one. This proves every \(S_r\) composite.
+
+This \(n\) is not merely a repetition of a shorter block. The rational
+number with decimal expansion \(0.\overline n\) is
+\(n/(x^2-1)=v^2/(10D)\). Its denominator in lowest terms is \(D\):
+\(10\mid v\) and \(\gcd(v,D)=\gcd(v,u^2)=1\). The period of \(10\)
+modulo \(D\) divides \(10^6\). However \(D>x-1\), and a proper divisor
+\(e\) of \(10^6\) is at most \(500000\), so \(0<10^e-1\le x-1<D\). The
+period is therefore exactly \(10^6\).
+
+\end{document}

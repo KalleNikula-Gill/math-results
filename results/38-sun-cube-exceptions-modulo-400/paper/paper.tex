@@ -1,0 +1,54 @@
+
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,calc}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\DeclareUnicodeCharacter{2212}{\ensuremath{-}}
+\DeclareUnicodeCharacter{2265}{\ensuremath{\ge}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{03B7}{\ensuremath{\eta}}
+\DeclareUnicodeCharacter{03B4}{\ensuremath{\delta}}
+\DeclareUnicodeCharacter{03A6}{\ensuremath{\Phi}}
+\DeclareUnicodeCharacter{2080}{\ensuremath{_0}}
+\DeclareUnicodeCharacter{230A}{\ensuremath{\lfloor}}
+\DeclareUnicodeCharacter{230B}{\ensuremath{\rfloor}}
+\DeclareUnicodeCharacter{2261}{\ensuremath{\equiv}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{00B2}{\ensuremath{^2}}
+\DeclareUnicodeCharacter{00B3}{\ensuremath{^3}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00D7}{\ensuremath{\times}}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{221E}{\ensuremath{\infty}}
+\newtheorem{theorem}{Theorem}
+\title{Four progressions of exceptions to a cube-representation conjecture}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+No positive integer $m\equiv53,213,293,373\pmod{400}$ has $m^3=x^2+2y^2+3\cdot2^e$ for nonnegative integers $x,y,e$. The four progressions give an unconditional answer to Sun's infinitude question and a positive lower density of exceptions among prime roots.
+\end{abstract}
+\href{https://oeis.org/A301479}{Sun's original question} is whether infinitely many positive integers m have no representation \(m^3=x^2+2y^2+3\cdot 2^e\) with nonnegative integers x, y, e. In fact every m in any of the residue classes 53, 213, 293, 373 modulo 400 is such an exception. The first member 53 was already given by Sun.
+
+In all four classes, \(m\equiv5\pmod{16}\) so \(m^3\equiv13\pmod{16}\). For e=0,1,3, and e≥4, the residual \(m^3-3\cdot2^e\) is respectively 10, 7, 5, and 13 modulo 16. Directly squaring residues shows that \(x^2+2y^2\) can only be 0, 1, 2, 3, 4, 6, 8, 9, 11, or 12 modulo 16. For e=2, the four possible values of m modulo 25 are 3, 13, 18, 23, and \(m^3-12\) is respectively 15, 10, 20, 5 modulo 25. If 5 divides \(x^2+2y^2\), either both x and y are already zero modulo 5 or \(-2\) would be a nonzero square modulo 5. It is not. Thus 25 divides any such norm divisible by 5, finishing the remaining exponent.
+
+This proves the full infinitude claim and gives integer lower density 1/100. The four classes are reduced modulo 400. Dirichlet's theorem gives infinitely many prime roots in each, and by the prime number theorem in arithmetic progressions their union has relative density \(4/\varphi(400)=1/40\) among primes. This is a lower bound on the relative density of exceptions, not a claim about the exact density.
+
+An explicit 42-digit prime root is \texttt{421269570248121817767657764000529045780053}. It is 53 modulo 400. Its 125-digit cube is \texttt{74761889500465123404906356053432701938483018032764234595758949714014551774875186959654613262299961357060834677403804388208877}. The companion verifier also certifies a second 43-digit prime root.
+
+\subsection{Exact primality for the examples}\label{exact-primality-for-the-examples}
+
+Let \(Q=2^{127}-1\). The Lucas--Lehmer theorem certifies Q prime: 127 is prime and 125 iterations of \(s\mapsto s^2-2\pmod Q\) from 4 give zero. Set \(P=kQ+1\) with k=2476 or 35676. In both cases \(Q^2>P\), \(2^{P-1}\equiv1\pmod P\) and \(\gcd(2^k-1,P)=1\). For any prime divisor r of P, the order of 2 modulo r divides kQ and does not divide k. Thus Q divides that order, so \(r\ge Q+1>\sqrt P\). No composite P has this property.
+
+The supplementary code reproduces the exact residue and primality checks.
+
+\subsection{Acknowledgments}\label{acknowledgments}
+
+This work was developed with AI research and writing assistance. The accompanying notes distinguish the scope of the mathematical argument and the separate computational checks.
+
+\end{document}

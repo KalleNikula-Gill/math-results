@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\DeclareUnicodeCharacter{010D}{\v{c}}
+\DeclareUnicodeCharacter{00E1}{\'{a}}
+\DeclareUnicodeCharacter{0151}{\H{o}}
+\title{Circles of squares with nonsquare adjacent values}
+\author{Kalle Nikula-Gill}
+\date{}
+\hypersetup{pdfauthor={Kalle Nikula-Gill}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Over every odd finite field of order greater than five, the nonzero squares can be arranged in a circle whose adjacent sums exhaust the nonsquares. The analogous assertion for directed differences is true except in order thirteen; there, a circle with nonsquare differences exists but cannot have distinct differences.
+\end{abstract}
+The nonsquare versions of \href{https://oeis.org/A229038}{Sun's circular permutation conjectures in A229038} have the following exact form. Let \(\mathbb F_q\) be any odd finite field with \(q>5\), let \(H\) be the group of nonzero squares, and let \(n=(q-1)/2\). There is a circle on \(H\) whose adjacent sums run through every nonsquare once. A separate circle on \(H\) has all its directed adjacent differences nonsquare; those differences can run through every nonsquare once except when \(q=13\), where pairwise distinctness is impossible.
+
+This is a nonsquare counterpart of \href{https://arxiv.org/abs/1309.1679}{Sun's Theorem 1.5}. The explicit result in \href{https://www.cs.tau.ac.il/~nogaa/PDFS/multip1.pdf}{Alon and Bourgain, Theorem 2.1}, concerns square-valued adjacent sums. The related conjecture that every listed value should be a \emph{primitive root}, rather than merely a nonsquare, is not claimed here. A general published theorem of \href{https://doi.org/10.1090/mcom/3390}{Booker, Cohen, Sutherland and Trudgian} gives a shorter alternative argument away from its explicit exceptional fields: apply their primitive quadratic theorem to \(u^2+1\) or \(1-u^2\), separately, and take \(h=u^2\). The proof below instead uses an elementary character calculation requiring only 16 small-field checks.
+
+\section{Construction and sign bound}
+
+If \(h\) generates \(H\), the geometric circle \((1,h,\ldots,h^{n-1})\) has adjacent sums \((1+h)h^i\) and directed adjacent differences \((1-h)h^i\), including the wraparound. Each list exhausts the nonsquare coset if the corresponding multiplier is nonsquare.
+
+For \(\varepsilon\in\{1,-1\}\), let \(\chi\) be the quadratic character, extended by zero at 0. To find a generator with \(\chi(1+\varepsilon h)=-1\), sum this character over the generators of \(H\). The exact order indicator on a cyclic group of size \(n\) is
+\[
+\mathbf 1_{\operatorname {ord}(h)=n}
+=\frac{\varphi(n)}n\sum_{d\mid n}\frac{\mu(d)}{\varphi(d)}
+ \sum_{\operatorname{ord}(\psi)=d}\psi(h),
+\]
+where \(\psi\) runs over characters of \(H\). To see this identity, write \(h=g^t\) for a fixed generator \(g\). The sum factors over primes \(\ell\mid n\). The sum over the order-\(\ell\) characters is \(\ell-1\) if \(\ell\mid t\), and \(-1\) otherwise. This produces zero if any \(\ell\mid t\), and one otherwise after multiplication by \(\varphi(n)/n\).
+
+For the trivial \(\psi\), the corresponding sum is
+\[
+\sum_{h\in H}\chi(1+\varepsilon h)
+=\tfrac12\sum_{x\ne0}(1+\chi(x))\chi(1+\varepsilon x)
+=\tfrac12(-1-\chi(\varepsilon)).
+\]
+The first part uses the full sum of a nontrivial linear character translate, with the contribution at zero removed. For the quadratic-polynomial part, the sum of \(\chi(x(x+a))\) over all \(x\) is \(-1\) for \(a\ne0\): by completing the square it reduces to \(\sum_z\chi(z^2-b)\), for \(b\ne0\), and the count of \((z,w)\) with \(w^2=z^2-b\) is \(q-1\), by factoring \((z-w)(z+w)=b\).
+
+If \(\psi\) is nontrivial, extend it to a character \(\eta\) of \(\mathbb F_q^\times\). The restriction sum is half the sum of the full-field terms for \(\eta\) and \(\eta\chi\), each against \(x\mapsto\chi(1+\varepsilon x)\). With \(x\) replaced by \(-\varepsilon x\) each is a Jacobi sum times a unit scalar. Both individual characters and their product are nontrivial, because the two extensions restrict to nontrivial \(\psi\) on \(H\). The standard Gauss-sum identity for these Jacobi sums gives magnitude \(\sqrt q\). Hence
+\[
+\left|\sum_{\operatorname{ord}(h)=n}\chi(1+\varepsilon h)\right|
+\le \frac{\varphi(n)}n\bigl(1+(2^{\omega(n)}-1)\sqrt q\bigr),
+\]
+where \(\omega(n)\) is the number of distinct prime divisors. The generator cannot equal \(1\) or \(-1\) because \(n\ge3\). Thus both signs occur if
+\[
+(n-1)^2>q(2^{\omega(n)}-1)^2.
+\]
+
+This inequality holds when \(n\ge2048\). If \(\omega(n)\le5\), its left minus right is at least \(n^2-1924n-960>0\). If \(\omega(n)\ge6\), then \(n\ge4\cdot4^{\omega(n)}\), because the product of the first six primes is at least \(4\cdot4^6\) and each subsequent prime exceeds 4. Using \(q=2n+1\le3n\) gives \(2^{\omega(n)}\sqrt q\le(\sqrt3/2)n<n\). This is more than enough.
+
+\section{The finite cases}
+
+Below \(q=4097\), the exact inequality leaves just 16 odd prime-power fields. The following are generator choices, in the order \(q,h_{\rm sum},h_{\rm difference}\):
+
+\begin{itemize}
+\item Prime fields: (7,2,2), (13,4,none), (29,9,4), (31,10,9), (37,4,3), (41,2,8), (61,5,19), (157,25,3), (181,20,11), (421,5,15), (661,5,14).
+\item Quadratic fields: (9,3,3) and (121,17,16) use \(X^2+1\). The fields (25,11,11), (169,29,36), and (841,31,31) use \(X^2+2\). Here a number \(a+bp\) represents \(a+bX\) over its prime field.
+\end{itemize}
+
+The included verifier enumerates the field orders and checks each entry by exact arithmetic: \(h^n=1\), \(h^{n/\ell}\ne1\) for each prime \(\ell\mid n\), and \((1\pm h)^n=-1\). At \(q=13\) the circle \((1,9,4,12,10,3)\) has nonsquare differences \(5,5,5,2,7,2\), so the original assertion still holds. Rotating each order to start at 1 leaves 120 possibilities; six have only nonsquare differences and none has six distinct ones. The verifier enumerates these orders directly.
+
+\section{A large, compact example}
+
+At the certified 42-digit prime \(P=421269570248121817767657764000529045780053\), the single circle
+\[
+1,\ 4,\ 4^2,\ \ldots,\ 4^{(P-3)/2}\pmod P
+\]
+has \textbf{both} lists, separately, exhaust the nonsquares. The verification factors \((P-1)/2=2\cdot619\cdot(2^{127}-1)\), checks that 4 has this order, and confirms \(5^{(P-1)/2}=(-3)^{(P-1)/2}=-1\) modulo \(P\). The included primality proof uses Lucas--Lehmer followed by Pocklington; no full circle is materialized.
+\end{document}

@@ -1,0 +1,1 @@
+PASS all 24 explicit small or mixed-width rows.

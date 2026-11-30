@@ -1,0 +1,7 @@
+'exactShiftExceptionsAtEleven' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'forcedProperCycle' depends on axioms: [Lean.ofReduceBool, Lean.trustCompiler]
+'noAnchoredCircleAtElevenShiftTwo' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]

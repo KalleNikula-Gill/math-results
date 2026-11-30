@@ -1,0 +1,11 @@
+modulo-8 input tuples with safe z modulo 4: 48
+p= 3 maximum bad unit classes: 2 of 6
+p= 5 maximum bad unit classes: 4 of 20
+p= 7 maximum bad unit classes: 4 of 42
+p= 11 maximum bad unit classes: 4 of 110
+p= 13 maximum bad unit classes: 4 of 156
+p= 17 maximum bad unit classes: 4 of 272
+p= 23 maximum bad unit classes: 4 of 506
+p= 31 maximum bad unit classes: 4 of 930
+p= 41 maximum bad unit classes: 4 of 1640
+exact integer constructions and q-injectivity checked: 27

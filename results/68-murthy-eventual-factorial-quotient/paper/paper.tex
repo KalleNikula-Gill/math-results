@@ -1,0 +1,57 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\setlength{\emergencystretch}{2em}
+\title{Counterexamples to an eventual factorial-quotient formula}
+\author{Kalle Nikula-Gill}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $t(n)$ be the largest integer $t$ such that $(t!)^2$ divides $n!$. For infinitely many $n$, this value differs from the least prime at least $n/2$, minus one; the overestimate is unbounded.
+\end{abstract}
+\textbf{Problem.} Let \(t(n)\) be the largest nonnegative integer \(t\) such that \((t!)^2\mid n!\). Write \(p\) for the least prime \(\ge n/2\). Murthy's eventual formula for \href{https://oeis.org/A096123}{OEIS A096123} (see also \href{https://oeis.org/A096974}{A096974}) predicts \(t(n)=p-1\) for all sufficiently large \(n\). Equivalently, the factorial quotient \(n!/t(n)!\) would eventually equal \(n!/(p-1)!\). For our counterexamples \(n/2\) is composite, so it makes no difference whether ``least prime \(\ge n/2\)'' or ``least prime \(>n/2\)'' is used.
+
+\textbf{Disproof.} For every even integer \(H\ge4\), write \(M=2^H\) and \(n=2M-2\). Then
+
+\[
+\boxed{t(n)=M-1=n/2,\qquad p-1\ge M.}
+\]
+
+In fact, the overestimate \((p-1)-t(n)\) is unbounded.
+
+\section{Proof and a million-digit example}
+Because \(n=2(M-1)\), the integer \(\binom{2(M-1)}{M-1}\) shows that \(t(n)\ge M-1\). For the reverse inequality, Legendre's identity \(v_2(N!)=N-s_2(N)\), where \(s_2(N)\) is the sum of the binary digits of \(N\), gives
+
+\[
+v_2(n!)=2M-2-H \quad\text{and}\quad 2v_2(M!)=2M-2.
+\]
+
+Indeed, \(n=2^{H+1}-2\) has exactly \(H\) binary ones, and \(M\) has one. Thus \((M!)^2\nmid n!\), and no larger factorial squared can divide \(n!\) either. We obtain the exact value \(t(n)=M-1\).
+
+Since \(H\) is even and \(H\ge4\), \(M-1\) factors as \((2^{H/2}-1)(2^{H/2}+1)\) with both factors exceeding one. The next integer \(M\) is also composite. Because \(n/2=M-1\), we have \(p\ge M+1\). It follows that \(p-1\ge M>t(n)\). These values of \(n\) are arbitrarily large, disproving the eventual claim.
+
+For example, the exact numbers
+
+\[
+\boxed{n=2^{3321927}-2,\qquad t(n)=2^{3321926}-1}
+\]
+
+give a counterexample at a million-digit \(n\). The factorial valuation is short by exactly \(3321926\) at the very first candidate above \(t(n)\). The decimal length can be confirmed without converting to a string by comparing \(n\) with \(10^{999999}\) and \(10^{1000000}\).
+
+\section{Unbounded error}
+Fix any integer \(B\ge1\), and take \(H=2+(B+4)!\). For each integer \(j\) in \([-1,B]\), choose a prime divisor \(q\) of \(4+j\). If \(q=2\), then \(j\) is even and \(q\mid 2^H+j\). Otherwise \(q-1\mid H-2\) and Fermat's little theorem gives
+
+\[
+2^H+j\equiv4+j\equiv0\pmod q.
+\]
+
+In either case \(2^H+j\ge2^H-1>B+4\ge q\), making \(q\) a proper divisor. Every integer in \([M-1,M+B]\) is therefore composite. Consequently \(p-1\ge M+B\), whereas \(t(n)=M-1\), proving an overestimate of at least \(B+1\).
+
+\textbf{Supplementary computation.} Run \textbf{python3 verify.py} to check the million-digit example and the explicit examples from the companion alternate-family proof. No factorials of the enormous values are formed.
+
+
+\end{document}
